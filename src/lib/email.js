@@ -21,8 +21,14 @@ function getTransporter() {
   return transporter
 }
 
-const FROM_EMAIL = process.env.EMAIL_FROM || 'Zen Craft Bracelets <noreply@myzenbeads.com>'
 const STORE_NAME = 'Zen Craft Bracelets'
+
+export function getSenderAddress() {
+  return process.env.EMAIL_FROM?.trim() || {
+    name: STORE_NAME,
+    address: process.env.SMTP_USER?.trim() || 'noreply@myzenbeads.com',
+  }
+}
 
 /**
  * Build the HTML for an order confirmation email
@@ -166,7 +172,7 @@ async function sendViaSMTP({ to, subject, html }) {
 
   try {
     await transport.sendMail({
-      from: FROM_EMAIL,
+      from: getSenderAddress(),
       to,
       subject,
       html,

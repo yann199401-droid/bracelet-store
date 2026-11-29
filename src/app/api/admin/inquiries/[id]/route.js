@@ -1,3 +1,4 @@
+import { getSenderAddress } from '@/lib/email'
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { requireAdmin } from '@/lib/admin-auth'
@@ -110,10 +111,9 @@ async function sendReplyEmail(inquiry, replyText) {
   })
 
   const storeName = 'Zen Craft Bracelets'
-  const fromEmail = process.env.EMAIL_FROM || 'Zen Craft Bracelets <noreply@myzenbeads.com>'
 
   await transporter.sendMail({
-    from: fromEmail,
+    from: getSenderAddress(),
     to: inquiry.email,
     subject: `Re: ${inquiry.subject} — ${storeName}`,
     html: `
