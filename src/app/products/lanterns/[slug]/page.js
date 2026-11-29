@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation'
 import { getLocale } from '@/lib/i18n-server'
 import lanterns from '../catalog.json'
 import ProductInquiry from '@/components/inquiry/ProductInquiry'
+import { LANTERN_LEAD_TIME, LANTERN_MINIMUM_QUANTITY, LONG_LANTERN_SIZES } from '@/lib/lantern-specs'
 
 export function generateMetadata({ params }) {
   const item = lanterns.find(({ slug }) => slug === params.slug)
@@ -36,10 +37,32 @@ export default function LanternPage({ params }) {
             <p className="timing-kicker">{item.code}</p>
             <h1 className="mt-2 text-3xl">{item.name[locale]}</h1>
             <p className="mt-4 leading-relaxed text-stone-700">{item.description[locale]}</p>
+            <dl className="mt-5 grid grid-cols-2 gap-4 rounded bg-stone-100 p-4 text-sm">
+              <div><dt>{en ? 'Minimum order' : '起订量'}</dt><dd className="font-medium">{LANTERN_MINIMUM_QUANTITY} {en ? 'pcs' : '个'}</dd></div>
+              <div><dt>{en ? 'Lead time' : '交期'}</dt><dd className="font-medium">{LANTERN_LEAD_TIME} {en ? 'days' : '天'}</dd></div>
+            </dl>
+            {item.shape === 'long' && (
+              <table className="mt-5 w-full text-left text-sm">
+                <caption className="mb-2 text-left font-medium">{en ? 'Standard long lantern sizes' : '长形灯笼常规尺寸'}</caption>
+                <thead><tr className="border-b border-stone-200">
+                  <th scope="col" className="py-1.5">{en ? 'Model' : '型号'}</th>
+                  <th scope="col">{en ? 'Diameter' : '直径'}</th>
+                  <th scope="col">{en ? 'Height' : '高度'}</th>
+                </tr></thead>
+                <tbody>
+                  {LONG_LANTERN_SIZES.map(({ model, diameter, height }) => (
+                    <tr key={model} className="border-b border-stone-100">
+                      <th scope="row" className="py-1.5 font-normal">{model}{en ? '' : ' 寸'}</th>
+                      <td>{diameter} cm</td><td>{height} cm</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
             <p className="mt-4 text-sm leading-relaxed text-stone-700">{en
-              ? 'Ask us to confirm dimensions, material, lighting accessories, availability and pricing for this design.'
-              : '尺寸、材质、灯具配件、库存和价格请按此款编号询价确认。'}</p>
-            <div className="mt-6"><ProductInquiry kind="lantern" code={item.code} english={en} /></div>
+              ? 'Confirm available sizes, material, lighting accessories and pricing with your inquiry.'
+              : '可选尺寸、材质、灯具配件和报价，请在询价时按款号确认。'}</p>
+            <div className="mt-6"><ProductInquiry kind="lantern" code={item.code} shape={item.shape} english={en} /></div>
           </div>
         </div>
       </div>

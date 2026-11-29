@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { getLocale } from '@/lib/i18n-server'
 import LanternCard from './LanternCard'
 import lanterns from './catalog.json'
+import { LANTERN_LEAD_TIME, LANTERN_MINIMUM_QUANTITY } from '@/lib/lantern-specs'
 
 const path = '/products/lanterns'
 const shapes = [
@@ -34,6 +35,9 @@ export default function LanternsPage({ searchParams }) {
           <p className="mt-3 max-w-xl text-stone-700">{en
             ? 'Explore lanterns for shopfronts and interiors, from quiet botanical prints to restaurant lettering.'
             : '从竹影、梅枝到日文餐饮和韩文门店字样，选择适合门店悬挂或室内陈列的灯笼。' }</p>
+          <p className="mt-3 text-sm font-medium text-stone-700">
+            {en ? `MOQ ${LANTERN_MINIMUM_QUANTITY} pcs · Lead time ${LANTERN_LEAD_TIME} days` : `${LANTERN_MINIMUM_QUANTITY} 个起订 · 交期 ${LANTERN_LEAD_TIME} 天`}
+          </p>
         </div>
       </header>
       <div className="timing-shell py-8">

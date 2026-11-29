@@ -3,6 +3,7 @@ import prisma from '@/lib/prisma'
 import { sendInquiryNotification } from '@/lib/email'
 import bracelets from '@/app/collections/timing/catalog.json'
 import lanterns from '@/app/products/lanterns/catalog.json'
+import { LANTERN_MINIMUM_QUANTITY, LONG_LANTERN_SIZES, lanternSizeLabel } from '@/lib/lantern-specs'
 
 function field(value, limit) {
   return typeof value === 'string' ? value.trim().slice(0, limit) : ''
@@ -15,7 +16,11 @@ function productInquiry(body) {
     : lanterns.find(({ code }) => code === body.code)
   const country = field(body.country, 100)
   const quantity = Number(body.quantity)
-  if (!item || !country || !Number.isInteger(quantity) || quantity < 1 || quantity > 100000) return null
+  const minimumQuantity = bracelet ? 1 : LANTERN_MINIMUM_QUANTITY
+  if (!item || !country || !Number.isInteger(quantity) || quantity < minimumQuantity || quantity > 100000) return null
+  const sizeModel = !bracelet && item.shape === 'long' ? field(body.sizeModel, 2) : ''
+  const lanternSize = LONG_LANTERN_SIZES.find(({ model }) => String(model) === sizeModel)
+  if (sizeModel && !lanternSize) return null
 
   const size = body.wristSize === 'custom' ? body.customWristSize : body.wristSize
   const wrist = Number(size)
@@ -26,7 +31,7 @@ function productInquiry(body) {
   const title = item.name[locale]
   const specs = bracelet
     ? (wrist ? `手围 / Wrist: ${wrist} cm` : '手围 / Wrist: 待确认 / To be confirmed')
-    : `尺寸 / Dimensions: ${field(body.dimensions, 100) || '待确认 / To be confirmed'}`
+    : `尺寸 / Dimensions: ${(lanternSize ? lanternSizeLabel(lanternSize, false) : field(body.dimensions, 100)) || '待确认 / To be confirmed'}`
   return {
     subject: `商品询价 · ${code} · ${title}`,
     message: [
