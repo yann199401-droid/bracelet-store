@@ -1,8 +1,10 @@
+import { databaseProductsPublished } from '@/lib/catalog-visibility'
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { getAuthUser } from '@/lib/auth'
 
 export async function POST(request) {
+  if (!databaseProductsPublished) return NextResponse.json({ error: '这些商品已下架' }, { status: 410 })
   try {
     const { items, total, discount, couponCode, customerName, customerEmail, customerPhone, customerAddr } = await request.json()
 

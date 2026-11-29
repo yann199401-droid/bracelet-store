@@ -1,9 +1,11 @@
+import { databaseProductsPublished } from '@/lib/catalog-visibility'
 import { getStripe, getStripeSessionUrl } from '@/lib/stripe'
 import prisma from '@/lib/prisma'
 import { getAuthUser } from '@/lib/auth'
 import { FREE_SHIPPING_MINIMUM_CENTS, REFERRAL_PROGRAM } from '@/lib/promotions'
 
 export async function POST(request) {
+  if (!databaseProductsPublished) return Response.json({ error: 'This product is no longer available for online checkout' }, { status: 410 })
   try {
     const { items, couponCode, customerName, customerEmail, customerPhone, customerAddr, locale } = await request.json()
 

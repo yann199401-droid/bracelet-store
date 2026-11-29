@@ -1,0 +1,210 @@
+[
+  {
+    "slug": "bamboo",
+    "shape": "long",
+    "code": "LN-001",
+    "name": {
+      "zh": "竹影长灯笼",
+      "en": "Bamboo lantern"
+    },
+    "description": {
+      "zh": "白底配绿色竹叶纹，图中展示点亮效果。",
+      "en": "Green bamboo on a white lantern, shown illuminated."
+    },
+    "image": "/images/collections/lanterns/bamboo.webp",
+    "width": 750,
+    "height": 750
+  },
+  {
+    "slug": "plum-blossom",
+    "shape": "long",
+    "code": "LN-002",
+    "name": {
+      "zh": "梅枝长灯笼",
+      "en": "Plum blossom lantern"
+    },
+    "description": {
+      "zh": "浅色灯身印有红色梅枝。",
+      "en": "Red plum branches on a pale lantern."
+    },
+    "image": "/images/collections/lanterns/plum-blossom.webp",
+    "width": 800,
+    "height": 800
+  },
+  {
+    "slug": "ivory-round",
+    "shape": "round",
+    "code": "LN-003",
+    "name": {
+      "zh": "米白素面圆灯笼",
+      "en": "Plain ivory round lantern"
+    },
+    "description": {
+      "zh": "米白素面，横向褶纹清晰。",
+      "en": "Plain ivory finish with visible horizontal ribbing."
+    },
+    "image": "/images/collections/lanterns/ivory-round.webp",
+    "width": 1400,
+    "height": 933
+  },
+  {
+    "slug": "red-floral-round",
+    "shape": "round",
+    "code": "LN-004",
+    "name": {
+      "zh": "红花纹章圆灯笼",
+      "en": "Red floral crest round lantern"
+    },
+    "description": {
+      "zh": "米白灯身以红色花纹章为中心。",
+      "en": "A red floral crest on an ivory lantern."
+    },
+    "image": "/images/collections/lanterns/red-floral-round.webp",
+    "width": 1400,
+    "height": 933
+  },
+  {
+    "slug": "red-swirl",
+    "shape": "long",
+    "code": "LN-005",
+    "name": {
+      "zh": "红旋纹长灯笼",
+      "en": "Red swirl lantern"
+    },
+    "description": {
+      "zh": "米白色长形灯身配红色旋纹。",
+      "en": "A pale elongated lantern with a red swirl motif."
+    },
+    "image": "/images/collections/lanterns/red-swirl.webp",
+    "width": 1400,
+    "height": 933
+  },
+  {
+    "slug": "pink-kimono",
+    "shape": "long",
+    "code": "LN-006",
+    "name": {
+      "zh": "粉色和服人物灯笼",
+      "en": "Pink kimono lantern"
+    },
+    "description": {
+      "zh": "暖粉色灯身配和服人物图案，图中展示点亮效果。",
+      "en": "A warm pink lantern featuring a kimono figure, shown illuminated."
+    },
+    "image": "/images/collections/lanterns/pink-kimono.webp",
+    "width": 531,
+    "height": 531
+  },
+  {
+    "slug": "green-kimono",
+    "shape": "long",
+    "code": "LN-007",
+    "name": {
+      "zh": "青绿色和服人物灯笼",
+      "en": "Green kimono lantern"
+    },
+    "description": {
+      "zh": "青绿色灯身配和服人物图案，图中展示点亮效果。",
+      "en": "A green lantern featuring a kimono figure, shown illuminated."
+    },
+    "image": "/images/collections/lanterns/green-kimono.webp",
+    "width": 529,
+    "height": 529
+  },
+  {
+    "slug": "yellow-kimono",
+    "shape": "long",
+    "code": "LN-008",
+    "name": {
+      "zh": "黄色和服人物灯笼",
+      "en": "Yellow kimono lantern"
+    },
+    "description": {
+      "zh": "黄色灯身配和服人物图案，图中展示点亮效果。",
+      "en": "A yellow lantern featuring a kimono figure, shown illuminated."
+    },
+    "image": "/images/collections/lanterns/yellow-kimono.webp",
+    "width": 531,
+    "height": 531
+  },
+  {
+    "slug": "red-plum-crest",
+    "shape": "long",
+    "code": "LN-009",
+    "name": {
+      "zh": "红梅纹章长灯笼",
+      "en": "Red plum crest lantern"
+    },
+    "description": {
+      "zh": "浅色灯身、红色梅花纹章，图片保留了提钩细节。",
+      "en": "A red plum crest on a pale lantern, with the hanging hook shown."
+    },
+    "image": "/images/collections/lanterns/red-plum-crest.webp",
+    "width": 800,
+    "height": 800
+  },
+  {
+    "slug": "ramen-round",
+    "shape": "round",
+    "code": "LN-010",
+    "name": {
+      "zh": "拉面文字圆灯笼",
+      "en": "Ramen round lantern"
+    },
+    "description": {
+      "zh": "日文拉面文字及碗面图案。",
+      "en": "Japanese ramen lettering and a bowl illustration."
+    },
+    "image": "/images/collections/lanterns/ramen-round.webp",
+    "width": 568,
+    "height": 801
+  },
+  {
+    "slug": "sushi",
+    "shape": "long",
+    "code": "LN-011",
+    "name": {
+      "zh": "寿司文字长灯笼",
+      "en": "Sushi lantern"
+    },
+    "description": {
+      "zh": "日文寿司文字配红色寿司图案。",
+      "en": "Japanese sushi lettering with red sushi illustrations."
+    },
+    "image": "/images/collections/lanterns/sushi.webp",
+    "width": 568,
+    "height": 801
+  },
+  {
+    "slug": "daruma",
+    "shape": "long",
+    "code": "LN-012",
+    "name": {
+      "zh": "红色达摩长灯笼",
+      "en": "Red Daruma lantern"
+    },
+    "description": {
+      "zh": "红色达摩图案配重复的线条纹饰。",
+      "en": "A red Daruma figure framed by repeating decorative lines."
+    },
+    "image": "/images/collections/lanterns/daruma.webp",
+    "width": 568,
+    "height": 801
+  },
+  {
+    "slug": "korean-lettering",
+    "shape": "long",
+    "code": "LN-013",
+    "name": {
+      "zh": "韩文三色门店灯笼",
+      "en": "Korean-lettered tricolor lantern"
+    },
+    "description": {
+      "zh": "红、白、蓝三色灯身配韩文字样，图片为多盏悬挂场景。",
+      "en": "Red, white and blue lanterns with Korean lettering, shown hanging together in a storefront."
+    },
+    "image": "/images/collections/lanterns/korean-lettering.webp",
+    "width": 800,
+    "height": 800
+  }
+]

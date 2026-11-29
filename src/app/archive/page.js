@@ -1,3 +1,4 @@
+import { databaseProductsPublished } from '@/lib/catalog-visibility'
 import Link from 'next/link'
 import prisma from '@/lib/prisma'
 import { getLocale } from '@/lib/i18n-server'
@@ -18,7 +19,7 @@ export default async function ArchivePage({ searchParams }) {
   let product
   let lookupFailed = false
 
-  if (code && !design) {
+  if (databaseProductsPublished && code && !design) {
     try {
       product = await prisma.product.findFirst({
         where: { active: true, sku: { equals: code, mode: 'insensitive' } },

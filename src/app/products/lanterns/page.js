@@ -1,0 +1,55 @@
+import Link from 'next/link'
+import { getLocale } from '@/lib/i18n-server'
+import LanternCard from './LanternCard'
+import lanterns from './catalog.json'
+
+const path = '/products/lanterns'
+const shapes = [
+  { id: '', zh: '全部', en: 'All designs' },
+  { id: 'round', zh: '圆形', en: 'Round' },
+  { id: 'long', zh: '长形', en: 'Long' },
+]
+
+export function generateMetadata() {
+  const en = getLocale() === 'en'
+  return {
+    title: en ? 'Japanese & Korean Lanterns' : '日韩灯笼',
+    description: en ? 'Browse round and long lanterns for restaurants, shops and interiors.' : '浏览适合餐饮门店和室内陈列的日韩风格灯笼，包含圆形、长形和文字印花款。',
+    alternates: { canonical: path },
+  }
+}
+
+export default function LanternsPage({ searchParams }) {
+  const locale = getLocale()
+  const en = locale === 'en'
+  const shape = shapes.find(({ id }) => id === searchParams?.shape)?.id || ''
+  const items = shape ? lanterns.filter((item) => item.shape === shape) : lanterns
+
+  return (
+    <div className="timing-page">
+      <header className="border-b border-stone-200 bg-[#eee5d7]">
+        <div className="timing-shell py-11">
+          <Link href="/products" className="timing-link text-sm">{en ? 'All categories' : '全部品类'}</Link>
+          <h1 className="mt-4 text-4xl">{en ? 'Japanese & Korean Lanterns' : '日韩灯笼'}</h1>
+          <p className="mt-3 max-w-xl text-stone-700">{en
+            ? 'Explore lanterns for shopfronts and interiors, from quiet botanical prints to restaurant lettering.'
+            : '从竹影、梅枝到日文餐饮和韩文门店字样，选择适合门店悬挂或室内陈列的灯笼。' }</p>
+        </div>
+      </header>
+      <div className="timing-shell py-8">
+        <nav aria-label={en ? 'Lantern shapes' : '按灯笼形状筛选'} className="mb-6 flex flex-wrap gap-2">
+          {shapes.map((item) => (
+            <Link key={item.id} href={item.id ? `${path}?shape=${item.id}` : path}
+              aria-current={item.id === shape ? 'page' : undefined}
+              className={`timing-button ${item.id === shape ? '' : 'timing-button-secondary'}`}>
+              {item[locale]}
+            </Link>
+          ))}
+        </nav>
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {items.map((item) => <LanternCard key={item.slug} item={item} locale={locale} />)}
+        </div>
+      </div>
+    </div>
+  )
+}

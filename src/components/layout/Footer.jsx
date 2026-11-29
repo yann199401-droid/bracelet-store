@@ -9,6 +9,7 @@ export default function Footer() {
   const shopping = [
     ['/products', t('nav.products')],
     ['/collections/timing', en ? 'Time in Detail collection' : '时间有迹系列'],
+    ['/products/lanterns', en ? 'Japanese & Korean Lanterns' : '日韩灯笼'],
     ['/promotions', t('nav.promotions')],
   ]
   const support = [

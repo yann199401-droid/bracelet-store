@@ -6,6 +6,7 @@ import { useCart } from '@/lib/CartContext'
 import { useAuth } from '@/lib/AuthContext'
 import { useToast } from '@/lib/ToastContext'
 import { useI18n } from '@/lib/I18nContext'
+import { databaseProductsPublished } from '@/lib/catalog-visibility'
 import { FREE_SHIPPING_MINIMUM_CENTS } from '@/lib/promotions'
 
 export default function CheckoutPage() {
@@ -93,6 +94,20 @@ export default function CheckoutPage() {
       toast.error('Network error, please try again')
       setSubmitting(false)
     }
+  }
+
+  if (!databaseProductsPublished) {
+    return (
+      <div className="timing-page">
+        <div className="timing-shell py-14">
+          <h1 className="timing-heading">{en ? 'Browse the current catalog' : '浏览当前商品目录'}</h1>
+          <p className="mb-5 text-stone-700">{en
+            ? 'The current collections are available to browse. Lantern quotes can be requested from each design page.'
+            : '当前系列开放浏览。灯笼可从款式详情页提交询价。'}</p>
+          <Link href="/products" className="timing-button">{en ? 'View products' : '查看商品'}</Link>
+        </div>
+      </div>
+    )
   }
 
   if (items.length === 0) {

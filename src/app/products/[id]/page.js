@@ -1,3 +1,5 @@
+import { notFound } from 'next/navigation'
+import { databaseProductsPublished } from '@/lib/catalog-visibility'
 import prisma from '@/lib/prisma'
 import ProductImages from '@/components/product/ProductImages'
 import AddToCartButton from '@/components/product/AddToCartButton'
@@ -11,6 +13,7 @@ import { getLocale, t } from '@/lib/i18n-server'
 export const dynamic = 'force-dynamic'
 
 export async function generateMetadata({ params }) {
+  if (!databaseProductsPublished) notFound()
   const { id } = await params
   const locale = getLocale()
   const tr = (key, p) => t(locale, key, p)
@@ -33,6 +36,7 @@ export async function generateMetadata({ params }) {
 }
 
 export default async function ProductDetailPage({ params }) {
+  if (!databaseProductsPublished) notFound()
   const { id } = await params
   const locale = getLocale()
   const tr = (key, p) => t(locale, key, p)

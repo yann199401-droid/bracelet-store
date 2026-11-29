@@ -2,9 +2,13 @@ import Link from 'next/link'
 import AboutForm from './ContactForm'
 import { getLocale } from '@/lib/i18n-server'
 import { timingPath } from '@/lib/timing'
+import lanterns from '../products/lanterns/catalog.json'
 
-export default function AboutPage() {
-  const en = getLocale() === 'en'
+export default function AboutPage({ searchParams }) {
+  const locale = getLocale()
+  const en = locale === 'en'
+  const lantern = lanterns.find(({ slug }) => slug === searchParams?.lantern)
+  const subject = lantern ? `${en ? 'Lantern inquiry' : '灯笼询价'} · ${lantern.code} · ${lantern.name[locale]}` : ''
 
   return (
     <div className="timing-page">
@@ -32,7 +36,7 @@ export default function AboutPage() {
         </section>
         <section id="contact" className="mt-12 scroll-mt-24">
           <h2 className="timing-heading">{en ? 'Contact us' : '联系我们'}</h2>
-          <AboutForm />
+          <AboutForm key={subject} initialSubject={subject} />
         </section>
       </div>
     </div>

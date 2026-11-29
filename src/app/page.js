@@ -1,20 +1,19 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import prisma from '@/lib/prisma'
-import ProductGrid from '@/components/product/ProductGrid'
 import { getLocale } from '@/lib/i18n-server'
 import { series, timingPath } from '@/lib/timing'
 import catalog from './collections/timing/catalog.json'
+import lanterns from './products/lanterns/catalog.json'
 
 export const dynamic = 'force-dynamic'
 
 export function generateMetadata() {
   const en = getLocale() === 'en'
   return {
-    title: en ? 'Time in Detail · Beaded Bracelets' : '时间有迹 · 木石手串',
+    title: en ? 'Time in Detail · Bracelets and Lanterns' : '时间有迹 · 珠串与日韩灯笼',
     description: en
-      ? 'Explore beaded bracelets for everyday wear, new beginnings and gifts. Compare designs, materials and wrist sizes.'
-      : '把重要的时光留在腕间。按日常、出发和赠礼选手串，查看款式、材质与手围。',
+      ? 'Explore bead bracelets and Japanese and Korean style lanterns.'
+      : '探索时间有迹珠串与日韩灯笼，按日常佩戴、赠礼或空间陈列选款。',
     alternates: { canonical: '/' },
   }
 }
@@ -22,11 +21,6 @@ export function generateMetadata() {
 export default async function HomePage() {
   const locale = getLocale()
   const en = locale === 'en'
-  const featured = await prisma.product.findMany({
-    where: { featured: true, active: true, stock: { gt: 0 } },
-    take: 4,
-    orderBy: { createdAt: 'desc' },
-  })
 
   return (
     <div className="timing-page">
@@ -45,8 +39,8 @@ export default async function HomePage() {
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
             <Link href={timingPath} className="timing-button">{en ? 'Explore the collection' : '探索系列'}</Link>
-            <Link href="/products" className="inline-flex items-center rounded-md border border-white/60 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10">
-              {en ? 'Shop bracelets' : '选购手串'}
+            <Link href="/products/lanterns" className="inline-flex items-center rounded-md border border-white/60 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10">
+              {en ? 'Browse lanterns' : '浏览日韩灯笼'}
             </Link>
           </div>
         </div>
@@ -74,15 +68,25 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {featured.length > 0 && (
-        <section className="border-y border-stone-200 bg-white/60">
-          <div className="timing-shell py-12">
-            <h2 className="timing-heading">{en ? 'Available to shop' : '现货选购'}</h2>
-            <ProductGrid products={featured} />
-            <Link href="/products" className="timing-link mt-6 inline-block">{en ? 'Browse all products' : '浏览全部商品'}</Link>
+      <section className="border-y border-stone-200 bg-white/60">
+        <div className="timing-shell grid items-center gap-6 py-12 md:grid-cols-2">
+          <div>
+            <h2 className="timing-heading">{en ? 'Japanese & Korean Lanterns' : '日韩灯笼'}</h2>
+            <p className="mb-5 text-stone-700">{en
+              ? 'Lanterns for shopfronts and interiors, from bamboo prints to restaurant lettering.'
+              : '从竹影、梅枝到餐饮字样，为门店悬挂与室内陈列挑一盏灯。'}</p>
+            <Link href="/products/lanterns" className="timing-button">{en ? 'Explore lanterns' : '浏览灯笼'}</Link>
           </div>
-        </section>
-      )}
+          <div className="grid grid-cols-2 gap-3">
+            {[lanterns[0], lanterns[3]].map((item) => (
+              <Link key={item.slug} href={`/products/lanterns/${item.slug}`}
+                className="timing-card relative aspect-square" aria-label={item.name[locale]}>
+                <Image src={item.image} alt={item.name[locale]} fill sizes="(max-width: 767px) 50vw, 25vw" className="object-cover" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="timing-shell grid gap-4 py-12 sm:grid-cols-3">
         <Link href="/archive" className="timing-card p-6">

@@ -1,7 +1,9 @@
+import { databaseProductsPublished } from '@/lib/catalog-visibility'
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 
 export async function GET(request) {
+  if (!databaseProductsPublished) return NextResponse.json([])
   const { searchParams } = new URL(request.url)
   const search = searchParams.get('search') || ''
 

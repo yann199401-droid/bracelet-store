@@ -3,9 +3,9 @@
 import { useState } from 'react'
 import { useI18n } from '@/lib/I18nContext'
 
-export default function AboutForm() {
+export default function AboutForm({ initialSubject = '' }) {
   const { t } = useI18n()
-  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
+  const [form, setForm] = useState({ name: '', email: '', subject: initialSubject, message: '' })
   const [status, setStatus] = useState('')
 
   const handleSubmit = async (e) => {
