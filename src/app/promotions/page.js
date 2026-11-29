@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useAuth } from '@/lib/AuthContext'
 import { useI18n } from '@/lib/I18nContext'
+import { databaseProductsPublished } from '@/lib/catalog-visibility'
 import { FREE_SHIPPING_MINIMUM_CENTS, REFERRAL_COMMISSION_PERCENT } from '@/lib/promotions'
 
 export default function PromotionsPage() {
@@ -58,6 +59,12 @@ export default function PromotionsPage() {
           <p className="mt-2 text-sm leading-relaxed text-stone-700">{en
             ? 'Invite a friend to register through your link and place their first paid order while signed in. Commission applies to merchandise after discounts, excluding shipping and tax. Refunds and eligibility are reviewed before settlement.'
             : '好友通过专属链接注册，并登录完成首笔付款订单后，按优惠后的商品金额计算返佣，运费和税费不计入。退款及资格在结算前核对。'}</p>
+
+          {!databaseProductsPublished && (
+            <p className="mt-4 rounded bg-stone-100 p-3 text-sm text-stone-700">{en
+              ? 'The current catalog accepts inquiries. An inquiry does not qualify for commission. Commission is recorded only after an eligible first payment through online checkout.'
+              : '当前目录接受询价。提交询价不会产生佣金，只有通过网站结账完成符合条件的首单付款才会登记。'}</p>
+          )}
 
           {stats && user ? (
             <div className="mt-6 space-y-4">

@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { getLocale } from '@/lib/i18n-server'
 import catalog from './catalog.json'
-import WristSize from './WristSize'
+import ProductInquiry from '@/components/inquiry/ProductInquiry'
 import { series } from '@/lib/timing'
 
 const path = '/collections/timing'
@@ -73,7 +73,7 @@ export default function TimingCollectionPage({ searchParams }) {
                   </p>
                 )}
                 <p className="text-sm text-stone-700">{english ? `Stock: ${item.stock} pcs` : `库存 ${item.stock} 件`}</p>
-                <WristSize english={english} />
+                <ProductInquiry kind="bracelet" code={item.id} english={english} />
                 <Link href={`/archive?code=${encodeURIComponent(item.id)}`} className="timing-link inline-block text-sm">
                   {english ? 'View style record' : '查阅款式档案'}
                 </Link>

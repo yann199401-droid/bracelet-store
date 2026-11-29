@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { getLocale } from '@/lib/i18n-server'
 import lanterns from '../catalog.json'
+import ProductInquiry from '@/components/inquiry/ProductInquiry'
 
 export function generateMetadata({ params }) {
   const item = lanterns.find(({ slug }) => slug === params.slug)
@@ -38,9 +39,7 @@ export default function LanternPage({ params }) {
             <p className="mt-4 text-sm leading-relaxed text-stone-700">{en
               ? 'Ask us to confirm dimensions, material, lighting accessories, availability and pricing for this design.'
               : '尺寸、材质、灯具配件、库存和价格请按此款编号询价确认。'}</p>
-            <Link href={`/about?lantern=${item.slug}#contact`} className="timing-button mt-6">
-              {en ? 'Request a quote' : '咨询此款'}
-            </Link>
+            <div className="mt-6"><ProductInquiry kind="lantern" code={item.code} english={en} /></div>
           </div>
         </div>
       </div>

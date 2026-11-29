@@ -268,3 +268,15 @@ export async function sendShippingNotification({ orderId, customerEmail, custome
 </html>`,
   })
 }
+
+export function sendInquiryNotification(reference) {
+  const to = process.env.INQUIRY_NOTIFICATION_EMAIL || process.env.SMTP_USER
+  if (!to) return Promise.resolve({ sent: false, reason: 'no_recipient' })
+
+  const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://myzenbeads.com').replace(/\/$/, '')
+  return sendViaSMTP({
+    to,
+    subject: `MyZenBeads 新询价 #${reference}`,
+    html: `<p>网站收到新的询价或留言。</p><p><a href="${escapeHtml(site)}/admin/inquiries/${reference}">查看后台记录 #${reference}</a></p>`,
+  })
+}

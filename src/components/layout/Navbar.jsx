@@ -9,6 +9,7 @@ import { useToast } from '@/lib/ToastContext'
 import { useI18n } from '@/lib/I18nContext'
 import { useSidebar } from '@/lib/SidebarContext'
 import CartDrawer from '@/components/cart/CartDrawer'
+import { databaseProductsPublished } from '@/lib/catalog-visibility'
 
 const navIcon = (href) => {
   const icons = {
@@ -154,6 +155,7 @@ export default function Navbar() {
             </button>
 
             {/* Cart */}
+            {databaseProductsPublished ? (
             <button
               onClick={() => setCartOpen(true)}
               className="relative p-1.5 text-gray-300 hover:text-chinese-gold transition-colors cursor-pointer"
@@ -169,6 +171,11 @@ export default function Navbar() {
                 </span>
               )}
             </button>
+            ) : (
+              <Link href="/about#contact" className="px-2 py-1 text-sm text-chinese-gold-light hover:underline">
+                {locale === 'en' ? 'Inquire' : '询价'}
+              </Link>
+            )}
 
             {/* Auth */}
             {!loading &&
@@ -350,7 +357,7 @@ export default function Navbar() {
       )}
 
       {/* Cart Drawer */}
-      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
+      {databaseProductsPublished && <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />}
     </>
   )
 }
