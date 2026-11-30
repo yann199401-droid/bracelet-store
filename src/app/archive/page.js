@@ -1,13 +1,28 @@
 import { databaseProductsPublished } from '@/lib/catalog-visibility'
 import Link from 'next/link'
+import Image from 'next/image'
 import prisma from '@/lib/prisma'
 import { getLocale } from '@/lib/i18n-server'
 import { timingPath } from '@/lib/timing'
 import catalog from '../collections/timing/catalog.json'
 
-export function generateMetadata() {
-  const en = getLocale() === 'en'
-  return { title: en ? 'Product archive' : '产品档案', alternates: { canonical: '/archive' } }
+function findDesign(code) {
+  return catalog.find(({ id }) => id === code.toLowerCase())
+}
+
+export function generateMetadata({ searchParams }) {
+  const locale = getLocale()
+  const label = locale === 'en' ? 'Product archive' : '产品档案'
+  const input = searchParams?.code
+  const design = typeof input === 'string' ? findDesign(input.trim()) : undefined
+  if (!design) return { title: label, alternates: { canonical: '/archive' } }
+
+  return {
+    title: `${design.name[locale]} · ${label}`,
+    description: design.material[locale],
+    alternates: { canonical: `/archive?code=${encodeURIComponent(design.id)}` },
+    openGraph: { images: [design.image] },
+  }
 }
 
 export default async function ArchivePage({ searchParams }) {
@@ -15,7 +30,7 @@ export default async function ArchivePage({ searchParams }) {
   const en = locale === 'en'
   const input = searchParams?.code
   const code = typeof input === 'string' ? input.trim().slice(0, 80) : ''
-  const design = catalog.find(({ id }) => id === code.toLowerCase())
+  const design = findDesign(code)
   let product
   let lookupFailed = false
 
@@ -50,6 +65,9 @@ export default async function ArchivePage({ searchParams }) {
         {design && (
           <article className="timing-card p-6">
             <h2 className="text-2xl">{design.name[locale]}</h2>
+            <div className="relative mt-4 aspect-square w-full max-w-[240px] overflow-hidden rounded bg-stone-100">
+              <Image src={design.image} alt={design.name[locale]} fill sizes="240px" className="object-contain" />
+            </div>
             <p className="mt-2 break-all text-sm text-stone-700">{design.id}</p>
             <h3 className="mt-5 text-lg">{en ? 'Material and specifications' : '材质与规格'}</h3>
             <p className="mt-2 text-stone-700">{design.material[locale]}</p>

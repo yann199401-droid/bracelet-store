@@ -1,6 +1,7 @@
 import prisma from '@/lib/prisma'
 import { timingPath } from '@/lib/timing'
 import lanterns from './products/lanterns/catalog.json'
+import bracelets from './collections/timing/catalog.json'
 import { databaseProductsPublished } from '@/lib/catalog-visibility'
 
 export const dynamic = 'force-dynamic'
@@ -8,6 +9,7 @@ export const dynamic = 'force-dynamic'
 export default async function sitemap() {
   const baseUrl = 'https://myzenbeads.com'
   const paths = ['/', '/products', '/about', '/blog', '/forum', timingPath, '/archive', '/guide', '/products/lanterns',
+    ...bracelets.map(({ id }) => `/archive?code=${encodeURIComponent(id)}`),
     ...lanterns.map(({ slug }) => `/products/lanterns/${slug}`)]
   const [products, posts] = await Promise.allSettled([
     databaseProductsPublished ? prisma.product.findMany({ where: { active: true }, select: { id: true, updatedAt: true } }) : [],
