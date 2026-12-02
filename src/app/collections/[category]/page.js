@@ -1,0 +1,56 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { getLocale } from '@/lib/i18n-server'
+import { newCollections } from '@/lib/new-collections'
+
+function getCollection(category) {
+  const collection = newCollections.find(({ id }) => id === category)
+  if (!collection) notFound()
+  return collection
+}
+
+export function generateMetadata({ params }) {
+  const collection = getCollection(params.category)
+  const locale = getLocale()
+  return {
+    title: collection.name[locale],
+    description: collection.description[locale],
+    alternates: { canonical: collection.href },
+  }
+}
+
+export default function NewCollectionPage({ params }) {
+  const { id, name, description, directions, quote } = getCollection(params.category)
+  const locale = getLocale()
+  const en = locale === 'en'
+
+  return (
+    <div className="timing-page">
+      <div className="border-b border-stone-200 bg-[#eee5d7]">
+        <div className="timing-shell py-12 sm:py-16">
+          <Link href="/products" className="timing-link text-sm">{en ? 'All categories' : '全部品类'}</Link>
+          <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">{name[locale]}</h1>
+          <p className="mt-4 max-w-xl leading-relaxed text-stone-700">{description[locale]}</p>
+          <Link href={`/about?collection=${id}#contact`} className="timing-button mt-6">
+            {en ? 'Inquire about this category' : '咨询此品类'}
+          </Link>
+        </div>
+      </div>
+      <div className="timing-shell py-10">
+        <h2 className="timing-heading">{en ? 'Planned styles' : '首批选款方向'}</h2>
+        <ul className="grid gap-3 sm:grid-cols-3">
+          {directions.map((style) => (
+            <li key={style.en} className="timing-card px-5 py-4 text-lg">{style[locale]}</li>
+          ))}
+        </ul>
+        <section className="mt-8 max-w-2xl space-y-2">
+          <h2 className="text-2xl">{en ? 'What to include in your inquiry' : '询价时请提供'}</h2>
+          <p className="leading-relaxed text-stone-700">{quote[locale]}</p>
+          <p className="text-sm text-stone-700">{en
+            ? 'Samples are being selected. Specifications, prices and availability are confirmed by inquiry.'
+            : '样品正在筛选。规格、报价和供货情况以询价确认为准。'}</p>
+        </section>
+      </div>
+    </div>
+  )
+}

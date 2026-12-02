@@ -3,12 +3,14 @@ import AboutForm from './ContactForm'
 import { getLocale } from '@/lib/i18n-server'
 import { timingPath } from '@/lib/timing'
 import lanterns from '../products/lanterns/catalog.json'
+import { newCollections } from '@/lib/new-collections'
 
 export default function AboutPage({ searchParams }) {
   const locale = getLocale()
   const en = locale === 'en'
   const lantern = lanterns.find(({ slug }) => slug === searchParams?.lantern)
-  const subject = lantern ? `${en ? 'Lantern inquiry' : '灯笼询价'} · ${lantern.code} · ${lantern.name[locale]}` : ''
+  const collection = newCollections.find(({ id }) => id === searchParams?.collection)
+  const subject = lantern ? `${en ? 'Lantern inquiry' : '灯笼询价'} · ${lantern.code} · ${lantern.name[locale]}` : collection ? `${en ? 'Category inquiry' : '品类询价'} · ${collection.name[locale]}` : ''
 
   return (
     <div className="timing-page">

@@ -1,4 +1,5 @@
 import prisma from '@/lib/prisma'
+import { newCollections } from '@/lib/new-collections'
 import { lanternGuidePath, siteOrigin as baseUrl } from '@/lib/seo'
 import { timingPath } from '@/lib/timing'
 import lanterns from './products/lanterns/catalog.json'
@@ -9,6 +10,7 @@ export const dynamic = 'force-dynamic'
 
 export default async function sitemap() {
   const paths = ['/', '/products', '/about', '/blog', '/forum', timingPath, '/archive', '/guide', '/products/lanterns', lanternGuidePath,
+    ...newCollections.map(({ href }) => href),
     ...bracelets.map(({ id }) => `/archive?code=${encodeURIComponent(id)}`),
     ...lanterns.map(({ slug }) => `/products/lanterns/${slug}`)]
   const [products, posts] = await Promise.allSettled([

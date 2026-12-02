@@ -3,12 +3,13 @@ import Link from 'next/link'
 import { getLocale } from '@/lib/i18n-server'
 import bracelets from '../collections/timing/catalog.json'
 import lanterns from './lanterns/catalog.json'
+import { newCollections } from '@/lib/new-collections'
 
 export function generateMetadata() {
   const en = getLocale() === 'en'
   return {
-    title: en ? 'Bracelets and Lanterns' : '商品目录 · 珠串与日韩灯笼',
-    description: en ? 'Browse Time in Detail bracelets and Japanese and Korean style lanterns.' : '浏览「时间有迹」珠串和日韩风格灯笼。',
+    title: en ? 'Bracelets, Lanterns & Meditation Accessories' : '商品目录 · 珠串、灯笼与冥想用品',
+    description: en ? 'Browse bracelets, Japanese and Korean style lanterns, incense holders and meditation singing bowls.' : '浏览「时间有迹」珠串、日韩灯笼、香座与香炉及冥想颂钵。',
     alternates: { canonical: '/products' },
   }
 }
@@ -20,8 +21,12 @@ export default function ProductsPage({ searchParams }) {
   const categories = [
     { name: en ? 'Time in Detail bracelets' : '时间有迹珠串', href: '/collections/timing', image: bracelets[5].image, count: bracelets.length },
     { name: en ? 'Japanese & Korean Lanterns' : '日韩灯笼', href: '/products/lanterns', image: lanterns[0].image, count: lanterns.length },
+    ...newCollections.map((item) => ({
+      name: item.name[locale], href: item.href, summary: item.description[locale],
+    })),
   ]
   const results = [
+    ...newCollections,
     ...bracelets.map((item) => ({ ...item, description: item.material, href: `/collections/timing#${item.id}` })),
     ...lanterns.map((item) => ({ ...item, href: `/products/lanterns/${item.slug}` })),
   ].filter((item) => [item.code, item.id, ...Object.values(item.name), ...Object.values(item.description)]
@@ -42,12 +47,12 @@ export default function ProductsPage({ searchParams }) {
         <div className="grid gap-5 sm:grid-cols-2">
           {(search ? results : categories).map((item) => (
             <Link key={item.href} href={item.href} className="timing-card">
-              <div className="relative aspect-[4/3] bg-stone-100">
+              {item.image && <div className="relative aspect-[4/3] bg-stone-100">
                 <Image src={item.image} alt="" fill sizes="(max-width: 639px) 100vw, 50vw" className="object-contain" />
-              </div>
+              </div>}
               <div className="p-5">
                 <h2 className="text-xl">{search ? item.name[locale] : item.name}</h2>
-                <p className="mt-2 text-sm text-stone-700">{search ? item.description[locale] : (en ? `${item.count} designs` : `${item.count} 款`)}</p>
+                <p className="mt-2 text-sm text-stone-700">{search ? item.description[locale] : (item.summary || (en ? `${item.count} designs` : `${item.count} 款`))}</p>
               </div>
             </Link>
           ))}
