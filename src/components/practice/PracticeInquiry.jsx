@@ -5,6 +5,7 @@ import { useState } from 'react'
 const labels = {
   zh: ['姓名', '邮箱', '想了解的款式、数量与收货地区', '提交询价', '询价已收到', '提交失败，请重试。'],
   en: ['Name', 'Email', 'Design, quantity and delivery destination', 'Send inquiry', 'Inquiry received', 'Could not send. Please try again.'],
+  'zh-Hant': ['姓名', '電子郵件', '想了解的款式、數量與配送地區', '送出詢價', '已收到您的詢價', '送出失敗，請再試一次。'],
   th: ['ชื่อ', 'อีเมล', 'สินค้าที่สนใจ จำนวน และประเทศปลายทาง', 'ส่งคำขอใบเสนอราคา', 'ได้รับคำขอแล้ว', 'ส่งไม่สำเร็จ โปรดลองอีกครั้ง'],
 }
 

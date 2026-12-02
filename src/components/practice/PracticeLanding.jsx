@@ -1,3 +1,5 @@
+import { traditional } from '@/lib/traditional'
+import { storefrontPath } from '@/lib/storefront-paths'
 import Image from 'next/image'
 import Link from 'next/link'
 import PracticeInquiry from './PracticeInquiry'
@@ -57,21 +59,27 @@ const copy = {
   },
 }
 
+function practiceCopy(locale) {
+  if (locale !== 'zh-Hant') return copy[locale]
+  return Object.fromEntries(Object.entries(copy.zh).map(([key, value]) => [key, traditional(value, locale)]))
+}
+
 export function practiceMetadata(locale) {
+  const page = practiceCopy(locale)
   return {
-    title: copy[locale].title,
-    description: copy[locale].description,
+    title: page.title,
+    description: page.description,
     alternates: { canonical: practicePaths[locale], languages: practiceAlternates },
   }
 }
 
 export default function PracticeLanding({ locale }) {
-  const page = copy[locale]
+  const page = practiceCopy(locale)
   return (
     <div className="timing-page" lang={locale === 'zh' ? 'zh-CN' : locale}>
       <div className="timing-shell max-w-4xl py-12 md:py-16">
         <nav aria-label="Language" className="mb-7 flex flex-wrap gap-4 text-sm">
-          {Object.entries({ zh: '中文', en: 'English', th: 'ไทย' }).map(([lang, label]) => (
+          {Object.entries({ zh: '简体中文', en: 'English', th: 'ไทย', 'zh-Hant': '繁體中文' }).map(([lang, label]) => (
             <Link key={lang} href={practicePaths[lang]} hrefLang={lang === 'zh' ? 'zh-CN' : lang}
               aria-current={lang === locale ? 'page' : undefined} className="timing-link">{label}</Link>
           ))}
@@ -99,6 +107,7 @@ export default function PracticeLanding({ locale }) {
             <h3 className="mt-2 text-lg">{page.sample}</h3>
             <p className="mt-2 leading-loose text-stone-700">{page.specs}</p>
             {locale === 'zh' && <Link href={`/archive?code=${sample.id}`} className="timing-link mt-3 inline-block text-sm">{page.sampleLink}</Link>}
+            {(locale === 'en' || locale === 'zh-Hant') && <Link href={storefrontPath('/collections/timing', locale) + '#' + sample.id} className="timing-link mt-3 inline-block text-sm">{locale === 'en' ? 'View bracelet collection' : '查看珠串款式'}</Link>}
             {locale === 'th' && <Link href={practicePaths.en} className="timing-link mt-3 inline-block text-sm">{page.sampleLink}</Link>}
           </div>
         </section>

@@ -1,5 +1,8 @@
 'use client'
 
+import { traditional } from '@/lib/traditional'
+
+import { storefrontAlternates, storefrontPath } from '@/lib/storefront-paths'
 import Link from 'next/link'
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
@@ -54,7 +57,7 @@ const navIcon = (href) => {
   return icons[href === '/practice' || href === '/en/practice' ? '/collections/timing' : href] || null
 }
 
-export default function Navbar() {
+export default function Navbar({ language }) {
   const [searchOpen, setSearchOpen] = useState(false)
   const [searchQuery, setSearchQuery] = useState('')
   const [cartOpen, setCartOpen] = useState(false)
@@ -63,22 +66,22 @@ export default function Navbar() {
   const { user, loading, logout } = useAuth()
   const toast = useToast()
   const pathname = usePathname()
-  const { t, locale, toggleLocale } = useI18n()
+  const { t: translate, locale, toggleLocale } = useI18n()
+  const t = (key) => traditional(translate(key), language)
   const { isOpen, toggle, setOpen } = useSidebar()
 
-  const home = locale === 'en' ? '/en' : '/'
-  const languageTarget = {
-    '/': '/en', '/en': '/', '/practice': '/en/practice',
-    '/en/practice': '/practice', '/th/practice': '/practice',
-  }[pathname]
+  const home = storefrontPath('/', language || (locale === 'en' ? 'en' : 'zh-CN'))
+  const basePath = pathname.replace(/^\/(en|zh-hant|th)(?=\/|$)/, '') || '/'
+  const languagePaths = ['/', '/practice', '/collections/timing', '/collections/incense-holders',
+    '/collections/singing-bowls', '/about'].includes(basePath) ? storefrontAlternates(basePath) : null
 
   const navItems = [
     { href: home, label: t('nav.home') },
     { href: '/products', label: t('nav.products') },
-    { href: locale === 'en' ? '/en/practice' : '/practice', label: locale === 'en' ? 'Practice' : '日常修习' },
+    { href: storefrontPath('/practice', language || locale), label: locale === 'en' ? 'Practice' : traditional('日常修习', language) },
     { href: '/promotions', label: t('nav.promotions') },
     { href: '/blog', label: t('nav.blog') },
-    { href: '/about', label: t('nav.about') },
+    { href: storefrontPath('/about', language), label: t('nav.about') },
     { href: '/forum', label: t('nav.forum') },
   ]
 
@@ -141,9 +144,15 @@ export default function Navbar() {
           {/* Right: actions */}
           <div className="flex items-center gap-1">
             {/* Language Switcher */}
-            {languageTarget ? (
-              <a href={languageTarget} className="rounded border border-stone-400/60 px-2 py-1 text-[11px] text-stone-100"
-                aria-label="Switch language">{locale === 'zh' ? 'EN' : '中'}</a>
+            {languagePaths ? (
+              <div className="flex flex-wrap items-center gap-1 text-[11px] text-stone-100" aria-label="Languages">
+                {Object.entries({ 'zh-CN': '简', en: 'EN', 'zh-Hant': '繁' }).map(([code, label]) => (
+                  <a key={code} href={languagePaths[code]} hrefLang={code}
+                    aria-current={pathname === languagePaths[code] ? 'page' : undefined}
+                    aria-label={{ 'zh-CN': '简体中文', en: 'English', 'zh-Hant': '繁體中文' }[code]}
+                    className="rounded border border-stone-400/60 px-1.5 py-1 aria-[current=page]:bg-white/20">{label}</a>
+                ))}
+              </div>
             ) : <button
               onClick={toggleLocale}
               className="px-2 py-1 text-[11px] text-chinese-gold border border-chinese-gold/40 rounded
@@ -182,8 +191,8 @@ export default function Navbar() {
               )}
             </button>
             ) : (
-              <Link href="/about#contact" className="px-2 py-1 text-sm text-chinese-gold-light hover:underline">
-                {locale === 'en' ? 'Inquire' : '询价'}
+              <Link href={storefrontPath("/about#contact", language)} className="px-2 py-1 text-sm text-chinese-gold-light hover:underline">
+                {locale === 'en' ? 'Inquire' : traditional('询价', language)}
               </Link>
             )}
 

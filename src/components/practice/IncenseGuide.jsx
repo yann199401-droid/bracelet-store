@@ -41,7 +41,7 @@ export default function IncenseGuide({ lang }) {
     <div lang={lang} className="timing-page">
       <div className="timing-shell max-w-4xl py-12 md:py-16">
         <nav className="mb-6 flex flex-wrap gap-5 text-sm" aria-label={en ? 'Guide navigation' : '指南导航'}>
-          <Link href="/collections/incense-holders" className="timing-link">{en ? 'Incense holders' : '香座与香炉'}</Link>
+          <Link href={en ? '/en/collections/incense-holders' : '/collections/incense-holders'} className="timing-link">{en ? 'Incense holders' : '香座与香炉'}</Link>
           <Link href={incenseGuidePaths[en ? 'zh-CN' : 'en']} hrefLang={en ? 'zh-CN' : 'en'} className="timing-link">{en ? '中文' : 'English'}</Link>
         </nav>
         <h1 className="text-4xl leading-tight sm:text-5xl">{title}</h1>
@@ -54,7 +54,7 @@ export default function IncenseGuide({ lang }) {
             </section>
           ))}
         </div>
-        <Link href="/about?collection=incense-holders#contact" className="timing-button mt-7">
+        <Link href={en ? '/en/about?collection=incense-holders#contact' : '/about?collection=incense-holders#contact'} className="timing-button mt-7">
           {en ? 'Ask about fit and pricing' : '咨询适配尺寸与报价'}
         </Link>
       </div>

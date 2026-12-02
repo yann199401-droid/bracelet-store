@@ -1,3 +1,4 @@
+import { storefrontPath } from '@/lib/storefront-paths'
 import Image from 'next/image'
 import Link from 'next/link'
 import { getLocale } from '@/lib/i18n-server'
@@ -47,7 +48,7 @@ export default function ProductsPage({ searchParams }) {
         </form>
         <div className="grid gap-5 sm:grid-cols-2">
           {(search ? results : categories).map((item) => (
-            <Link key={item.href} href={item.href} className="timing-card">
+            <Link key={item.href} href={item.href.startsWith('/collections/') ? storefrontPath(item.href, locale) : item.href} className="timing-card">
               {item.image && <div className="relative aspect-[4/3] bg-stone-100">
                 <Image src={item.image} alt={item.imageAlt?.[locale] || ""} fill sizes="(max-width: 639px) 100vw, 50vw" className="object-contain" />
               </div>}

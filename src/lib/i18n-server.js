@@ -16,12 +16,12 @@ function interpolate(msg, params) {
 export function getPageLanguage() {
   const explicit = headers().get('x-storefront-language')
   if (explicit === 'zh') return 'zh-CN'
-  return explicit === 'en' || explicit === 'th' ? explicit : null
+  return ['en', 'th', 'zh-Hant'].includes(explicit) ? explicit : null
 }
 
 export function getLocale() {
   const pageLanguage = getPageLanguage()
-  if (pageLanguage) return pageLanguage === 'zh-CN' ? 'zh' : 'en'
+  if (pageLanguage) return pageLanguage === 'en' || pageLanguage === 'th' ? 'en' : 'zh'
   const cookieStore = cookies()
   const saved = cookieStore.get('locale')?.value
   if (saved === 'en' || saved === 'zh') return saved

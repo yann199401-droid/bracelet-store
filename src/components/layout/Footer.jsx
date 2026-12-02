@@ -1,31 +1,35 @@
 'use client'
 
+import { traditional } from '@/lib/traditional'
+
+import { storefrontPath } from '@/lib/storefront-paths'
 import Link from 'next/link'
 import { useI18n } from '@/lib/I18nContext'
 
-export default function Footer() {
-  const { t, locale } = useI18n()
+export default function Footer({ language }) {
+  const { t: translate, locale } = useI18n()
+  const t = (key) => traditional(translate(key), language)
   const en = locale === 'en'
   const shopping = [
     ['/products', t('nav.products')],
-    ['/collections/timing', en ? 'Time in Detail collection' : '时间有迹系列'],
-    ['/products/lanterns', en ? 'Japanese & Korean Lanterns' : '日韩灯笼'],
+    [storefrontPath('/collections/timing', language), en ? 'Time in Detail collection' : traditional('时间有迹系列', language)],
+    ['/products/lanterns', en ? 'Japanese & Korean Lanterns' : traditional('日韩灯笼', language)],
     ['/promotions', t('nav.promotions')],
   ]
   const support = [
-    ['/archive', en ? 'Product archive' : '产品档案'],
-    ['/guide', en ? 'Fit and care' : '手围与保养'],
-    ['/about#contact', en ? 'Contact us' : '联系客服'],
+    ['/archive', en ? 'Product archive' : traditional('产品档案', language)],
+    ['/guide', en ? 'Fit and care' : traditional('手围与保养', language)],
+    [storefrontPath('/about#contact', language), en ? 'Contact us' : traditional('联系客服', language)],
   ]
 
   return (
     <footer className="bg-[#282820] text-stone-100">
       <div className="timing-shell grid gap-8 py-10 sm:grid-cols-3">
         <div>
-          <Link href="/" className="font-serif text-xl">{t('nav.brandName')}</Link>
-          <p className="mt-3 text-sm text-stone-300">{en ? 'Wear the moments that matter.' : '把重要的时光，留在腕间。'}</p>
+          <Link href={storefrontPath("/", language)} className="font-serif text-xl">{t('nav.brandName')}</Link>
+          <p className="mt-3 text-sm text-stone-300">{en ? 'Wear the moments that matter.' : traditional('把重要的时光，留在腕间。', language)}</p>
         </div>
-        {[[en ? 'Shop' : '选购', shopping], [en ? 'Product support' : '商品与售后', support]].map(([title, links]) => (
+        {[[en ? 'Shop' : traditional('选购', language), shopping], [en ? 'Product support' : traditional('商品与售后', language), support]].map(([title, links]) => (
           <div key={title}>
             <h2 className="text-base">{title}</h2>
             <ul className="mt-3 space-y-2 text-sm text-stone-300">

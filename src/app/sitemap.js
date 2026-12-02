@@ -1,3 +1,4 @@
+import { homePaths, storefrontAlternates } from '@/lib/storefront-paths'
 import prisma from '@/lib/prisma'
 import { incenseGuidePaths } from '@/components/practice/IncenseGuide'
 import { practicePaths } from '@/lib/practice'
@@ -11,8 +12,8 @@ import { databaseProductsPublished } from '@/lib/catalog-visibility'
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap() {
-  const paths = ['/', '/en', ...Object.values(practicePaths), ...Object.values(incenseGuidePaths), '/products', '/about', '/blog', '/forum', timingPath, '/archive', '/guide', '/products/lanterns', lanternGuidePath,
-    ...newCollections.map(({ href }) => href),
+  const paths = [...Object.values(homePaths), '/en/about', '/zh-hant/about', ...Object.values(practicePaths), ...Object.values(incenseGuidePaths), '/products', '/about', '/blog', '/forum', ...Object.values(storefrontAlternates(timingPath)), '/archive', '/guide', '/products/lanterns', lanternGuidePath,
+    ...newCollections.flatMap(({ href }) => Object.values(storefrontAlternates(href))),
     ...bracelets.map(({ id }) => `/archive?code=${encodeURIComponent(id)}`),
     ...lanterns.map(({ slug }) => `/products/lanterns/${slug}`)]
   const [products, posts] = await Promise.allSettled([

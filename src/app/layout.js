@@ -68,12 +68,12 @@ export default function RootLayout({ children }) {
               <CartProvider>
                 <SidebarProvider>
                   <SiteGuard>
-                    <Navbar />
+                    <Navbar language={getPageLanguage()} />
                     <ContentShell>
                       <main className="flex-1 motion-safe:animate-fadeIn">
                         {children}
                       </main>
-                      <Footer />
+                      <Footer language={getPageLanguage()} />
                     </ContentShell>
                   </SiteGuard>
                   <BackToTop />
