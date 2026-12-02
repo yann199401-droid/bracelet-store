@@ -10,7 +10,8 @@ export default function AboutPage({ searchParams }) {
   const en = locale === 'en'
   const lantern = lanterns.find(({ slug }) => slug === searchParams?.lantern)
   const collection = newCollections.find(({ id }) => id === searchParams?.collection)
-  const subject = lantern ? `${en ? 'Lantern inquiry' : '灯笼询价'} · ${lantern.code} · ${lantern.name[locale]}` : collection ? `${en ? 'Category inquiry' : '品类询价'} · ${collection.name[locale]}` : ''
+  const item = collection?.items.find(({ id }) => id === searchParams?.item)
+  const subject = lantern ? `${en ? 'Lantern inquiry' : '灯笼询价'} · ${lantern.code} · ${lantern.name[locale]}` : collection ? `${en ? 'Category inquiry' : '品类询价'} · ${collection.name[locale]}${item ? ` · ${item.name[locale]}` : ''}` : ''
 
   return (
     <div className="timing-page">

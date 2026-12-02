@@ -22,7 +22,7 @@ export function generateMetadata({ params }) {
 }
 
 export default function NewCollectionPage({ params }) {
-  const { id, name, description, directions, quote, image, imageAlt } = getCollection(params.category)
+  const { id, name, description, items, quote, image, imageAlt } = getCollection(params.category)
   const locale = getLocale()
   const en = locale === 'en'
 
@@ -41,29 +41,67 @@ export default function NewCollectionPage({ params }) {
           <figure className="timing-card">
             <div className="relative aspect-[4/3]">
               <Image src={image} alt={imageAlt[locale]} fill priority
-                sizes="(max-width: 767px) 100vw, 50vw" className="object-cover" />
+                sizes="(max-width: 767px) 100vw, 50vw" className="object-contain bg-white" />
             </div>
-            <figcaption className="px-4 py-2 text-xs text-stone-700">
-              {en ? 'Illustration of planned styles. Actual samples will be photographed separately.' : '款式示意，实物以样品照片为准。'}
-            </figcaption>
           </figure>
         </div>
       </div>
       <div className="timing-shell py-10">
-        <h2 className="timing-heading">{en ? 'Planned styles' : '首批选款方向'}</h2>
-        <ul className="grid gap-3 sm:grid-cols-3">
-          {directions.map((style) => (
-            <li key={style.en} className="timing-card">
-              <figure>
-                <div className="relative aspect-square bg-stone-100">
-                  <Image src={style.image} alt={style[locale]} fill
-                    sizes="(max-width: 639px) 100vw, 33vw" className="object-cover" />
-                </div>
-                <figcaption className="flex flex-wrap items-baseline justify-between gap-2 p-4">
-                  <span className="text-lg">{style[locale]}</span>
-                  <span className="text-xs text-stone-700">{en ? 'Style illustration' : '款式示意'}</span>
-                </figcaption>
-              </figure>
+        <h2 className="timing-heading">{en ? 'Styles and specifications' : '款式与规格'}</h2>
+        <ul className="grid items-start gap-5 md:grid-cols-2">
+          {items.map((item) => (
+            <li key={item.id} id={item.id} className="timing-card scroll-mt-24">
+              <div className="relative aspect-[4/3] bg-white">
+                <Image src={item.images[0]} alt={item.name[locale]} fill
+                  sizes="(max-width: 767px) 100vw, 50vw" className="object-contain" />
+              </div>
+              <div className="space-y-3 p-5">
+                <h3 className="text-2xl">{item.name[locale]}</h3>
+                {item.details[locale].map((detail) => (
+                  <p key={detail} className="leading-relaxed text-stone-700">{detail}</p>
+                ))}
+                {item.sizes && (
+                  <table className="w-full border-collapse text-left text-sm">
+                    <caption className="pb-2 text-left font-semibold">{en ? 'Approximate dimensions' : '参考尺寸'}</caption>
+                    <thead>
+                      <tr className="border-b border-stone-300">
+                        <th scope="col" className="py-2">{en ? 'Size' : '型号'}</th>
+                        <th scope="col">{en ? 'Rim diameter (cm)' : '口径（cm）'}</th>
+                        <th scope="col">{en ? 'Height (cm)' : '高度（cm）'}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {item.sizes.map(([diameter, height], index) => (
+                        <tr key={diameter} className="border-b border-stone-200">
+                          <th scope="row" className="py-1 font-normal">{en ? index + 1 : `${index + 1} 号`}</th>
+                          <td>{diameter}</td>
+                          <td>{height}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                )}
+                <details>
+                  <summary className="timing-link cursor-pointer">
+                    {en ? 'View more photos' : '查看更多图片'} ({item.images.length - 1})
+                  </summary>
+                  <ul className="mt-3 grid grid-cols-2 gap-2">
+                    {item.images.slice(1).map((src, index) => {
+                      const label = en ? `${item.name.en}, image ${index + 2}` : `${item.name.zh}，图片 ${index + 2}`
+                      return (
+                        <li key={src}>
+                          <a href={src} aria-label={label} className="relative block aspect-square bg-white">
+                            <Image src={src} alt={label} fill sizes="(max-width: 767px) 50vw, 25vw" className="object-contain" />
+                          </a>
+                        </li>
+                      )
+                    })}
+                  </ul>
+                </details>
+                <Link href={`/about?collection=${id}&item=${item.id}#contact`} className="timing-button">
+                  {en ? 'Inquire about this style' : '按款询价'}
+                </Link>
+              </div>
             </li>
           ))}
         </ul>
@@ -74,8 +112,8 @@ export default function NewCollectionPage({ params }) {
             {en ? 'Read the incense holder sizing guide' : '查看香座尺寸选购指南'}
           </Link>}
           <p className="text-sm text-stone-700">{en
-            ? 'Samples are being selected. Specifications, prices and availability are confirmed by inquiry.'
-            : '样品正在筛选。规格、报价和供货情况以询价确认为准。'}</p>
+            ? 'Pricing, availability and lead time are confirmed by inquiry.'
+            : '报价、供货情况和交期请通过询价确认。'}</p>
         </section>
       </div>
     </div>
