@@ -1,10 +1,11 @@
 import Link from 'next/link'
 import { getLocale } from '@/lib/i18n-server'
 import LanternCard from './LanternCard'
+import StructuredData from '@/components/ui/StructuredData'
+import { lanternCatalogPath as path, lanternGuidePath, siteUrl } from '@/lib/seo'
 import lanterns from './catalog.json'
 import { LANTERN_LEAD_TIME, LANTERN_MINIMUM_QUANTITY } from '@/lib/lantern-specs'
 
-const path = '/products/lanterns'
 const shapes = [
   { id: '', zh: '全部', en: 'All designs' },
   { id: 'round', zh: '圆形', en: 'Round' },
@@ -28,6 +29,18 @@ export default function LanternsPage({ searchParams }) {
 
   return (
     <div className="timing-page">
+      <StructuredData data={{
+        '@context': 'https://schema.org',
+        '@type': 'CollectionPage',
+        name: en ? 'Japanese & Korean Lanterns' : '日韩灯笼',
+        url: siteUrl(path),
+        mainEntity: {
+          '@type': 'ItemList',
+          itemListElement: items.map((item, index) => ({
+            '@type': 'ListItem', position: index + 1, name: item.name[locale], url: siteUrl(`${path}/${item.slug}`),
+          })),
+        },
+      }} />
       <header className="border-b border-stone-200 bg-[#eee5d7]">
         <div className="timing-shell py-11">
           <Link href="/products" className="timing-link text-sm">{en ? 'All categories' : '全部品类'}</Link>
@@ -40,6 +53,11 @@ export default function LanternsPage({ searchParams }) {
           </p>
         </div>
       </header>
+      <div className="timing-shell pt-5">
+        <Link href={lanternGuidePath} className="timing-link text-sm">
+          {en ? 'Restaurant lantern size and bulk-order guide' : '餐厅灯笼尺寸与批量采购指南（英文）'}
+        </Link>
+      </div>
       <div className="timing-shell py-8">
         <nav aria-label={en ? 'Lantern shapes' : '按灯笼形状筛选'} className="mb-6 flex flex-wrap gap-2">
           {shapes.map((item) => (

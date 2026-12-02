@@ -4,6 +4,8 @@ import { notFound } from 'next/navigation'
 import { getLocale } from '@/lib/i18n-server'
 import lanterns from '../catalog.json'
 import ProductInquiry from '@/components/inquiry/ProductInquiry'
+import StructuredData from '@/components/ui/StructuredData'
+import { lanternCatalogPath, siteUrl } from '@/lib/seo'
 import { LANTERN_LEAD_TIME, LANTERN_MINIMUM_QUANTITY, LONG_LANTERN_SIZES } from '@/lib/lantern-specs'
 
 export function generateMetadata({ params }) {
@@ -12,7 +14,9 @@ export function generateMetadata({ params }) {
   const locale = getLocale()
   return {
     title: item.name[locale],
-    description: item.description[locale],
+    description: locale === 'en'
+      ? `${item.description.en} Design ${item.code}. Minimum order ${LANTERN_MINIMUM_QUANTITY} pcs; lead time ${LANTERN_LEAD_TIME} days. Request a quote.`
+      : `${item.description.zh} 款号 ${item.code}，${LANTERN_MINIMUM_QUANTITY} 个起订，交期 ${LANTERN_LEAD_TIME} 天，支持按款询价。`,
     alternates: { canonical: `/products/lanterns/${item.slug}` },
     openGraph: { images: [{ url: item.image, width: item.width, height: item.height }] },
   }
@@ -26,6 +30,15 @@ export default function LanternPage({ params }) {
 
   return (
     <div className="timing-page">
+      <StructuredData data={{
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: en ? 'Home' : '首页', item: siteUrl('/') },
+          { '@type': 'ListItem', position: 2, name: en ? 'Lanterns' : '日韩灯笼', item: siteUrl(lanternCatalogPath) },
+          { '@type': 'ListItem', position: 3, name: item.name[locale], item: siteUrl(`${lanternCatalogPath}/${item.slug}`) },
+        ],
+      }} />
       <div className="timing-shell py-10">
         <Link href="/products/lanterns" className="timing-link text-sm">{en ? 'Japanese & Korean Lanterns' : '返回日韩灯笼'}</Link>
         <div className="mt-6 grid items-start gap-7 md:grid-cols-2">

@@ -1,4 +1,6 @@
 import './globals.css'
+import StructuredData from '@/components/ui/StructuredData'
+import { siteUrl, siteOrigin } from '@/lib/seo'
 import Navbar from '@/components/layout/Navbar'
 import Footer from '@/components/layout/Footer'
 import ContentShell from '@/components/layout/ContentShell'
@@ -12,10 +14,8 @@ import { I18nProvider } from '@/lib/I18nContext'
 import { SidebarProvider } from '@/lib/SidebarContext'
 import { getLocale } from '@/lib/i18n-server'
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://myzenbeads.com'
-
 export const metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(siteOrigin),
   title: {
     default: '禅意手作 | Zen Craft Bracelets — 天然木石手串',
     template: '%s | 禅意手作 Zen Craft Bracelets',
@@ -54,6 +54,14 @@ export default function RootLayout({ children }) {
   return (
     <html lang={locale === 'en' ? 'en' : 'zh-CN'}>
       <body className="min-h-screen bg-chinese-ink text-gray-200">
+        <StructuredData data={{
+          '@context': 'https://schema.org',
+          '@type': 'Organization',
+          '@id': siteUrl('/#organization'),
+          name: 'MyZenBeads',
+          alternateName: '禅意手作',
+          url: siteOrigin,
+        }} />
         <I18nProvider initialLocale={locale}>
           <ToastProvider>
             <AuthProvider>

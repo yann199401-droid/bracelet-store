@@ -1,11 +1,13 @@
-export const dynamic = 'force-dynamic'
+import { siteUrl } from '@/lib/seo'
+
+const privatePaths = ['/api/', '/admin', '/checkout', '/order/', '/payment/']
 
 export default function robots() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3457'
   return {
     rules: [
-      { userAgent: '*', allow: '/', disallow: '/api/' },
+      { userAgent: '*', allow: '/', disallow: privatePaths },
+      { userAgent: 'OAI-SearchBot', allow: '/', disallow: privatePaths },
     ],
-    sitemap: `${siteUrl}/sitemap.xml`,
+    sitemap: siteUrl('/sitemap.xml'),
   }
 }
