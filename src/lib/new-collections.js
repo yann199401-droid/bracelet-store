@@ -10,9 +10,9 @@ export const newCollections = [
       en: 'Explore incense holders by stick fit, ash-catching area and footprint for desks, gifts and meditation spaces.',
     },
     directions: [
-      { zh: '长条接灰香盘', en: 'Long incense ash tray' },
-      { zh: '圆形多孔香座', en: 'Round multi-hole incense holder' },
-      { zh: '小型带盖香炉', en: 'Small lidded incense burner' },
+      { zh: '长条接灰香盘', en: 'Long incense ash tray', image: '/images/collections/previews/incense-ash-tray.webp' },
+      { zh: '圆形多孔香座', en: 'Round multi-hole incense holder', image: '/images/collections/previews/round-incense-holder.webp' },
+      { zh: '小型带盖香炉', en: 'Small lidded incense burner', image: '/images/collections/previews/lidded-incense-burner.webp' },
     ],
     quote: {
       zh: '询价时请注明所需器形、线香直径、采购数量和收货地区。',
@@ -30,8 +30,8 @@ export const newCollections = [
       en: 'A planned selection of two small metal singing bowl sizes for personal practice and yoga spaces.',
     },
     directions: [
-      { zh: '小型金属颂钵', en: 'Compact metal singing bowl' },
-      { zh: '较大号金属颂钵', en: 'Larger metal singing bowl' },
+      { zh: '小型金属颂钵', en: 'Compact metal singing bowl', image: '/images/collections/previews/compact-singing-bowl.webp' },
+      { zh: '较大号金属颂钵', en: 'Larger metal singing bowl', image: '/images/collections/previews/larger-singing-bowl.webp' },
     ],
     quote: {
       zh: '询价时请注明使用场景、偏好的口径和音色、采购数量及收货地区。敲棒和垫圈可一并咨询。',

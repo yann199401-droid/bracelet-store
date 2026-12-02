@@ -52,7 +52,18 @@ export default function NewCollectionPage({ params }) {
         <h2 className="timing-heading">{en ? 'Planned styles' : '首批选款方向'}</h2>
         <ul className="grid gap-3 sm:grid-cols-3">
           {directions.map((style) => (
-            <li key={style.en} className="timing-card px-5 py-4 text-lg">{style[locale]}</li>
+            <li key={style.en} className="timing-card">
+              <figure>
+                <div className="relative aspect-square bg-stone-100">
+                  <Image src={style.image} alt={style[locale]} fill
+                    sizes="(max-width: 639px) 100vw, 33vw" className="object-cover" />
+                </div>
+                <figcaption className="flex flex-wrap items-baseline justify-between gap-2 p-4">
+                  <span className="text-lg">{style[locale]}</span>
+                  <span className="text-xs text-stone-700">{en ? 'AI illustration' : 'AI 示意图'}</span>
+                </figcaption>
+              </figure>
+            </li>
           ))}
         </ul>
         <section className="mt-8 max-w-2xl space-y-2">
