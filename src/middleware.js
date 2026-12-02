@@ -9,5 +9,5 @@ export function middleware(request) {
 }
 
 export const config = {
-  matcher: ['/', '/practice', '/en/:path*', '/th/:path*'],
+  matcher: ['/', '/practice', '/guides/incense-holders', '/en/:path*', '/th/:path*'],
 }

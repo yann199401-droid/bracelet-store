@@ -2,6 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getLocale } from '@/lib/i18n-server'
+import { incenseGuidePaths } from '@/components/practice/IncenseGuide'
 import { newCollections } from '@/lib/new-collections'
 
 function getCollection(category) {
@@ -69,6 +70,9 @@ export default function NewCollectionPage({ params }) {
         <section className="mt-8 max-w-2xl space-y-2">
           <h2 className="text-2xl">{en ? 'What to include in your inquiry' : '询价时请提供'}</h2>
           <p className="leading-relaxed text-stone-700">{quote[locale]}</p>
+          {id === 'incense-holders' && <Link href={incenseGuidePaths[en ? 'en' : 'zh-CN']} className="timing-link inline-block">
+            {en ? 'Read the incense holder sizing guide' : '查看香座尺寸选购指南'}
+          </Link>}
           <p className="text-sm text-stone-700">{en
             ? 'Samples are being selected. Specifications, prices and availability are confirmed by inquiry.'
             : '样品正在筛选。规格、报价和供货情况以询价确认为准。'}</p>

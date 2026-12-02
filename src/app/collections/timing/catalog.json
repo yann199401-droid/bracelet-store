@@ -11,7 +11,8 @@
     },
     "spec": "8 mm",
     "stock": 300,
-    "image": "/images/collections/timing/light-brown-wood-mala-front.webp"
+    "image": "/images/collections/timing/light-brown-wood-mala-front.webp",
+    "use": "long-strand"
   },
   {
     "id": "dark-brown-wood-mala",
@@ -25,7 +26,8 @@
     },
     "spec": "6 mm",
     "stock": 300,
-    "image": "/images/collections/timing/dark-brown-wood-mala-front.webp"
+    "image": "/images/collections/timing/dark-brown-wood-mala-front.webp",
+    "use": "long-strand"
   },
   {
     "id": "black-bead-mala",
@@ -39,7 +41,8 @@
     },
     "spec": "",
     "stock": 300,
-    "image": "/images/collections/timing/black-bead-mala-front.webp"
+    "image": "/images/collections/timing/black-bead-mala-front.webp",
+    "use": "long-strand"
   },
   {
     "id": "multicolor-bead-bracelet",
@@ -53,7 +56,8 @@
     },
     "spec": "",
     "stock": 300,
-    "image": "/images/collections/timing/multicolor-bead-bracelet-front.webp"
+    "image": "/images/collections/timing/multicolor-bead-bracelet-front.webp",
+    "use": "wristwear"
   },
   {
     "id": "multicolor-bead-mala",
@@ -67,7 +71,8 @@
     },
     "spec": "",
     "stock": 300,
-    "image": "/images/collections/timing/multicolor-bead-mala-front.webp"
+    "image": "/images/collections/timing/multicolor-bead-mala-front.webp",
+    "use": "multi-wrap"
   },
   {
     "id": "red-sandalwood-bracelet-10mm",
@@ -81,7 +86,8 @@
     },
     "spec": "10 mm、19 颗",
     "stock": 300,
-    "image": "/images/collections/timing/red-sandalwood-bracelet-10mm-front.webp"
+    "image": "/images/collections/timing/red-sandalwood-bracelet-10mm-front.webp",
+    "use": "wristwear"
   },
   {
     "id": "red-sandalwood-tassel-10mm",
@@ -95,7 +101,8 @@
     },
     "spec": "10 mm、19 颗",
     "stock": 300,
-    "image": "/images/collections/timing/red-sandalwood-tassel-10mm-front.webp"
+    "image": "/images/collections/timing/red-sandalwood-tassel-10mm-front.webp",
+    "use": "wristwear"
   },
   {
     "id": "orange-wood-mala",
@@ -109,7 +116,8 @@
     },
     "spec": "",
     "stock": 300,
-    "image": "/images/collections/timing/orange-wood-mala-front.webp"
+    "image": "/images/collections/timing/orange-wood-mala-front.webp",
+    "use": "long-strand"
   },
   {
     "id": "green-bead-pendant-bracelet",
@@ -123,7 +131,8 @@
     },
     "spec": "",
     "stock": 300,
-    "image": "/images/collections/timing/green-bead-pendant-bracelet-front.webp"
+    "image": "/images/collections/timing/green-bead-pendant-bracelet-front.webp",
+    "use": "wristwear"
   },
   {
     "id": "green-bead-mala",
@@ -137,6 +146,7 @@
     },
     "spec": "",
     "stock": 300,
-    "image": "/images/collections/timing/green-bead-mala-front.webp"
+    "image": "/images/collections/timing/green-bead-mala-front.webp",
+    "use": "long-strand"
   }
 ]

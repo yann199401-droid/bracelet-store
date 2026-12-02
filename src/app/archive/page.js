@@ -1,3 +1,4 @@
+import { beadUses } from '@/lib/practice'
 import { databaseProductsPublished } from '@/lib/catalog-visibility'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -65,6 +66,7 @@ export default async function ArchivePage({ searchParams }) {
         {design && (
           <article className="timing-card p-6">
             <h2 className="text-2xl">{design.name[locale]}</h2>
+            <p className="timing-kicker mt-2">{beadUses[design.use][locale]}</p>
             <div className="relative mt-4 aspect-square w-full max-w-[240px] overflow-hidden rounded bg-stone-100">
               <Image src={design.image} alt={design.name[locale]} fill sizes="240px" className="object-contain" />
             </div>

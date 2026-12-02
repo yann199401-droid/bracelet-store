@@ -6,6 +6,8 @@ import catalog from './collections/timing/catalog.json'
 import lanterns from './products/lanterns/catalog.json'
 import { newCollections } from '@/lib/new-collections'
 import { practicePaths } from '@/lib/practice'
+import { incenseGuidePaths } from '@/components/practice/IncenseGuide'
+import { LANTERN_MINIMUM_QUANTITY, LANTERN_LEAD_TIME } from '@/lib/lantern-specs'
 
 export const dynamic = 'force-dynamic'
 
@@ -68,9 +70,21 @@ export default async function HomePage() {
             </Link>
           ))}
         </div>
-        <Link href={practice} className="timing-link mt-6 inline-block">
-          {en ? 'Read the guide to choosing beads' : '念珠与日常手串怎么选'}
-        </Link>
+      </section>
+
+      <section className="timing-shell pb-12" aria-labelledby="buying-guides">
+        <h2 id="buying-guides" className="timing-heading">{en ? 'Buying guides and product records' : '选购指南与档案'}</h2>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Link href={practice} className="timing-card p-5">
+            <h3 className="text-xl">{en ? 'Choose prayer beads and bracelets' : '念珠珠数与尺寸怎么看'}</h3>
+          </Link>
+          <Link href={incenseGuidePaths[en ? 'en' : 'zh-CN']} className="timing-card p-5">
+            <h3 className="text-xl">{en ? 'Match a holder to your incense' : '香座怎么按线香尺寸选'}</h3>
+          </Link>
+          <Link href="/archive" className="timing-card p-5">
+            <h3 className="text-xl">{en ? 'Product archive' : '产品档案'}</h3>
+          </Link>
+        </div>
       </section>
 
       <section className="border-y border-stone-200 bg-white/60">
@@ -80,7 +94,10 @@ export default async function HomePage() {
             <p className="mb-5 text-stone-700">{en
               ? 'Lanterns for shopfronts and interiors, from bamboo prints to restaurant lettering.'
               : '从竹影、梅枝到餐饮字样，为门店悬挂与室内陈列挑一盏灯。'}</p>
-            <Link href="/products/lanterns" className="timing-button">{en ? 'Explore lanterns' : '浏览灯笼'}</Link>
+            <p className="mb-5 text-sm font-medium text-stone-700">
+              {en ? `MOQ ${LANTERN_MINIMUM_QUANTITY} pcs · Lead time ${LANTERN_LEAD_TIME} days` : `${LANTERN_MINIMUM_QUANTITY} 个起订 · 交期 ${LANTERN_LEAD_TIME} 天`}
+            </p>
+            <Link href="/products/lanterns" className="timing-button">{en ? 'Choose a lantern and request a quote' : '选款并询价'}</Link>
           </div>
           <div className="grid grid-cols-2 gap-3">
             {[lanterns[0], lanterns[3]].map((item) => (
@@ -94,9 +111,9 @@ export default async function HomePage() {
       </section>
 
       <section className="timing-shell grid gap-4 py-12 sm:grid-cols-3">
-        <Link href="/archive" className="timing-card p-6">
-          <h2 className="text-2xl">{en ? 'Product archive' : '产品档案'}</h2>
-          <p className="mt-2 text-sm text-stone-700">{en ? 'Look up a style and see where its material information comes from.' : '按款式编号或 SKU 查阅规格，了解材质信息来自哪里。'}</p>
+        <Link href="/about#contact" className="timing-card p-6">
+          <h2 className="text-2xl">{en ? 'Contact us' : '联系我们'}</h2>
+          <p className="mt-2 text-sm text-stone-700">{en ? 'Share the design, quantity and destination for a quote.' : '提供款式、数量和收货地区，我们会按款报价。'}</p>
         </Link>
         <Link href="/guide" className="timing-card p-6">
           <h2 className="text-2xl">{en ? 'Fit and care' : '手围和保养'}</h2>

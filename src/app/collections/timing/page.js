@@ -1,3 +1,4 @@
+import { beadUses } from '@/lib/practice'
 import Image from 'next/image'
 import Link from 'next/link'
 import { getLocale } from '@/lib/i18n-server'
@@ -66,6 +67,7 @@ export default function TimingCollectionPage({ searchParams }) {
               </a>
               <div className="space-y-3 p-4">
                 <h2 className="text-lg">{item.name[locale]}</h2>
+                <p className="timing-kicker">{beadUses[item.use][locale]}</p>
                 <p className="text-sm leading-relaxed text-stone-700">{item.material[locale]}</p>
                 {item.spec && (
                   <p className="text-sm text-stone-700">
