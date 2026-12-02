@@ -1,3 +1,4 @@
+import { thaiCollections } from '@/lib/th-collections'
 import { traditional } from '@/lib/traditional'
 import { storefrontPath } from '@/lib/storefront-paths'
 import Image from 'next/image'
@@ -111,6 +112,20 @@ export default function PracticeLanding({ locale }) {
             {locale === 'th' && <Link href={practicePaths.en} className="timing-link mt-3 inline-block text-sm">{page.sampleLink}</Link>}
           </div>
         </section>
+
+        {locale === 'th' && (
+          <section className="mt-7">
+            <h2 className="timing-heading">เลือกอุปกรณ์สำหรับการปฏิบัติ</h2>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {Object.entries(thaiCollections).map(([id, collection]) => (
+                <Link key={id} href={storefrontPath(`/collections/${id}`, locale)} className="timing-card p-5">
+                  <h3 className="text-xl">{collection.name}</h3>
+                  <p className="mt-2 text-sm leading-relaxed">{collection.description}</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         <section id="inquiry" className="timing-card mt-7 scroll-mt-24 p-5">
           <h2 className="mb-4 text-2xl">{page.inquiry}</h2>

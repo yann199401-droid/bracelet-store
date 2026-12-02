@@ -12,7 +12,7 @@ import { databaseProductsPublished } from '@/lib/catalog-visibility'
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap() {
-  const paths = [...Object.values(homePaths), '/en/about', '/zh-hant/about', ...Object.values(practicePaths), ...Object.values(incenseGuidePaths), '/products', '/about', '/blog', '/forum', ...Object.values(storefrontAlternates(timingPath)), '/archive', '/guide', '/products/lanterns', lanternGuidePath,
+  const paths = [...Object.values(homePaths), ...Object.values(storefrontAlternates('/about')), ...Object.values(practicePaths), ...Object.values(incenseGuidePaths), '/products', '/blog', '/forum', ...Object.values(storefrontAlternates(timingPath)), '/archive', '/guide', '/products/lanterns', lanternGuidePath,
     ...newCollections.flatMap(({ href }) => Object.values(storefrontAlternates(href))),
     ...bracelets.map(({ id }) => `/archive?code=${encodeURIComponent(id)}`),
     ...lanterns.map(({ slug }) => `/products/lanterns/${slug}`)]

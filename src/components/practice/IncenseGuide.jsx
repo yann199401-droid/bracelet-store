@@ -1,8 +1,10 @@
+import { storefrontPath } from '@/lib/storefront-paths'
 import Link from 'next/link'
 
 export const incenseGuidePaths = {
   'zh-CN': '/guides/incense-holders',
   en: '/en/guides/incense-holders',
+  th: '/th/guides/incense-holders',
 }
 
 const copy = {
@@ -24,6 +26,15 @@ const copy = {
       ['Check what a lidded burner can hold', 'Ask for internal dimensions, ventilation and compatible incense types. Place it on a stable, heat-resistant surface away from flammable items, and stay nearby while incense is burning.'],
     ],
   },
+  th: {
+    title: 'วิธีเลือกที่วางธูปให้พอดีกับก้านธูป',
+    description: 'เปรียบเทียบถาด ที่ปักธูปแบบกลม และเตาเผาธูปแบบมีฝา โดยดูเส้นผ่านศูนย์กลาง ความยาว และตำแหน่งที่เถ้าจะตก',
+    sections: [
+      ['วัดปลายด้านที่จะเสียบลงในที่ปัก', 'ถ้าเป็นธูปที่มีแกนไม้ไผ่ ให้วัดส่วนแกนที่โผล่ออกมา ถ้าเป็นธูปไร้แกน ให้วัดตัวก้าน แจ้งขนาดนี้ตอนสอบถามเพื่อตรวจสอบความกว้างและความลึกของรู'],
+      ['ดูตำแหน่งที่เถ้าจะตก', 'ลองวางธูปที่ยังไม่ได้จุดในตำแหน่งที่จะใช้ แล้วดูว่าส่วนที่จะไหม้อยู่เหนือถาดรองหรือไม่ สำหรับที่ปักแบบหลายรู ให้ลองวางทีละรูเพื่อดูว่าควรใช้ถาดรองเถ้าแยกหรือไม่'],
+      ['ตรวจสอบว่าเตาแบบมีฝาใช้กับธูปชนิดใด', 'สอบถามขนาดด้านใน ช่องระบายอากาศ และชนิดธูปที่ใช้ได้ วางเตาบนพื้นผิวที่มั่นคงและทนความร้อน ห่างจากวัสดุไวไฟ และคอยดูขณะจุดธูป'],
+    ],
+  },
 }
 
 export function incenseGuideMetadata(lang) {
@@ -36,13 +47,21 @@ export function incenseGuideMetadata(lang) {
 
 export default function IncenseGuide({ lang }) {
   const { title, description, sections } = copy[lang]
-  const en = lang === 'en'
+  const labels = {
+    'zh-CN': ['指南导航', '香座与香炉', '咨询适配尺寸与报价'],
+    en: ['Guide navigation', 'Incense holders', 'Ask about fit and pricing'],
+    th: ['เมนูคู่มือ', 'ที่วางธูปและเตาเผาธูป', 'สอบถามขนาดที่เหมาะสมและราคา'],
+  }
+  const [navigation, category, inquiry] = labels[lang]
   return (
     <div lang={lang} className="timing-page">
       <div className="timing-shell max-w-4xl py-12 md:py-16">
-        <nav className="mb-6 flex flex-wrap gap-5 text-sm" aria-label={en ? 'Guide navigation' : '指南导航'}>
-          <Link href={en ? '/en/collections/incense-holders' : '/collections/incense-holders'} className="timing-link">{en ? 'Incense holders' : '香座与香炉'}</Link>
-          <Link href={incenseGuidePaths[en ? 'zh-CN' : 'en']} hrefLang={en ? 'zh-CN' : 'en'} className="timing-link">{en ? '中文' : 'English'}</Link>
+        <nav className="mb-6 flex flex-wrap gap-5 text-sm" aria-label={navigation}>
+          <Link href={storefrontPath('/collections/incense-holders', lang)} className="timing-link">{category}</Link>
+          {Object.entries({ 'zh-CN': '简体中文', en: 'English', th: 'ภาษาไทย' }).map(([locale, name]) => (
+            <Link key={locale} href={incenseGuidePaths[locale]} hrefLang={locale}
+              aria-current={locale === lang ? 'page' : undefined} className="timing-link">{name}</Link>
+          ))}
         </nav>
         <h1 className="text-4xl leading-tight sm:text-5xl">{title}</h1>
         <p className="mt-5 max-w-2xl leading-loose text-stone-700">{description}</p>
@@ -54,8 +73,8 @@ export default function IncenseGuide({ lang }) {
             </section>
           ))}
         </div>
-        <Link href={en ? '/en/about?collection=incense-holders#contact' : '/about?collection=incense-holders#contact'} className="timing-button mt-7">
-          {en ? 'Ask about fit and pricing' : '咨询适配尺寸与报价'}
+        <Link href={storefrontPath('/about?collection=incense-holders#contact', lang)} className="timing-button mt-7">
+          {inquiry}
         </Link>
       </div>
     </div>

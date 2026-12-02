@@ -1,3 +1,5 @@
+import { thaiCollections } from '@/lib/th-collections'
+import { storefrontAlternates } from '@/lib/storefront-paths'
 import PracticeInquiry from '@/components/practice/PracticeInquiry'
 import { traditional } from '@/lib/traditional'
 import Link from 'next/link'
@@ -8,7 +10,7 @@ import lanterns from '../products/lanterns/catalog.json'
 import { newCollections } from '@/lib/new-collections'
 
 export const metadata = {
-  alternates: { canonical: '/about', languages: { 'zh-CN': '/about', en: '/en/about', 'zh-Hant': '/zh-hant/about' } },
+  alternates: { canonical: '/about', languages: storefrontAlternates('/about') },
 }
 
 export default function AboutPage({ searchParams }) {
@@ -19,15 +21,19 @@ export default function AboutPage({ searchParams }) {
   const collection = newCollections.find(({ id }) => id === searchParams?.collection)
   const item = collection?.items.find(({ id }) => id === searchParams?.item)
   const translate = (text) => traditional(text, language)
-  const subject = lantern
+  const thai = language === 'th'
+  const thaiCollection = collection && thaiCollections[collection.id]
+  const subject = thai
+    ? ['ขอใบเสนอราคา', thaiCollection?.name, item && thaiCollection?.items[item.id]?.name].filter(Boolean).join(' · ')
+    : lantern
     ? [en ? 'Lantern inquiry' : translate('灯笼询价'), lantern.code, translate(lantern.name[locale])].join(' · ')
     : [en ? 'Product inquiry' : translate('品类询价'), collection && translate(collection.name[locale]), item && translate(item.name[locale])].filter(Boolean).join(' · ')
 
-  if (language === 'en' || language === 'zh-Hant') {
+  if (thai || language === 'en' || language === 'zh-Hant') {
     return (
       <div className="timing-page">
         <section id="contact" className="timing-shell max-w-3xl py-12">
-          <h1 className="timing-heading">{en ? 'Request a quote' : '詢問報價'}</h1>
+          <h1 className="timing-heading">{thai ? 'ขอใบเสนอราคา' : en ? 'Request a quote' : '詢問報價'}</h1>
           {(collection || lantern) && <p className="mb-4">{subject}</p>}
           <PracticeInquiry key={subject} locale={language} subject={subject} />
         </section>

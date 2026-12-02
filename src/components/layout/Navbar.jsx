@@ -72,13 +72,19 @@ export default function Navbar({ language }) {
 
   const home = storefrontPath('/', language || (locale === 'en' ? 'en' : 'zh-CN'))
   const basePath = pathname.replace(/^\/(en|zh-hant|th)(?=\/|$)/, '') || '/'
-  const languagePaths = ['/', '/practice', '/collections/timing', '/collections/incense-holders',
-    '/collections/singing-bowls', '/about'].includes(basePath) ? storefrontAlternates(basePath) : null
+  const hasLanguageLinks = ['/', '/practice', '/collections/timing', '/collections/incense-holders',
+    '/collections/singing-bowls', '/about'].includes(basePath)
+  const languagePaths = hasLanguageLinks ? { th: '/th/practice', ...storefrontAlternates(basePath) } : null
 
-  const navItems = [
+  const navItems = language === 'th' ? [
+    { href: home, label: 'การปฏิบัติประจำวัน' },
+    { href: '/th/collections/incense-holders', label: 'ที่วางธูป' },
+    { href: '/th/collections/singing-bowls', label: 'ชามเสียง' },
+    { href: '/th/about', label: 'ติดต่อเรา' },
+  ] : [
     { href: home, label: t('nav.home') },
     { href: '/products', label: t('nav.products') },
-    { href: storefrontPath('/practice', language || locale), label: locale === 'en' ? 'Practice' : traditional('日常修习', language) },
+    { href: storefrontPath('/practice', language || locale), label: language === 'th' ? 'การปฏิบัติ' : locale === 'en' ? 'Practice' : traditional('日常修习', language) },
     { href: '/promotions', label: t('nav.promotions') },
     { href: '/blog', label: t('nav.blog') },
     { href: storefrontPath('/about', language), label: t('nav.about') },
@@ -146,10 +152,10 @@ export default function Navbar({ language }) {
             {/* Language Switcher */}
             {languagePaths ? (
               <div className="flex flex-wrap items-center gap-1 text-[11px] text-stone-100" aria-label="Languages">
-                {Object.entries({ 'zh-CN': '简', en: 'EN', 'zh-Hant': '繁' }).map(([code, label]) => (
+                {Object.entries({ 'zh-CN': '简', en: 'EN', 'zh-Hant': '繁', th: 'ไทย' }).map(([code, label]) => (
                   <a key={code} href={languagePaths[code]} hrefLang={code}
                     aria-current={pathname === languagePaths[code] ? 'page' : undefined}
-                    aria-label={{ 'zh-CN': '简体中文', en: 'English', 'zh-Hant': '繁體中文' }[code]}
+                    aria-label={{ 'zh-CN': '简体中文', en: 'English', 'zh-Hant': '繁體中文', th: 'ภาษาไทย' }[code]}
                     className="rounded border border-stone-400/60 px-1.5 py-1 aria-[current=page]:bg-white/20">{label}</a>
                 ))}
               </div>
@@ -192,7 +198,7 @@ export default function Navbar({ language }) {
             </button>
             ) : (
               <Link href={storefrontPath("/about#contact", language)} className="px-2 py-1 text-sm text-chinese-gold-light hover:underline">
-                {locale === 'en' ? 'Inquire' : traditional('询价', language)}
+                {language === 'th' ? 'ขอใบเสนอราคา' : locale === 'en' ? 'Inquire' : traditional('询价', language)}
               </Link>
             )}
 
