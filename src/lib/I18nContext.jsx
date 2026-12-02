@@ -1,33 +1,13 @@
 'use client'
 
-import { createContext, useContext, useState, useCallback } from 'react'
-import { useRouter } from 'next/navigation'
+import { createContext, useContext, useCallback } from 'react'
 import zh from '@/i18n/zh.json'
 import en from '@/i18n/en.json'
 
 const messages = { zh, en }
-const COOKIE_NAME = 'locale'
-
-function setCookie(name, value) {
-  document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=${365 * 24 * 60 * 60}; SameSite=Lax`
-}
-
 const I18nContext = createContext(null)
 
-export function I18nProvider({ children, initialLocale = 'zh' }) {
-  const [locale, setLocaleState] = useState(initialLocale)
-  const router = useRouter()
-
-  const setLocale = useCallback((newLocale) => {
-    setLocaleState(newLocale)
-    setCookie(COOKIE_NAME, newLocale)
-    router.refresh()
-  }, [router])
-
-  const toggleLocale = useCallback(() => {
-    setLocale(locale === 'zh' ? 'en' : 'zh')
-  }, [locale, setLocale])
-
+export function I18nProvider({ children, initialLocale: locale = 'en' }) {
   const t = useCallback((key, params = {}) => {
     const msg = messages[locale]?.[key]
     if (!msg) {
@@ -40,7 +20,7 @@ export function I18nProvider({ children, initialLocale = 'zh' }) {
   }, [locale])
 
   return (
-    <I18nContext.Provider value={{ locale, setLocale, toggleLocale, t }}>
+    <I18nContext.Provider value={{ locale, t }}>
       {children}
     </I18nContext.Provider>
   )

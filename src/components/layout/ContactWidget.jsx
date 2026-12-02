@@ -35,7 +35,7 @@ const contacts = [
   },
 ]
 
-export default function ContactWidget() {
+export default function ContactWidget({ language }) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -71,7 +71,7 @@ export default function ContactWidget() {
         className="w-12 h-12 bg-chinese-ink border border-chinese-gold/40 rounded-full
                    flex items-center justify-center hover:bg-chinese-gold/10 hover:border-chinese-gold
                    transition-all duration-200 shadow-lg cursor-pointer"
-        aria-label="联系我们"
+        aria-label={{ 'zh-Hant': '聯絡我們', th: 'ติดต่อเรา' }[language] || 'Contact us'}
       >
         {open ? (
           <svg className="w-5 h-5 text-chinese-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">

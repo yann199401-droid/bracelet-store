@@ -1,7 +1,6 @@
-export const practicePaths = { zh: '/practice', en: '/en/practice', th: '/th/practice', 'zh-Hant': '/zh-hant/practice' }
+export const practicePaths = { en: '/en/practice', th: '/th/practice', 'zh-Hant': '/zh-hant/practice' }
 
 export const practiceAlternates = {
-  'zh-CN': practicePaths.zh,
   en: practicePaths.en,
   th: practicePaths.th,
   'zh-Hant': practicePaths['zh-Hant'],

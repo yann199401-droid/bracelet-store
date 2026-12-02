@@ -66,15 +66,15 @@ export default function Navbar({ language }) {
   const { user, loading, logout } = useAuth()
   const toast = useToast()
   const pathname = usePathname()
-  const { t: translate, locale, toggleLocale } = useI18n()
+  const { t: translate, locale } = useI18n()
   const t = (key) => traditional(translate(key), language)
   const { isOpen, toggle, setOpen } = useSidebar()
 
-  const home = storefrontPath('/', language || (locale === 'en' ? 'en' : 'zh-CN'))
+  const home = storefrontPath('/', language || 'en')
   const basePath = pathname.replace(/^\/(en|zh-hant|th)(?=\/|$)/, '') || '/'
   const hasLanguageLinks = ['/', '/practice', '/collections/timing', '/collections/incense-holders',
     '/collections/singing-bowls', '/about'].includes(basePath)
-  const languagePaths = hasLanguageLinks ? { th: '/th/practice', ...storefrontAlternates(basePath) } : null
+  const languagePaths = { ...storefrontAlternates(hasLanguageLinks ? basePath : '/'), th: storefrontAlternates(basePath).th || '/th/practice' }
 
   const navItems = language === 'th' ? [
     { href: home, label: 'การปฏิบัติประจำวัน' },
@@ -150,23 +150,14 @@ export default function Navbar({ language }) {
           {/* Right: actions */}
           <div className="flex items-center gap-1">
             {/* Language Switcher */}
-            {languagePaths ? (
-              <div className="flex flex-wrap items-center gap-1 text-[11px] text-stone-100" aria-label="Languages">
-                {Object.entries({ 'zh-CN': '简', en: 'EN', 'zh-Hant': '繁', th: 'ไทย' }).map(([code, label]) => (
-                  <a key={code} href={languagePaths[code]} hrefLang={code}
-                    aria-current={pathname === languagePaths[code] ? 'page' : undefined}
-                    aria-label={{ 'zh-CN': '简体中文', en: 'English', 'zh-Hant': '繁體中文', th: 'ภาษาไทย' }[code]}
-                    className="rounded border border-stone-400/60 px-1.5 py-1 aria-[current=page]:bg-white/20">{label}</a>
-                ))}
-              </div>
-            ) : <button
-              onClick={toggleLocale}
-              className="px-2 py-1 text-[11px] text-chinese-gold border border-chinese-gold/40 rounded
-                         hover:bg-chinese-gold/10 transition-colors font-medium cursor-pointer"
-              aria-label="Switch language"
-            >
-              {locale === 'zh' ? 'EN' : '中'}
-            </button>}
+            <div className="flex flex-wrap items-center gap-1 text-[11px] text-stone-100" aria-label="Languages">
+              {Object.entries({ en: 'EN', 'zh-Hant': '繁中', th: 'ไทย' }).map(([code, label]) => (
+                <a key={code} href={languagePaths[code]} hrefLang={code}
+                  aria-current={pathname === languagePaths[code] ? 'page' : undefined}
+                  aria-label={{ en: 'English', 'zh-Hant': '繁體中文', th: 'ภาษาไทย' }[code]}
+                  className="rounded border border-stone-400/60 px-1.5 py-1 aria-[current=page]:bg-white/20">{label}</a>
+              ))}
+            </div>
 
             {/* Search */}
             <button

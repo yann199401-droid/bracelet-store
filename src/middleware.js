@@ -1,10 +1,16 @@
 import { NextResponse } from 'next/server'
 
 export function middleware(request) {
+  const { pathname } = request.nextUrl
+  const segment = pathname.split('/')[1]
+  if (!['en', 'th', 'zh-hant'].includes(segment)) {
+    const destination = request.nextUrl.clone()
+    destination.pathname = pathname === '/' ? '/en' : '/en' + pathname
+    return NextResponse.redirect(destination, 308)
+  }
+
   const headers = new Headers(request.headers)
-  const segment = request.nextUrl.pathname.split('/')[1]
-  const lang = segment === 'zh-hant' ? 'zh-Hant' : ['en', 'th'].includes(segment) ? segment : 'zh'
-  headers.set('x-storefront-language', lang)
+  headers.set('x-storefront-language', segment === 'zh-hant' ? 'zh-Hant' : segment)
   return NextResponse.next({ request: { headers } })
 }
 

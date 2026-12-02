@@ -17,27 +17,17 @@ import { getLocale, getPageLanguage } from '@/lib/i18n-server'
 export const metadata = {
   metadataBase: new URL(siteOrigin),
   title: {
-    default: '禅意手作 | Zen Craft Bracelets — 天然木石手串',
-    template: '%s | 禅意手作 Zen Craft Bracelets',
+    default: 'MyZenBeads | Objects for Daily Practice',
+    template: '%s | MyZenBeads',
   },
-  description: '浏览禅意手作的木石手串，按日常、出发与赠礼选择款式，查阅材质、规格和手围。',
-  keywords: ['手串', '木质手串', '石材手串', '禅意手作', 'Zen Craft Bracelets', '紫檀', '黄花梨', '和田玉', '玛瑙', '文玩', '天然木石手串'],
-  authors: [{ name: '禅意手作 | Zen Craft Bracelets' }],
+  description: 'Browse bead bracelets, incense holders, singing bowls and decorative lanterns. Compare specifications and request a quote.',
+  authors: [{ name: 'MyZenBeads' }],
   openGraph: {
-    title: '禅意手作 | Zen Craft Bracelets — 天然木石手串',
-    description: '把重要的时光，留在腕间。浏览时间有迹系列和款式档案。',
-    url: '/',
-    siteName: '禅意手作',
-    locale: 'zh_CN',
+    siteName: 'MyZenBeads',
     type: 'website',
     images: [{ url: '/images/banners/hero-bracelet.jpg', width: 1920, height: 1280 }],
   },
-  twitter: {
-    card: 'summary_large_image',
-    title: '禅意手作 | Zen Craft Bracelets — 天然木石手串',
-    description: '把重要的时光，留在腕间。',
-    images: ['/images/banners/hero-bracelet.jpg'],
-  },
+  twitter: { card: 'summary_large_image', images: ['/images/banners/hero-bracelet.jpg'] },
   robots: {
     index: true,
     follow: true,
@@ -52,14 +42,13 @@ export default function RootLayout({ children }) {
   const locale = getLocale()
 
   return (
-    <html lang={getPageLanguage() || (locale === 'en' ? 'en' : 'zh-CN')}>
+    <html lang={getPageLanguage() || 'en'}>
       <body className="min-h-screen bg-chinese-ink text-gray-200">
         <StructuredData data={{
           '@context': 'https://schema.org',
           '@type': 'Organization',
           '@id': siteUrl('/#organization'),
           name: 'MyZenBeads',
-          alternateName: '禅意手作',
           url: siteOrigin,
         }} />
         <I18nProvider initialLocale={locale}>
@@ -77,7 +66,7 @@ export default function RootLayout({ children }) {
                     </ContentShell>
                   </SiteGuard>
                   <BackToTop />
-                  <ContactWidget />
+                  <ContactWidget language={getPageLanguage()} />
                 </SidebarProvider>
               </CartProvider>
             </AuthProvider>

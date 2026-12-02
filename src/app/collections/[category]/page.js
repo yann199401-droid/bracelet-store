@@ -120,10 +120,10 @@ export default function NewCollectionPage({ params }) {
         <section className="mt-8 max-w-2xl space-y-2">
           <h2 className="text-2xl">{label('询价时请提供', 'What to include in your inquiry', 'ข้อมูลสำหรับขอใบเสนอราคา')}</h2>
           <p className="leading-relaxed text-stone-700">{thai?.quote ?? traditional(quote[locale], language)}</p>
-          {id === 'incense-holders' && <Link href={incenseGuidePaths[thai ? 'th' : en ? 'en' : 'zh-CN']} className="timing-link inline-block">
+          {id === 'incense-holders' && <Link href={incenseGuidePaths[language || 'en']} className="timing-link inline-block">
             {label('查看香座尺寸选购指南', 'Read the incense holder sizing guide', 'อ่านวิธีเลือกขนาดที่วางธูป')}
           </Link>}
-          <p className="text-sm text-stone-700">{label('报价、供货情况和交期请通过询价确认。', 'Pricing, availability and lead time are confirmed by inquiry.', 'โปรดสอบถามราคา สถานะสินค้า และระยะเวลาเตรียมสินค้า')}</p>
+          <p className="text-sm text-stone-700">{label('报价、供货情况和交期请通过询价确认。', 'Contact us to confirm pricing, availability, and lead times.', 'สอบถามราคา สินค้าพร้อมจำหน่ายหรือไม่ และระยะเวลาเตรียมสินค้าได้ก่อนสั่งซื้อ')}</p>
         </section>
       </div>
     </div>

@@ -2,19 +2,19 @@ import { storefrontPath } from '@/lib/storefront-paths'
 import Link from 'next/link'
 
 export const incenseGuidePaths = {
-  'zh-CN': '/guides/incense-holders',
+  'zh-Hant': '/zh-hant/guides/incense-holders',
   en: '/en/guides/incense-holders',
   th: '/th/guides/incense-holders',
 }
 
 const copy = {
-  'zh-CN': {
-    title: '香座怎么按线香尺寸选',
-    description: '用线香的直径、长度和实际落灰位置，比较长条香盘、圆形多孔香座和带盖香炉。',
+  'zh-Hant': {
+    title: '線香座怎麼挑？先看香腳粗細與落灰位置',
+    description: '量一量線香的粗細與長度，再比較香座的孔徑、香盤的接灰範圍，以及有蓋香爐適用的香型。',
     sections: [
-      ['先量插入香座的一端', '有竹芯的线香，量实际插入香座的竹芯；无竹芯的线香，量香体直径。询价时提供这个尺寸，便于核对孔径和插入深度。'],
-      ['再看香灰落在哪里', '线香斜插时，拿未点燃的线香比对朝向和长度，检查燃烧段是否在香盘范围内。圆形多孔香座可逐孔试放，再判断是否需要另外配接灰盘。'],
-      ['带盖香炉先核对适用香型', '选带盖香炉时，询问内部尺寸、通风结构和适用的香型。使用时放在稳固耐热的表面，远离易燃物，点燃后有人看管。'],
+      ['先量要插進香座的那一端', '有竹芯的線香，請量露出的竹芯直徑；無竹芯的線香則量香身。詢價時附上尺寸，方便我們確認孔徑與插入深度。'],
+      ['確認香灰會落在哪裡', '用未點燃的線香試放，確認燃燒段位於香盤上方。若使用多孔香座，可以逐一試插，再決定是否另配接灰盤。'],
+      ['選有蓋香爐時，先確認適用的香型', '詢問內部尺寸、通風設計與適用的香型。把香爐放在平穩耐熱的表面，遠離易燃物，燃香時請留人在旁。'],
     ],
   },
   en: {
@@ -27,8 +27,8 @@ const copy = {
     ],
   },
   th: {
-    title: 'วิธีเลือกที่วางธูปให้พอดีกับก้านธูป',
-    description: 'เปรียบเทียบถาด ที่ปักธูปแบบกลม และเตาเผาธูปแบบมีฝา โดยดูเส้นผ่านศูนย์กลาง ความยาว และตำแหน่งที่เถ้าจะตก',
+    title: 'เลือกที่ปักธูปอย่างไรให้พอดีกับก้าน',
+    description: 'เปรียบเทียบถาด ที่ปักธูปแบบกลม และกระถางธูปแบบมีฝา โดยดูเส้นผ่านศูนย์กลาง ความยาว และตำแหน่งที่เถ้าจะตก',
     sections: [
       ['วัดปลายด้านที่จะเสียบลงในที่ปัก', 'ถ้าเป็นธูปที่มีแกนไม้ไผ่ ให้วัดส่วนแกนที่โผล่ออกมา ถ้าเป็นธูปไร้แกน ให้วัดตัวก้าน แจ้งขนาดนี้ตอนสอบถามเพื่อตรวจสอบความกว้างและความลึกของรู'],
       ['ดูตำแหน่งที่เถ้าจะตก', 'ลองวางธูปที่ยังไม่ได้จุดในตำแหน่งที่จะใช้ แล้วดูว่าส่วนที่จะไหม้อยู่เหนือถาดรองหรือไม่ สำหรับที่ปักแบบหลายรู ให้ลองวางทีละรูเพื่อดูว่าควรใช้ถาดรองเถ้าแยกหรือไม่'],
@@ -48,9 +48,9 @@ export function incenseGuideMetadata(lang) {
 export default function IncenseGuide({ lang }) {
   const { title, description, sections } = copy[lang]
   const labels = {
-    'zh-CN': ['指南导航', '香座与香炉', '咨询适配尺寸与报价'],
+    'zh-Hant': ['指南導覽', '香座與香爐', '詢問適用尺寸與報價'],
     en: ['Guide navigation', 'Incense holders', 'Ask about fit and pricing'],
-    th: ['เมนูคู่มือ', 'ที่วางธูปและเตาเผาธูป', 'สอบถามขนาดที่เหมาะสมและราคา'],
+    th: ['เมนูคู่มือ', 'ที่วางธูปและกระถางธูป', 'สอบถามขนาดที่เหมาะสมและราคา'],
   }
   const [navigation, category, inquiry] = labels[lang]
   return (
@@ -58,7 +58,7 @@ export default function IncenseGuide({ lang }) {
       <div className="timing-shell max-w-4xl py-12 md:py-16">
         <nav className="mb-6 flex flex-wrap gap-5 text-sm" aria-label={navigation}>
           <Link href={storefrontPath('/collections/incense-holders', lang)} className="timing-link">{category}</Link>
-          {Object.entries({ 'zh-CN': '简体中文', en: 'English', th: 'ภาษาไทย' }).map(([locale, name]) => (
+          {Object.entries({ 'zh-Hant': '繁體中文', en: 'English', th: 'ภาษาไทย' }).map(([locale, name]) => (
             <Link key={locale} href={incenseGuidePaths[locale]} hrefLang={locale}
               aria-current={locale === lang ? 'page' : undefined} className="timing-link">{name}</Link>
           ))}

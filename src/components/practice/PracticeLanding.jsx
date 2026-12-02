@@ -30,10 +30,10 @@ const copy = {
     title: 'Daily Practice: Choosing Prayer Beads and Bracelets',
     description: 'Compare bead counts, bead diameter and wrist fit. See an illustrated sandalwood bracelet record and request a quote.',
     intro: 'For counting recitations, consider the number of beads, the main bead and your practice tradition. For daily wear, start with bead diameter, wrist fit and the cord.',
-    count: 'How many beads should a mala have?',
+    count: 'How many beads does a mala have?',
     countText: 'A mala can be used to count recitations. A strand of 108 beads is common; counts and methods vary with the practice and tradition. If you follow a specific practice, choose a strand that fits it.',
     fit: 'Bead diameter and wrist fit',
-    fitText: 'Bead diameter measures one bead. Wrist size measures around the wrist. Wrap a soft tape snugly around your wrist and include the measurement and your preferred fit when you inquire.',
+    fitText: 'Bead diameter measures one bead. Wrist size is the circumference of your wrist. Wrap a soft tape snugly around your wrist and include the measurement and your preferred fit when you inquire.',
     source: 'Source: Dharma Drum Mountain on prayer beads',
     example: 'Example style',
     sample: 'Gold-fleck sandalwood bracelet',
@@ -43,7 +43,7 @@ const copy = {
     subject: 'Daily practice inquiry · Gold-fleck sandalwood bracelet',
   },
   th: {
-    title: 'ของใช้สำหรับการปฏิบัติประจำวัน: เลือกลูกประคำและสร้อยข้อมือ',
+    title: 'การปฏิบัติในชีวิตประจำวัน: วิธีเลือกลูกประคำและสร้อยข้อมือ',
     description: 'ดูวิธีเลือกจำนวนลูกประคำ ขนาดเม็ด และรอบข้อมือ พร้อมตัวอย่างสร้อยข้อมือไม้จันทน์แดงและแบบฟอร์มสอบถาม',
     intro: 'หากใช้ลูกประคำเพื่อนับบทสวด ให้พิจารณาจำนวนเม็ด เม็ดหลัก และแนวทางการปฏิบัติของคุณ สำหรับสร้อยข้อมือที่ใส่ทุกวัน ให้ดูขนาดเม็ด รอบข้อมือ และสายร้อย',
     count: 'ลูกประคำควรมีกี่เม็ด',
@@ -77,11 +77,11 @@ export function practiceMetadata(locale) {
 export default function PracticeLanding({ locale }) {
   const page = practiceCopy(locale)
   return (
-    <div className="timing-page" lang={locale === 'zh' ? 'zh-CN' : locale}>
+    <div className="timing-page" lang={locale}>
       <div className="timing-shell max-w-4xl py-12 md:py-16">
         <nav aria-label="Language" className="mb-7 flex flex-wrap gap-4 text-sm">
-          {Object.entries({ zh: '简体中文', en: 'English', th: 'ไทย', 'zh-Hant': '繁體中文' }).map(([lang, label]) => (
-            <Link key={lang} href={practicePaths[lang]} hrefLang={lang === 'zh' ? 'zh-CN' : lang}
+          {Object.entries({ en: 'English', th: 'ไทย', 'zh-Hant': '繁體中文' }).map(([lang, label]) => (
+            <Link key={lang} href={practicePaths[lang]} hrefLang={lang}
               aria-current={lang === locale ? 'page' : undefined} className="timing-link">{label}</Link>
           ))}
         </nav>
@@ -107,7 +107,6 @@ export default function PracticeLanding({ locale }) {
             <h2 className="text-2xl">{page.example}</h2>
             <h3 className="mt-2 text-lg">{page.sample}</h3>
             <p className="mt-2 leading-loose text-stone-700">{page.specs}</p>
-            {locale === 'zh' && <Link href={`/archive?code=${sample.id}`} className="timing-link mt-3 inline-block text-sm">{page.sampleLink}</Link>}
             {(locale === 'en' || locale === 'zh-Hant') && <Link href={storefrontPath('/collections/timing', locale) + '#' + sample.id} className="timing-link mt-3 inline-block text-sm">{locale === 'en' ? 'View bracelet collection' : '查看珠串款式'}</Link>}
             {locale === 'th' && <Link href={practicePaths.en} className="timing-link mt-3 inline-block text-sm">{page.sampleLink}</Link>}
           </div>

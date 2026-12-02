@@ -14,7 +14,7 @@ import { LANTERN_MINIMUM_QUANTITY, LANTERN_LEAD_TIME } from '@/lib/lantern-specs
 export const dynamic = 'force-dynamic'
 
 export function generateMetadata() {
-  const language = getPageLanguage()
+  const language = getPageLanguage() || 'en'
   const en = language === 'en'
   return {
     title: en ? 'Time in Detail · Bracelets and Lanterns' : traditional('时间有迹 · 珠串与日韩灯笼', language),
@@ -26,7 +26,7 @@ export function generateMetadata() {
 }
 
 export default async function HomePage() {
-  const language = getPageLanguage()
+  const language = getPageLanguage() || 'en'
   const locale = language === 'en' ? 'en' : 'zh'
   const en = locale === 'en'
   const practice = language === 'zh-Hant' ? practicePaths['zh-Hant'] : practicePaths[locale]
@@ -76,10 +76,10 @@ export default async function HomePage() {
         <h2 id="buying-guides" className="timing-heading">{en ? 'Buying guides and product records' : traditional('选购指南与档案', language)}</h2>
         <div className="grid gap-4 sm:grid-cols-3">
           <Link href={practice} className="timing-card p-5">
-            <h3 className="text-xl">{en ? 'Choose prayer beads and bracelets' : traditional('念珠珠数与尺寸怎么看', language)}</h3>
+            <h3 className="text-xl">{en ? 'How to choose prayer beads or a bracelet' : traditional('念珠珠数与尺寸怎么看', language)}</h3>
           </Link>
-          <Link href={incenseGuidePaths[en ? 'en' : 'zh-CN']} className="timing-card p-5">
-            <h3 className="text-xl">{en ? 'Match a holder to your incense' : traditional('香座怎么按线香尺寸选', language)}</h3>
+          <Link href={incenseGuidePaths[language]} className="timing-card p-5">
+            <h3 className="text-xl">{en ? 'Find the right holder for your incense' : traditional('香座怎么按线香尺寸选', language)}</h3>
           </Link>
           <Link href="/archive" className="timing-card p-5">
             <h3 className="text-xl">{en ? 'Product archive' : traditional('产品档案', language)}</h3>

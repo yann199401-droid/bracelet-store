@@ -1,5 +1,4 @@
 import { thaiCollections } from '@/lib/th-collections'
-import { storefrontAlternates } from '@/lib/storefront-paths'
 import PracticeInquiry from '@/components/practice/PracticeInquiry'
 import { traditional } from '@/lib/traditional'
 import Link from 'next/link'
@@ -10,7 +9,7 @@ import lanterns from '../products/lanterns/catalog.json'
 import { newCollections } from '@/lib/new-collections'
 
 export const metadata = {
-  alternates: { canonical: '/about', languages: storefrontAlternates('/about') },
+  alternates: { canonical: '/about' },
 }
 
 export default function AboutPage({ searchParams }) {

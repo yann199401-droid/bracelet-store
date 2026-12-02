@@ -1,4 +1,4 @@
-export const homePaths = { 'zh-CN': '/', en: '/en', 'zh-Hant': '/zh-hant' }
+export const homePaths = { en: '/en', 'zh-Hant': '/zh-hant' }
 
 const thaiPaths = ['/practice', '/collections/incense-holders', '/collections/singing-bowls',
   '/guides/incense-holders', '/about']
