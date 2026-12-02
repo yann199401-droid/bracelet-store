@@ -44,7 +44,7 @@ export default function NewCollectionPage({ params }) {
                 sizes="(max-width: 767px) 100vw, 50vw" className="object-cover" />
             </div>
             <figcaption className="px-4 py-2 text-xs text-stone-700">
-              {en ? 'AI illustration of planned styles. Actual samples will be photographed separately.' : 'AI 示意图，展示选款方向。实物以样品照片为准。'}
+              {en ? 'Illustration of planned styles. Actual samples will be photographed separately.' : '款式示意，实物以样品照片为准。'}
             </figcaption>
           </figure>
         </div>
@@ -61,7 +61,7 @@ export default function NewCollectionPage({ params }) {
                 </div>
                 <figcaption className="flex flex-wrap items-baseline justify-between gap-2 p-4">
                   <span className="text-lg">{style[locale]}</span>
-                  <span className="text-xs text-stone-700">{en ? 'AI illustration' : 'AI 示意图'}</span>
+                  <span className="text-xs text-stone-700">{en ? 'Style illustration' : '款式示意'}</span>
                 </figcaption>
               </figure>
             </li>

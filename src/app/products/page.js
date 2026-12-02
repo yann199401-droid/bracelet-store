@@ -50,9 +50,6 @@ export default function ProductsPage({ searchParams }) {
             <Link key={item.href} href={item.href} className="timing-card">
               {item.image && <div className="relative aspect-[4/3] bg-stone-100">
                 <Image src={item.image} alt={item.imageAlt?.[locale] || ""} fill sizes="(max-width: 639px) 100vw, 50vw" className="object-contain" />
-                {item.imageAlt && <span className="absolute bottom-2 right-2 rounded bg-white px-2 py-1 text-xs text-stone-700">
-                  {en ? 'AI illustration' : 'AI 示意图'}
-                </span>}
               </div>}
               <div className="p-5">
                 <h2 className="text-xl">{search ? item.name[locale] : item.name}</h2>

@@ -27,8 +27,8 @@ export default async function HomePage() {
   const en = locale === 'en'
   const practice = practicePaths[locale]
   const categories = [
-    { href: timingPath, title: en ? 'Beaded bracelets' : '念珠与手串', image: catalog[0].image, preview: false },
-    ...newCollections.map((item) => ({ href: item.href, title: item.name[locale], image: item.image, preview: true })),
+    { href: timingPath, title: en ? 'Beaded bracelets' : '念珠与手串', image: catalog[0].image },
+    ...newCollections.map((item) => ({ href: item.href, title: item.name[locale], image: item.image })),
   ]
 
   return (
@@ -58,13 +58,10 @@ export default async function HomePage() {
       <section className="timing-shell py-12 md:py-16">
         <h2 className="timing-heading">{en ? 'Objects for daily practice' : '日常修习用品'}</h2>
         <div className="grid gap-5 sm:grid-cols-3">
-          {categories.map(({ href, title, image, preview }) => (
+          {categories.map(({ href, title, image }) => (
             <Link key={href} href={href} className="timing-card">
               <div className="relative aspect-[4/3] bg-stone-100">
                 <Image src={image} alt="" fill sizes="(max-width: 639px) 100vw, 33vw" className="object-contain" />
-                {preview && <span className="absolute bottom-2 right-2 rounded bg-white px-2 py-1 text-xs text-stone-700">
-                  {en ? 'AI illustration' : 'AI 示意图'}
-                </span>}
               </div>
               <h3 className="p-5 text-xl">{title}</h3>
             </Link>
