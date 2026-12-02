@@ -102,8 +102,8 @@ export default async function HomePage() {
           <div className="grid grid-cols-2 gap-3">
             {[lanterns[0], lanterns[3]].map((item) => (
               <Link key={item.slug} href={`/products/lanterns/${item.slug}`}
-                className="timing-card relative aspect-square" aria-label={traditional(item.name[locale], language)}>
-                <Image src={item.image} alt={traditional(item.name[locale], language)} fill sizes="(max-width: 767px) 50vw, 25vw" className="object-cover" />
+                className="timing-card relative aspect-square bg-stone-100" aria-label={traditional(item.name[locale], language)}>
+                <Image src={item.image} alt={traditional(item.name[locale], language)} fill sizes="(max-width: 767px) 50vw, 25vw" className="object-contain" />
               </Link>
             ))}
           </div>

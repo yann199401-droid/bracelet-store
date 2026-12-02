@@ -1,4 +1,4 @@
-const catalogPath = '/images/collections/catalog'
+const catalogPath = '/images/collections/catalog-clean'
 
 function item(id, count, zh, en, detailsZh, detailsEn) {
   return {
@@ -19,7 +19,7 @@ const lotusTray = item('lotus-tray', 5, '莲纹香盘', 'Lotus-pattern incense t
 ])
 
 const buddhaTone = {
-  ...item('buddha-tone-bowl', 11, '佛音钵', 'Buddha Tone singing bowl', [
+  ...item('buddha-tone-bowl', 5, '佛音钵', 'Buddha Tone singing bowl', [
     '资料标注为手工铜钵。敲棒与钵垫的套装配置请询价确认。',
     '1 号尺寸在款式图与规格表中有差异，请询价确认。其余尺寸为手工测量的约值。',
   ], [
