@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import StructuredData from '@/components/ui/StructuredData'
 import { lanternCatalogPath, lanternGuidePath, siteUrl } from '@/lib/seo'
-import { LANTERN_LEAD_TIME, LANTERN_MINIMUM_QUANTITY, LONG_LANTERN_SIZES } from '@/lib/lantern-specs'
+import { LANTERN_LEAD_TIME, LANTERN_MINIMUM_QUANTITY, LANTERN_MATERIALS, LONG_LANTERN_SIZES } from '@/lib/lantern-specs'
 import lanterns from '../../products/lanterns/catalog.json'
 
 const title = 'Japanese and Korean Restaurant Lanterns: Sizes & Bulk Orders'
@@ -74,12 +74,21 @@ export default function RestaurantLanternGuide() {
               ))}
             </tbody>
           </table>
-          <p className="mt-3 text-sm text-stone-700">Round lantern dimensions and size availability are confirmed by design.</p>
+          <p className="mt-3 text-sm text-stone-700">Round lantern dimensions are pending. Ask about the design you are considering.</p>
         </section>
 
         <section className="mt-9 space-y-4">
+          <h2 className="text-2xl">Materials, lighting and delivery</h2>
+          <dl className="space-y-3 leading-relaxed text-stone-700">
+            <div><dt className="font-medium text-stone-900">Lantern materials</dt>
+              <dd>{LANTERN_MATERIALS.en.join(', ')}.</dd></div>
+            <div><dt className="font-medium text-stone-900">Lighting accessories</dt>
+              <dd>Accessories are supplied according to the electrical specifications of the destination country.</dd></div>
+            <div><dt className="font-medium text-stone-900">Shipping destinations</dt>
+              <dd>Contact customer service to confirm delivery to your destination.</dd></div>
+          </dl>
           <h2 className="text-2xl">What to include in a quote request</h2>
-          <p className="text-stone-700">Include the design code, quantity, preferred size, destination country and postal code. Ask about material and included lighting accessories if they matter for your installation.</p>
+          <p className="text-stone-700">Include the design code, quantity, preferred material and size, destination country and postal code.</p>
           <Link href={lanternCatalogPath} className="timing-button">Find a design and request a quote</Link>
         </section>
       </div>

@@ -12,3 +12,8 @@ export const LONG_LANTERN_SIZES = [
 export function lanternSizeLabel({ model, diameter, height }, english) {
   return `${english ? `Model ${model}` : `${model} 寸`} · Ø${diameter} × ${height} cm`
 }
+
+export const LANTERN_MATERIALS = {
+  zh: ['轻盈坊', 'PVC 防水布', '油脂'],
+  en: ['Qingyingfang (轻盈坊)', 'waterproof PVC fabric', 'Youzhi (油脂)'],
+}

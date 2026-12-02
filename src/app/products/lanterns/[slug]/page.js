@@ -6,7 +6,7 @@ import lanterns from '../catalog.json'
 import ProductInquiry from '@/components/inquiry/ProductInquiry'
 import StructuredData from '@/components/ui/StructuredData'
 import { lanternCatalogPath, siteUrl } from '@/lib/seo'
-import { LANTERN_LEAD_TIME, LANTERN_MINIMUM_QUANTITY, LONG_LANTERN_SIZES } from '@/lib/lantern-specs'
+import { LANTERN_LEAD_TIME, LANTERN_MINIMUM_QUANTITY, LANTERN_MATERIALS, LONG_LANTERN_SIZES } from '@/lib/lantern-specs'
 
 export function generateMetadata({ params }) {
   const item = lanterns.find(({ slug }) => slug === params.slug)
@@ -72,9 +72,28 @@ export default function LanternPage({ params }) {
                 </tbody>
               </table>
             )}
-            <p className="mt-4 text-sm leading-relaxed text-stone-700">{en
-              ? 'Confirm available sizes, material, lighting accessories and pricing with your inquiry.'
-              : '可选尺寸、材质、灯具配件和报价，请在询价时按款号确认。'}</p>
+            <dl className="mt-5 space-y-3 text-sm leading-relaxed">
+              <div>
+                <dt className="font-medium">{en ? 'Lantern materials' : '灯笼材质'}</dt>
+                <dd className="text-stone-700">{LANTERN_MATERIALS[locale].join(en ? ', ' : '、')}</dd>
+              </div>
+              <div>
+                <dt className="font-medium">{en ? 'Lighting accessories' : '灯具配件'}</dt>
+                <dd className="text-stone-700">{en
+                  ? 'Lighting accessories are supplied according to the electrical specifications of the destination country.'
+                  : '灯具配件根据目的国的电力参数提供。'}</dd>
+              </div>
+              {item.shape === 'round' && (
+                <div>
+                  <dt className="font-medium">{en ? 'Round lantern dimensions' : '圆款尺寸'}</dt>
+                  <dd className="text-stone-700">{en ? 'Dimensions are pending. Ask us about this design.' : '尺寸待补充，请按款号咨询。'}</dd>
+                </div>
+              )}
+              <div>
+                <dt className="font-medium">{en ? 'Shipping destinations' : '可配送地区'}</dt>
+                <dd className="text-stone-700">{en ? 'Contact customer service to confirm delivery to your destination.' : '请咨询客服确认目的地是否可配送。'}</dd>
+              </div>
+            </dl>
             <div className="mt-6"><ProductInquiry kind="lantern" code={item.code} shape={item.shape} english={en} /></div>
           </div>
         </div>
