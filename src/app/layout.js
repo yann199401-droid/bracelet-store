@@ -12,7 +12,7 @@ import { AuthProvider } from '@/lib/AuthContext'
 import { ToastProvider } from '@/lib/ToastContext'
 import { I18nProvider } from '@/lib/I18nContext'
 import { SidebarProvider } from '@/lib/SidebarContext'
-import { getLocale } from '@/lib/i18n-server'
+import { getLocale, getPageLanguage } from '@/lib/i18n-server'
 
 export const metadata = {
   metadataBase: new URL(siteOrigin),
@@ -52,7 +52,7 @@ export default function RootLayout({ children }) {
   const locale = getLocale()
 
   return (
-    <html lang={locale === 'en' ? 'en' : 'zh-CN'}>
+    <html lang={getPageLanguage() || (locale === 'en' ? 'en' : 'zh-CN')}>
       <body className="min-h-screen bg-chinese-ink text-gray-200">
         <StructuredData data={{
           '@context': 'https://schema.org',
@@ -70,7 +70,7 @@ export default function RootLayout({ children }) {
                   <SiteGuard>
                     <Navbar />
                     <ContentShell>
-                      <main className="flex-1 animate-fadeIn">
+                      <main className="flex-1 motion-safe:animate-fadeIn">
                         {children}
                       </main>
                       <Footer />

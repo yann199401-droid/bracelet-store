@@ -50,7 +50,8 @@ const navIcon = (href) => {
       </svg>
     ),
   }
-  return icons[href] || null
+  if (href === '/en') return icons['/']
+  return icons[href === '/practice' || href === '/en/practice' ? '/collections/timing' : href] || null
 }
 
 export default function Navbar() {
@@ -65,10 +66,16 @@ export default function Navbar() {
   const { t, locale, toggleLocale } = useI18n()
   const { isOpen, toggle, setOpen } = useSidebar()
 
+  const home = locale === 'en' ? '/en' : '/'
+  const languageTarget = {
+    '/': '/en', '/en': '/', '/practice': '/en/practice',
+    '/en/practice': '/practice', '/th/practice': '/practice',
+  }[pathname]
+
   const navItems = [
-    { href: '/', label: t('nav.home') },
+    { href: home, label: t('nav.home') },
     { href: '/products', label: t('nav.products') },
-    { href: '/collections/timing', label: locale === 'en' ? 'Collection' : '时间有迹' },
+    { href: locale === 'en' ? '/en/practice' : '/practice', label: locale === 'en' ? 'Practice' : '日常修习' },
     { href: '/promotions', label: t('nav.promotions') },
     { href: '/blog', label: t('nav.blog') },
     { href: '/about', label: t('nav.about') },
@@ -76,7 +83,7 @@ export default function Navbar() {
   ]
 
   const isActive = (href) => {
-    if (href === '/') return pathname === '/'
+    if (href === '/' || href === '/en') return pathname === href
     return pathname.startsWith(href)
   }
 
@@ -120,12 +127,12 @@ export default function Navbar() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
               </svg>
             </button>
-            <Link href="/" className="flex items-center gap-2 group">
-              <div className="w-7 h-7 border-2 border-chinese-gold flex items-center justify-center group-hover:bg-chinese-gold/10 transition-colors">
+            <Link href={home} className="flex items-center gap-2 group">
+              <div className="flex h-7 w-7 items-center justify-center rounded border border-stone-400/60">
                 <span className="text-chinese-gold font-serif text-xs font-bold">禅</span>
               </div>
               <div className="hidden sm:block">
-                <h1 className="text-chinese-gold font-serif text-sm leading-tight">{t('nav.brandName')}</h1>
+                <span className="font-serif text-sm leading-tight text-stone-100">{t('nav.brandName')}</span>
                 <p className="text-chinese-slate-light text-[8px] tracking-widest uppercase">{t('nav.brandSub')}</p>
               </div>
             </Link>
@@ -134,14 +141,17 @@ export default function Navbar() {
           {/* Right: actions */}
           <div className="flex items-center gap-1">
             {/* Language Switcher */}
-            <button
+            {languageTarget ? (
+              <a href={languageTarget} className="rounded border border-stone-400/60 px-2 py-1 text-[11px] text-stone-100"
+                aria-label="Switch language">{locale === 'zh' ? 'EN' : '中'}</a>
+            ) : <button
               onClick={toggleLocale}
               className="px-2 py-1 text-[11px] text-chinese-gold border border-chinese-gold/40 rounded
                          hover:bg-chinese-gold/10 transition-colors font-medium cursor-pointer"
               aria-label="Switch language"
             >
               {locale === 'zh' ? 'EN' : '中'}
-            </button>
+            </button>}
 
             {/* Search */}
             <button

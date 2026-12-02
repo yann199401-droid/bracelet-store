@@ -1,26 +1,33 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { getLocale } from '@/lib/i18n-server'
-import { series, timingPath } from '@/lib/timing'
+import { getPageLanguage } from '@/lib/i18n-server'
+import { timingPath } from '@/lib/timing'
 import catalog from './collections/timing/catalog.json'
 import lanterns from './products/lanterns/catalog.json'
+import { newCollections } from '@/lib/new-collections'
+import { practicePaths } from '@/lib/practice'
 
 export const dynamic = 'force-dynamic'
 
 export function generateMetadata() {
-  const en = getLocale() === 'en'
+  const en = getPageLanguage() === 'en'
   return {
     title: en ? 'Time in Detail · Bracelets and Lanterns' : '时间有迹 · 珠串与日韩灯笼',
     description: en
       ? 'Explore bead bracelets and Japanese and Korean style lanterns.'
       : '探索时间有迹珠串与日韩灯笼，按日常佩戴、赠礼或空间陈列选款。',
-    alternates: { canonical: '/' },
+    alternates: { canonical: '/', languages: { 'zh-CN': '/', en: '/en' } },
   }
 }
 
 export default async function HomePage() {
-  const locale = getLocale()
+  const locale = getPageLanguage() === 'en' ? 'en' : 'zh'
   const en = locale === 'en'
+  const practice = practicePaths[locale]
+  const categories = [
+    { href: timingPath, title: en ? 'Beaded bracelets' : '念珠与手串', image: catalog[0].image, preview: false },
+    ...newCollections.map((item) => ({ href: item.href, title: item.name[locale], image: item.image, preview: true })),
+  ]
 
   return (
     <div className="timing-page">
@@ -28,44 +35,42 @@ export default async function HomePage() {
         <Image src="/images/banners/hero-bracelet.jpg" alt="" fill priority sizes="100vw"
           className="object-cover opacity-70" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/10" />
-        <div className="lattice-pattern absolute inset-0 opacity-20" />
         <div className="relative mx-auto max-w-7xl px-4 py-20 md:py-32">
+          <Link href={en ? '/' : '/en'} hrefLang={en ? 'zh-CN' : 'en'} className="mb-4 inline-block text-sm text-white underline underline-offset-4">{en ? '中文' : 'English'}</Link>
           <p className="text-sm font-medium text-chinese-gold-light">{en ? 'Time in Detail' : '时间有迹'}</p>
           <h1 className="mt-3 max-w-3xl text-4xl leading-tight text-white md:text-6xl lg:text-7xl">
-            {en ? 'Wear the moments that matter.' : '把重要的时光，留在腕间。'}
+            {en ? 'Make time for a quiet moment.' : '把一段安静，留给日常。'}
           </h1>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-stone-100">
-            {en ? 'Wood and stone bead bracelets for everyday rituals, new beginnings and the people you think of.' : '从木石纹理里选一串，陪伴日常，纪念出发，也送给想念的人。'}
+            {en ? 'Objects for daily practice, quiet sitting and thoughtful gifts.' : '为日常修习、静坐与赠礼，挑选用得上的器物。'}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href={timingPath} className="timing-button">{en ? 'Explore the collection' : '探索系列'}</Link>
+            <Link href={practice} className="timing-button">{en ? 'Explore daily practice' : '浏览日常修习用品'}</Link>
             <Link href="/products/lanterns" className="inline-flex items-center rounded-md border border-white/60 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10">
-              {en ? 'Browse lanterns' : '浏览日韩灯笼'}
+              {en ? 'Bulk lantern inquiries' : '灯笼批量询价'}
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="timing-shell pb-14">
-        <h2 className="timing-heading">{en ? 'Explore by occasion' : '为不同的时刻选一串'}</h2>
-        <div className="grid gap-4 sm:grid-cols-3">
-          {series.map((item) => {
-            const design = catalog.find(({ id }) => id === item.designs[0])
-            return (
-              <Link key={item.id} href={`${timingPath}?series=${item.id}`} className="timing-card group">
-                <div className="relative aspect-[4/3] overflow-hidden bg-white">
-                  <Image src={design.image} alt={design.name[locale]} fill sizes="(max-width: 639px) 100vw, 33vw"
-                    className="object-contain p-5 transition-transform motion-safe:group-hover:scale-105" />
-                </div>
-                <div className="p-5">
-                  <p className="timing-kicker">{item.occasion[locale]}</p>
-                  <h3 className="mt-1 text-2xl">{item.name[locale]}</h3>
-                  <p className="mt-2 text-sm text-stone-700">{item.story[locale]}</p>
-                </div>
-              </Link>
-            )
-          })}
+      <section className="timing-shell py-12 md:py-16">
+        <h2 className="timing-heading">{en ? 'Objects for daily practice' : '日常修习用品'}</h2>
+        <div className="grid gap-5 sm:grid-cols-3">
+          {categories.map(({ href, title, image, preview }) => (
+            <Link key={href} href={href} className="timing-card">
+              <div className="relative aspect-[4/3] bg-stone-100">
+                <Image src={image} alt="" fill sizes="(max-width: 639px) 100vw, 33vw" className="object-contain" />
+                {preview && <span className="absolute bottom-2 right-2 rounded bg-white px-2 py-1 text-xs text-stone-700">
+                  {en ? 'AI illustration' : 'AI 示意图'}
+                </span>}
+              </div>
+              <h3 className="p-5 text-xl">{title}</h3>
+            </Link>
+          ))}
         </div>
+        <Link href={practice} className="timing-link mt-6 inline-block">
+          {en ? 'Read the guide to choosing beads' : '念珠与日常手串怎么选'}
+        </Link>
       </section>
 
       <section className="border-y border-stone-200 bg-white/60">

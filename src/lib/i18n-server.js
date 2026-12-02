@@ -1,6 +1,6 @@
 import zh from '@/i18n/zh.json'
 import en from '@/i18n/en.json'
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
 
 const messages = { zh, en }
 
@@ -13,7 +13,15 @@ function interpolate(msg, params) {
   return result
 }
 
+export function getPageLanguage() {
+  const explicit = headers().get('x-storefront-language')
+  if (explicit === 'zh') return 'zh-CN'
+  return explicit === 'en' || explicit === 'th' ? explicit : null
+}
+
 export function getLocale() {
+  const pageLanguage = getPageLanguage()
+  if (pageLanguage) return pageLanguage === 'zh-CN' ? 'zh' : 'en'
   const cookieStore = cookies()
   const saved = cookieStore.get('locale')?.value
   if (saved === 'en' || saved === 'zh') return saved
