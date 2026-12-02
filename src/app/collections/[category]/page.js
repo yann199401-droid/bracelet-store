@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import { getLocale } from '@/lib/i18n-server'
 import { newCollections } from '@/lib/new-collections'
@@ -20,20 +21,31 @@ export function generateMetadata({ params }) {
 }
 
 export default function NewCollectionPage({ params }) {
-  const { id, name, description, directions, quote } = getCollection(params.category)
+  const { id, name, description, directions, quote, image, imageAlt } = getCollection(params.category)
   const locale = getLocale()
   const en = locale === 'en'
 
   return (
     <div className="timing-page">
       <div className="border-b border-stone-200 bg-[#eee5d7]">
-        <div className="timing-shell py-12 sm:py-16">
-          <Link href="/products" className="timing-link text-sm">{en ? 'All categories' : '全部品类'}</Link>
-          <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">{name[locale]}</h1>
-          <p className="mt-4 max-w-xl leading-relaxed text-stone-700">{description[locale]}</p>
-          <Link href={`/about?collection=${id}#contact`} className="timing-button mt-6">
-            {en ? 'Inquire about this category' : '咨询此品类'}
-          </Link>
+        <div className="timing-shell grid items-center gap-7 py-12 sm:py-16 md:grid-cols-2">
+          <div>
+            <Link href="/products" className="timing-link text-sm">{en ? 'All categories' : '全部品类'}</Link>
+            <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">{name[locale]}</h1>
+            <p className="mt-4 max-w-xl leading-relaxed text-stone-700">{description[locale]}</p>
+            <Link href={`/about?collection=${id}#contact`} className="timing-button mt-6">
+              {en ? 'Inquire about this category' : '咨询此品类'}
+            </Link>
+          </div>
+          <figure className="timing-card">
+            <div className="relative aspect-[4/3]">
+              <Image src={image} alt={imageAlt[locale]} fill priority
+                sizes="(max-width: 767px) 100vw, 50vw" className="object-cover" />
+            </div>
+            <figcaption className="px-4 py-2 text-xs text-stone-700">
+              {en ? 'AI illustration of planned styles. Actual samples will be photographed separately.' : 'AI 示意图，展示选款方向。实物以样品照片为准。'}
+            </figcaption>
+          </figure>
         </div>
       </div>
       <div className="timing-shell py-10">

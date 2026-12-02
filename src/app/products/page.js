@@ -23,6 +23,7 @@ export default function ProductsPage({ searchParams }) {
     { name: en ? 'Japanese & Korean Lanterns' : '日韩灯笼', href: '/products/lanterns', image: lanterns[0].image, count: lanterns.length },
     ...newCollections.map((item) => ({
       name: item.name[locale], href: item.href, summary: item.description[locale],
+      image: item.image, imageAlt: item.imageAlt,
     })),
   ]
   const results = [
@@ -48,7 +49,10 @@ export default function ProductsPage({ searchParams }) {
           {(search ? results : categories).map((item) => (
             <Link key={item.href} href={item.href} className="timing-card">
               {item.image && <div className="relative aspect-[4/3] bg-stone-100">
-                <Image src={item.image} alt="" fill sizes="(max-width: 639px) 100vw, 50vw" className="object-contain" />
+                <Image src={item.image} alt={item.imageAlt?.[locale] || ""} fill sizes="(max-width: 639px) 100vw, 50vw" className="object-contain" />
+                {item.imageAlt && <span className="absolute bottom-2 right-2 rounded bg-white px-2 py-1 text-xs text-stone-700">
+                  {en ? 'AI illustration' : 'AI 示意图'}
+                </span>}
               </div>}
               <div className="p-5">
                 <h2 className="text-xl">{search ? item.name[locale] : item.name}</h2>
