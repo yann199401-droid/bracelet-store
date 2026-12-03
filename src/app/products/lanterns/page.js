@@ -1,3 +1,4 @@
+import { lanternInquirySource, lanternSourceLink } from '@/lib/lantern-inquiry-source'
 import Link from 'next/link'
 import { getLocale } from '@/lib/i18n-server'
 import LanternCard from './LanternCard'
@@ -25,6 +26,7 @@ export default function LanternsPage({ searchParams }) {
   const locale = getLocale()
   const en = locale === 'en'
   const shape = shapes.find(({ id }) => id === searchParams?.shape)?.id || ''
+  const source = lanternInquirySource(searchParams?.from) || path
   const items = shape ? lanterns.filter((item) => item.shape === shape) : lanterns
 
   return (
@@ -62,7 +64,7 @@ export default function LanternsPage({ searchParams }) {
       <div className="timing-shell py-8">
         <nav aria-label={en ? 'Lantern shapes' : '按灯笼形状筛选'} className="mb-6 flex flex-wrap gap-2">
           {shapes.map((item) => (
-            <Link key={item.id} href={item.id ? `${path}?shape=${item.id}` : path}
+            <Link key={item.id} href={lanternSourceLink(item.id ? `${path}?shape=${item.id}` : path, source)}
               aria-current={item.id === shape ? 'page' : undefined}
               className={`timing-button ${item.id === shape ? '' : 'timing-button-secondary'}`}>
               {item[locale]}
@@ -70,7 +72,7 @@ export default function LanternsPage({ searchParams }) {
           ))}
         </nav>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item) => <LanternCard key={item.slug} item={item} locale={locale} />)}
+          {items.map((item) => <LanternCard key={item.slug} item={item} locale={locale} source={source} />)}
         </div>
       </div>
     </div>

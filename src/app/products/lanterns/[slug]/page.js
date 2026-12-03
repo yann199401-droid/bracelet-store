@@ -1,3 +1,4 @@
+import { lanternInquirySource, lanternSourceLink } from '@/lib/lantern-inquiry-source'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -22,11 +23,12 @@ export function generateMetadata({ params }) {
   }
 }
 
-export default function LanternPage({ params }) {
+export default function LanternPage({ params, searchParams }) {
   const item = lanterns.find(({ slug }) => slug === params.slug)
   if (!item) notFound()
   const locale = getLocale()
   const en = locale === 'en'
+  const source = lanternInquirySource(searchParams?.from)
 
   return (
     <div className="timing-page">
@@ -40,7 +42,7 @@ export default function LanternPage({ params }) {
         ],
       }} />
       <div className="timing-shell py-10">
-        <Link href="/products/lanterns" className="timing-link text-sm">{en ? 'Japanese & Korean Lanterns' : '返回日韩灯笼'}</Link>
+        <Link href={lanternSourceLink(lanternCatalogPath, source)} className="timing-link text-sm">{en ? 'Japanese & Korean Lanterns' : '返回日韩灯笼'}</Link>
         <div className="mt-6 grid items-start gap-7 md:grid-cols-2">
           <a href={item.image} className="timing-card bg-stone-100">
             <Image src={item.image} alt={item.name[locale]} width={item.width} height={item.height} priority
@@ -94,7 +96,9 @@ export default function LanternPage({ params }) {
                 <dd className="text-stone-700">{en ? 'Contact customer service to confirm delivery to your destination.' : '请咨询客服确认目的地是否可配送。'}</dd>
               </div>
             </dl>
-            <div className="mt-6"><ProductInquiry kind="lantern" code={item.code} shape={item.shape} english={en} /></div>
+            <div id="bulk-inquiry" className="mt-6 scroll-mt-24">
+              <ProductInquiry kind="lantern" code={item.code} shape={item.shape} english={en} source={source} />
+            </div>
           </div>
         </div>
       </div>

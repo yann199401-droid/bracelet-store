@@ -1,9 +1,10 @@
+import { lanternSourceLink } from '@/lib/lantern-inquiry-source'
 import Image from 'next/image'
 import Link from 'next/link'
 
-export default function LanternCard({ item, locale }) {
+export default function LanternCard({ item, locale, source }) {
   return (
-    <Link href={`/products/lanterns/${item.slug}`} className="timing-card group">
+    <Link href={lanternSourceLink(`/products/lanterns/${item.slug}`, source)} className="timing-card group">
       <div className="relative aspect-[4/3] overflow-hidden bg-stone-100">
         <Image src={item.image} alt={item.name[locale]} fill
           sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 33vw"

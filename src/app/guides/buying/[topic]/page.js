@@ -1,3 +1,4 @@
+import { lanternSourceLink } from '@/lib/lantern-inquiry-source'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { buyingGuidePath, buyingGuides } from '@/lib/buying-guides'
@@ -19,6 +20,9 @@ export default function BuyingGuidePage({ params }) {
   const guide = guideFor(params.topic)
   const from = encodeURIComponent(buyingGuidePath(guide.slug))
   function visit(href) {
+    if (guide.slug === 'restaurant-lanterns' && href.startsWith('/products/lanterns')) {
+      return lanternSourceLink(href, buyingGuidePath(guide.slug))
+    }
     if (!href.startsWith('/en/collections/') || !['incense', 'singing-bowls'].includes(guide.slug)) return href
     const [path, hash] = href.split('#')
     return `${path}?from=${from}${hash ? '#' + hash : ''}`

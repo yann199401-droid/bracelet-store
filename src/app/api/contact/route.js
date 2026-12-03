@@ -1,3 +1,4 @@
+import { lanternInquirySourceLabel } from '@/lib/lantern-inquiry-source'
 import { catalogInquiryFields } from '@/lib/catalog-inquiry'
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
@@ -41,6 +42,7 @@ function productInquiry(body) {
       specs,
       `国家 / Country: ${country}`,
       `邮编 / Postal code: ${field(body.postalCode, 30) || '—'}`,
+      !bracelet && `Source / 來源: ${lanternInquirySourceLabel(body.source)}`,
       field(body.message, 1500),
     ].filter(Boolean).join('\n'),
   }

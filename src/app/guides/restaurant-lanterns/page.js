@@ -1,3 +1,4 @@
+import { lanternSourceLink } from '@/lib/lantern-inquiry-source'
 import Image from 'next/image'
 import Link from 'next/link'
 import StructuredData from '@/components/ui/StructuredData'
@@ -33,7 +34,7 @@ export default function RestaurantLanternGuide() {
         publisher: { '@id': siteUrl('/#organization') },
       }} />
       <div className="timing-shell max-w-4xl py-12">
-        <Link href={lanternCatalogPath} className="timing-link text-sm">Lantern catalog</Link>
+        <Link href={lanternSourceLink(lanternCatalogPath, lanternGuidePath)} className="timing-link text-sm">Lantern catalog</Link>
         <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">Japanese and Korean restaurant lanterns</h1>
         <p className="mt-5 max-w-3xl leading-relaxed text-stone-700">
           MyZenBeads lists round and long decorative lanterns with botanical motifs, Japanese restaurant lettering
@@ -47,7 +48,7 @@ export default function RestaurantLanternGuide() {
             {examples.map(([slug, usage]) => {
               const item = lanterns.find((design) => design.slug === slug)
               return (
-                <Link key={slug} href={`${lanternCatalogPath}/${slug}`} className="timing-card">
+                <Link key={slug} href={lanternSourceLink(`${lanternCatalogPath}/${slug}`, lanternGuidePath)} className="timing-card">
                   <div className="relative aspect-square bg-stone-100">
                     <Image src={item.image} alt={item.name.en} fill sizes="(max-width: 639px) 100vw, 33vw" className="object-contain" />
                   </div>
@@ -89,7 +90,7 @@ export default function RestaurantLanternGuide() {
           </dl>
           <h2 className="text-2xl">What to include in a quote request</h2>
           <p className="text-stone-700">Include the design code, quantity, preferred material and size, destination country and postal code.</p>
-          <Link href={lanternCatalogPath} className="timing-button">Find a design and request a quote</Link>
+          <Link href={lanternSourceLink(lanternCatalogPath, lanternGuidePath)} className="timing-button">Find a design and request a quote</Link>
         </section>
       </div>
     </div>

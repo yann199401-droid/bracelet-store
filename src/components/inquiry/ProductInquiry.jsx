@@ -8,7 +8,7 @@ import { LANTERN_MINIMUM_QUANTITY, LONG_LANTERN_SIZES, lanternSizeLabel } from '
 
 const input = 'mt-1 block w-full rounded border border-stone-300 bg-white px-3 py-2'
 
-export default function ProductInquiry({ kind, code, english, shape, language }) {
+export default function ProductInquiry({ kind, code, english, shape, language, source }) {
   const [status, setStatus] = useState('idle')
   const [reference, setReference] = useState(null)
   const bracelet = kind === 'bracelet'
@@ -24,7 +24,7 @@ export default function ProductInquiry({ kind, code, english, shape, language })
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, kind, code, locale: english ? 'en' : 'zh' }),
+        body: JSON.stringify({ ...values, kind, code, locale: english ? 'en' : 'zh', source }),
       })
       if (!response.ok) throw new Error('Inquiry not saved')
       const result = await response.json()
@@ -38,7 +38,7 @@ export default function ProductInquiry({ kind, code, english, shape, language })
   return (
     <form onSubmit={submit} className="space-y-3">
       {bracelet && <WristSize english={english} language={language} />}
-      <details className="rounded-lg border border-stone-200 bg-stone-50 p-3">
+      <details open={source === 'outreach' || undefined} className="rounded-lg border border-stone-200 bg-stone-50 p-3">
         <summary className="cursor-pointer font-medium text-[#414936]">
           {english ? 'Request a quote' : traditional('咨询此款', language)}
         </summary>
