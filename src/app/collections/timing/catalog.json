@@ -3,7 +3,7 @@
     "id": "light-brown-wood-mala",
     "name": {
       "zh": "浅棕木珠长串",
-      "en": "Light brown bead mala"
+      "en": "Light brown long bead strand"
     },
     "material": {
       "zh": "浅棕木纹圆珠，木种待确认",
@@ -18,7 +18,7 @@
     "id": "dark-brown-wood-mala",
     "name": {
       "zh": "深棕木珠长串",
-      "en": "Dark brown bead mala"
+      "en": "Dark brown long bead strand"
     },
     "material": {
       "zh": "深棕木纹圆珠，木种待确认",
@@ -33,7 +33,7 @@
     "id": "black-bead-mala",
     "name": {
       "zh": "黑色珠长串",
-      "en": "Black bead mala"
+      "en": "Black long bead strand"
     },
     "material": {
       "zh": "黑色光泽圆珠，材质待确认",
@@ -63,7 +63,7 @@
     "id": "multicolor-bead-mala",
     "name": {
       "zh": "彩珠多圈串",
-      "en": "Multicolor wrap mala"
+      "en": "Multicolor multi-wrap bracelet"
     },
     "material": {
       "zh": "多色木纹珠和金属色配件，具体材质待确认",
@@ -108,7 +108,7 @@
     "id": "orange-wood-mala",
     "name": {
       "zh": "橙色木珠长串",
-      "en": "Orange-brown bead mala"
+      "en": "Orange-brown long bead strand"
     },
     "material": {
       "zh": "橙棕木纹圆珠，木种待确认",
@@ -138,7 +138,7 @@
     "id": "green-bead-mala",
     "name": {
       "zh": "青绿色圆珠长串",
-      "en": "Green bead mala"
+      "en": "Green long bead strand"
     },
     "material": {
       "zh": "青绿色木纹圆珠，系列图标注绿檀，单款材质待确认",

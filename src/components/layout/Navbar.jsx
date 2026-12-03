@@ -2,7 +2,7 @@
 
 import { traditional } from '@/lib/traditional'
 
-import { storefrontAlternates, storefrontPath } from '@/lib/storefront-paths'
+import { storefrontLanguageLinks, storefrontPath } from '@/lib/storefront-paths'
 import Link from 'next/link'
 import { useState } from 'react'
 import { usePathname } from 'next/navigation'
@@ -71,10 +71,7 @@ export default function Navbar({ language }) {
   const { isOpen, toggle, setOpen } = useSidebar()
 
   const home = storefrontPath('/', language || 'en')
-  const basePath = pathname.replace(/^\/(en|zh-hant|th)(?=\/|$)/, '') || '/'
-  const hasLanguageLinks = ['/', '/practice', '/collections/timing', '/collections/incense-holders',
-    '/collections/singing-bowls', '/about'].includes(basePath)
-  const languagePaths = { ...storefrontAlternates(hasLanguageLinks ? basePath : '/'), th: storefrontAlternates(basePath).th || '/th/practice' }
+  const languagePaths = storefrontLanguageLinks(pathname)
 
   const navItems = language === 'th' ? [
     { href: home, label: 'การปฏิบัติประจำวัน' },
