@@ -15,12 +15,45 @@ const copy = {
     note: 'Measure the actual end that goes into the hole. The 2.2 mm measurement applies to the drop-shaped version. Ask about fit and the tray pairing before ordering.',
     guide: 'incense',
   },
+  'coil-box': {
+    title: 'Vintage coil incense box',
+    intro: 'A pierced-lid box for coil incense, shown in a square walnut version and a round chrysanthemum design. Compare their exterior footprints before checking which fits your coil.',
+    specs: [
+      ['Square walnut version (L × W × H)', 'About 9 × 9 × 3 cm'],
+      ['Round chrysanthemum design (L × W × H)', 'About 11 × 11 × 3.5 cm'],
+      ['Interior clearance', 'Confirm by inquiry'],
+    ],
+    note: 'The dimensions above are external. Tell us your coil’s diameter and height so we can check the usable space and lid clearance. Ask which insert, if any, comes with your chosen design.',
+    guide: 'incense',
+  },
   'walnut-holder': {
     title: 'Walnut incense stick holder',
     intro: 'A long walnut holder with a recessed channel under the stick. Consider this style if you prefer a holder and ash-catching surface in one piece.',
     specs: [['Material', 'Walnut'], ['Gift-box variant (L × W × H)', 'About 22.5 × 4.5 × 0.9 cm']],
     note: 'The dimensions refer to the gift-box variant shown in the gallery. Tell us the stick diameter and length so we can confirm fit and what comes in the box.',
     guide: 'incense',
+  },
+  'full-moon-bowl': {
+    title: 'Full Moon singing bowl',
+    intro: 'A singing bowl with a hammered finish. The gallery shows the rim, interior and side profile so you can compare the finish and shape before requesting a quote.',
+    specs: [
+      ['Finish', 'Hammered'],
+      ['Rim diameter and weight', 'Confirm by inquiry'],
+      ['Material and accessories', 'Confirm by inquiry'],
+    ],
+    note: 'Share your preferred opening diameter and intended use. If weight, the included mallet or cushion, or a recording of the specific bowl matters to you, ask us to confirm availability.',
+    guide: 'singing-bowls',
+  },
+  'black-gold-bowl': {
+    title: 'Black-and-gold patterned singing bowl',
+    intro: 'A dark singing bowl with gold-tone decoration. The gallery shows the pattern, the inside of the bowl and an example of how it pairs with a mallet.',
+    specs: [
+      ['Finish', 'Dark bowl with gold-tone decoration'],
+      ['Rim diameter and weight', 'Confirm by inquiry'],
+      ['Material, origin and included accessories', 'Confirm by inquiry'],
+    ],
+    note: 'Tell us your preferred diameter and whether you need a mallet or cushion. The accessory photos illustrate a pairing. Ask us to confirm what comes with the style before ordering.',
+    guide: 'singing-bowls',
   },
   'buddha-tone-bowl': {
     title: 'Buddha Tone singing bowl',

@@ -1,3 +1,4 @@
+import BreadcrumbData from '@/components/ui/BreadcrumbData'
 import { lanternSourceLink } from '@/lib/lantern-inquiry-source'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -29,6 +30,10 @@ export default function BuyingGuidePage({ params }) {
   }
   return (
     <div className="timing-page">
+      <BreadcrumbData trail={[
+        ['Buying guides', '/blog'],
+        [guide.title, buyingGuidePath(guide.slug)],
+      ]} />
       <article className="timing-shell max-w-4xl py-12">
         <Link href={`/blog#${guide.slug}`} className="timing-link text-sm">All buying guides</Link>
         <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">{guide.title}</h1>

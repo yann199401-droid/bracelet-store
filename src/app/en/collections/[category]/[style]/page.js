@@ -1,3 +1,4 @@
+import BreadcrumbData from '@/components/ui/BreadcrumbData'
 import { catalogQuotePath, getInquirySource } from '@/lib/catalog-inquiry'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -26,6 +27,11 @@ export default function CatalogDetailPage({ params, searchParams }) {
 
   return (
     <div className="timing-page">
+      <BreadcrumbData trail={[
+        ['Product catalog', '/products'],
+        [collection.name.en, '/en' + collection.href],
+        [title, href],
+      ]} />
       <div className="timing-shell py-10 sm:py-14">
         <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-sm">
           <Link href="/products" className="timing-link">Product catalog</Link><span aria-hidden="true">/</span>

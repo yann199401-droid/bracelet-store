@@ -17,7 +17,7 @@ export const buyingGuides = [
       ['Brass incense stick insert', detailPath('incense-holders', 'brass-holder')],
       ['Lotus-pattern ash tray', detailPath('incense-holders', 'lotus-tray')],
       ['Walnut incense stick holder', detailPath('incense-holders', 'walnut-holder')],
-      ['Vintage coil incense box', '/en/collections/incense-holders#coil-box'],
+      ['Vintage coil incense box', detailPath('incense-holders', 'coil-box')],
     ],
   },
   {
@@ -31,7 +31,11 @@ export const buyingGuides = [
       ['Ask about the sound of the specific bowl', 'If tone matters, ask whether a recording of the specific bowl is available. A size table helps compare dimensions, but does not establish pitch or how long a bowl will ring.'],
       ['Confirm the mallet and cushion', 'Ask whether a mallet and cushion are included, and state your preferred size and delivery destination. For the Buddha Tone size 1, request confirmed measurements before ordering because the supplied references differ.'],
     ],
-    related: [['Buddha Tone singing bowl and size chart', detailPath('singing-bowls', 'buddha-tone-bowl')]],
+    related: [
+      ['Buddha Tone singing bowl and size chart', detailPath('singing-bowls', 'buddha-tone-bowl')],
+      ['Full Moon singing bowl', detailPath('singing-bowls', 'full-moon-bowl')],
+      ['Black-and-gold patterned singing bowl', detailPath('singing-bowls', 'black-gold-bowl')],
+    ],
   },
   {
     slug: 'beads',
