@@ -1,3 +1,5 @@
+import { traditional } from './traditional'
+import { thaiCollections } from './th-collections'
 import { catalogDetails } from './catalog-details'
 import { buyingGuidePath, buyingGuides } from './buying-guides'
 import { newCollections } from './new-collections'
@@ -33,6 +35,15 @@ export function catalogInquiryFields(body) {
   const dimensions = cleanField(body.dimensions, 150)
   const source = getInquirySource(body.source)
   return {
+    receipt: {
+      items: [{
+        name: language === 'th'
+          ? (item ? thaiCollections[collection.id].items[item.id].name : thaiCollections[collection.id].name)
+          : traditional((item || collection).name[language === 'en' ? 'en' : 'zh'], language),
+        count: quantity,
+      }],
+      destination: delivery,
+    },
     subject: ['Product inquiry', collection.name.en, item?.name.en].filter(Boolean).join(' · '),
     message: [
       `Collection: ${collection.id}`,

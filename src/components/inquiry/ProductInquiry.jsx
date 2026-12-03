@@ -24,7 +24,7 @@ export default function ProductInquiry({ kind, code, english, shape, language, s
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, kind, code, locale: english ? 'en' : 'zh', source }),
+        body: JSON.stringify({ ...values, kind, code, locale: language || (english ? 'en' : 'zh-Hant'), source }),
       })
       if (!response.ok) throw new Error('Inquiry not saved')
       const result = await response.json()
@@ -38,7 +38,7 @@ export default function ProductInquiry({ kind, code, english, shape, language, s
   return (
     <form onSubmit={submit} className="space-y-3">
       {bracelet && <WristSize english={english} language={language} />}
-      <details open={source === 'outreach' || undefined} className="rounded-lg border border-stone-200 bg-stone-50 p-3">
+      <details open={(source === 'outreach' || source === '/products/lanterns/bulk-order-sheet') || undefined} className="rounded-lg border border-stone-200 bg-stone-50 p-3">
         <summary className="cursor-pointer font-medium text-[#414936]">
           {english ? 'Request a quote' : traditional('咨询此款', language)}
         </summary>

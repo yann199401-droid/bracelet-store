@@ -1,8 +1,9 @@
+import { traditional } from '@/lib/traditional'
 import { lanternInquirySourceLabel } from '@/lib/lantern-inquiry-source'
 import { catalogInquiryFields } from '@/lib/catalog-inquiry'
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
-import { sendInquiryNotification } from '@/lib/email'
+import { sendInquiryNotification, sendInquiryReceipt } from '@/lib/email'
 import bracelets from '@/app/collections/timing/catalog.json'
 import lanterns from '@/app/products/lanterns/catalog.json'
 import { LANTERN_MINIMUM_QUANTITY, LONG_LANTERN_SIZES, lanternSizeLabel } from '@/lib/lantern-specs'
@@ -35,6 +36,7 @@ function productInquiry(body) {
     ? (wrist ? `手围 / Wrist: ${wrist} cm` : '手围 / Wrist: 待确认 / To be confirmed')
     : `尺寸 / Dimensions: ${(lanternSize ? lanternSizeLabel(lanternSize, false) : field(body.dimensions, 100)) || '待确认 / To be confirmed'}`
   return {
+    receipt: { items: [{ name: traditional(title, body.locale), count: quantity }], destination: country },
     subject: `商品询价 · ${code} · ${title}`,
     message: [
       `款号 / Design: ${code}`,
@@ -48,26 +50,78 @@ function productInquiry(body) {
   }
 }
 
+async function shippingInquiry(body) {
+  if (!Array.isArray(body.items) || !body.items.length || body.items.length > 20) return null
+  const country = field(body.country, 100)
+  const postalCode = field(body.postalCode, 30)
+  const lines = body.items.map((line) => ({ id: Number(line?.id), count: Number(line?.quantity) }))
+  if (!country || lines.some(({ id, count }) =>
+    !Number.isSafeInteger(id) || id < 1 || id > 2147483647 || !Number.isInteger(count) || count < 1 || count > 100000)) return null
+
+  const products = await prisma.product.findMany({
+    where: { id: { in: lines.map(({ id }) => id) } },
+    select: { id: true, sku: true, name: true },
+  })
+  const items = lines.map(({ id, count }) => {
+    const product = products.find((candidate) => candidate.id === id)
+    return { name: product ? `${product.name} (${product.sku})` : `Product #${id}`, count }
+  })
+  return {
+    subject: 'Shipping quote request',
+    message: [
+      ...items.map(({ name, count }) => `${name} × ${count}`),
+      `Delivery country or region: ${country}`,
+      postalCode && `Postal code: ${postalCode}`,
+      field(body.message, 1500),
+    ].filter(Boolean).join('\n'),
+    receipt: { items, destination: country },
+  }
+}
+
+async function acknowledge(record, email, locale, receipt) {
+  // An inquiry is still accepted if a duplicate receipt is suppressed or mail is unavailable.
+  const previous = await prisma.contactMessage.count({
+    where: {
+      email: { equals: email, mode: 'insensitive' },
+      id: { lt: record.id },
+      createdAt: { gte: new Date(Date.now() - 10 * 60 * 1000) },
+    },
+  })
+  if (previous) return { sent: false }
+
+  return sendInquiryReceipt({ reference: record.id, email, locale, ...receipt })
+}
+
 export async function POST(request) {
   try {
     const body = await request.json()
     const name = field(body.name, 100)
     const email = field(body.email, 254)
-    const fields = body.kind === 'catalog'
+    if (!name || !/^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email)) {
+      return NextResponse.json({ error: '请填写有效的询价信息' }, { status: 400 })
+    }
+    const fields = body.kind === 'shipping'
+      ? await shippingInquiry(body)
+      : body.kind === 'catalog'
       ? catalogInquiryFields(body)
       : ['bracelet', 'lantern'].includes(body.kind)
       ? productInquiry(body)
       : { subject: field(body.subject, 180), message: field(body.message, 3000) }
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !fields?.subject || !fields.message) {
+    if (!fields?.subject || !fields.message) {
       return NextResponse.json({ error: '请填写有效的询价信息' }, { status: 400 })
     }
 
-    const record = await prisma.contactMessage.create({ data: { name, email, ...fields }, select: { id: true } })
-    const notification = await sendInquiryNotification(record.id).catch(() => ({ sent: false }))
+    const { receipt, ...message } = fields
+    const record = await prisma.contactMessage.create({ data: { name, email, ...message }, select: { id: true } })
+    const [notification, confirmation] = await Promise.all([
+      sendInquiryNotification(record.id).catch(() => ({ sent: false })),
+      acknowledge(record, email, body.locale, receipt).catch(() => ({ sent: false })),
+    ])
     return NextResponse.json({
       success: true,
       reference: record.id,
       notificationSent: notification.sent,
+      receiptSent: confirmation.sent,
     }, { status: 201 })
   } catch {
     return NextResponse.json({ error: '发送失败' }, { status: 500 })

@@ -286,3 +286,21 @@ export function sendInquiryNotification(reference) {
     html: `<p>网站收到新的询价或留言。</p><p><a href="${escapeHtml(site)}/admin/inquiries/${reference}">查看后台记录 #${reference}</a></p>`,
   })
 }
+
+const inquiryReceiptCopy = {
+  en: ['Inquiry received', 'Thank you for contacting MyZenBeads. We’ll review your request and reply by email.', 'Style or item', 'Quantity', 'Delivery country or region', 'If you did not submit this request, you can ignore this email.'],
+  'zh-Hant': ['已收到您的詢價', '感謝您聯絡 MyZenBeads。我們會確認您的需求，再以電子郵件回覆。', '款式或商品', '數量', '配送國家或地區', '如果您沒有提出這筆詢價，可以忽略這封郵件。'],
+  th: ['ได้รับคำขอของคุณแล้ว', 'ขอบคุณที่ติดต่อ MyZenBeads เราจะตรวจสอบรายละเอียดและตอบกลับทางอีเมล', 'รุ่นหรือสินค้า', 'จำนวน', 'ประเทศหรือพื้นที่จัดส่ง', 'หากคุณไม่ได้ส่งคำขอนี้ สามารถละเว้นอีเมลฉบับนี้ได้'],
+}
+
+export function sendInquiryReceipt({ reference, email, locale, items = [], destination }) {
+  const lang = locale === 'zh' ? 'zh-Hant' : locale
+  const [title, intro, style, quantity, country, footer] = inquiryReceiptCopy[lang] || inquiryReceiptCopy.en
+  const lines = items.map(({ name, count }) => `<li>${escapeHtml(style)}: ${escapeHtml(name)} · ${escapeHtml(quantity)}: ${escapeHtml(count)}</li>`)
+  if (destination) lines.push(`<li>${escapeHtml(country)}: ${escapeHtml(destination)}</li>`)
+  return sendViaSMTP({
+    to: { address: email, name: '' },
+    subject: `MyZenBeads | ${title} #${reference}`,
+    html: `<div lang="${inquiryReceiptCopy[lang] ? lang : 'en'}"><p>${intro}</p>${lines.length ? `<ul>${lines.join('')}</ul>` : ''}<p>${footer}</p></div>`,
+  })
+}

@@ -5,7 +5,7 @@ import prisma from '@/lib/prisma'
 import { incenseGuidePaths } from '@/components/practice/IncenseGuide'
 import { practicePaths } from '@/lib/practice'
 import { newCollections } from '@/lib/new-collections'
-import { lanternGuidePath, siteOrigin as baseUrl } from '@/lib/seo'
+import { lanternGuidePath, lanternOrderSheetPath, siteOrigin as baseUrl } from '@/lib/seo'
 import { timingPath } from '@/lib/timing'
 import lanterns from './products/lanterns/catalog.json'
 import bracelets from './collections/timing/catalog.json'
@@ -14,7 +14,7 @@ import { databaseProductsPublished } from '@/lib/catalog-visibility'
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap() {
-  const paths = [...Object.values(homePaths), ...Object.values(storefrontAlternates('/about')), ...Object.values(practicePaths), ...Object.values(incenseGuidePaths), '/products', '/blog', '/forum', '/about', ...Object.values(storefrontAlternates(timingPath)), '/archive', '/guide', '/products/lanterns', lanternGuidePath,
+  const paths = [...Object.values(homePaths), ...Object.values(storefrontAlternates('/about')), ...Object.values(practicePaths), ...Object.values(incenseGuidePaths), '/products', '/blog', '/forum', '/about', ...Object.values(storefrontAlternates(timingPath)), '/archive', '/guide', '/products/lanterns', lanternGuidePath, lanternOrderSheetPath,
     ...catalogDetails.map(({ href }) => href),
     ...buyingGuides.map(({ slug }) => buyingGuidePath(slug)),
     ...newCollections.flatMap(({ href }) => Object.values(storefrontAlternates(href))),

@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { getLocale } from '@/lib/i18n-server'
 import LanternCard from './LanternCard'
 import StructuredData from '@/components/ui/StructuredData'
-import { lanternCatalogPath as path, lanternGuidePath, siteUrl } from '@/lib/seo'
+import { lanternCatalogPath as path, lanternGuidePath, lanternOrderSheetPath, siteUrl } from '@/lib/seo'
 import lanterns from './catalog.json'
 import { LANTERN_LEAD_TIME, LANTERN_MINIMUM_QUANTITY } from '@/lib/lantern-specs'
 
@@ -56,6 +56,7 @@ export default function LanternsPage({ searchParams }) {
         </div>
       </header>
       <div className="timing-shell pt-5">
+        <Link href={lanternOrderSheetPath} className="timing-link mb-2 block text-sm font-semibold">View the shareable bulk order sheet</Link>
         <Link href={lanternGuidePath} className="timing-link text-sm">
           {en ? 'Restaurant lantern size and bulk-order guide' : '餐厅灯笼尺寸与批量采购指南（英文）'}
         </Link>

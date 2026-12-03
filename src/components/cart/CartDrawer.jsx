@@ -1,12 +1,16 @@
 'use client'
 
 import Link from 'next/link'
+import { FREE_SHIPPING_MINIMUM_CENTS } from '@/lib/promotions'
 import { useCart } from '@/lib/CartContext'
 import { useI18n } from '@/lib/I18nContext'
 
 export default function CartDrawer({ open, onClose }) {
   const { items, removeItem, updateQuantity, totalItems, totalPrice } = useCart()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
+  const minimum = FREE_SHIPPING_MINIMUM_CENTS / 100
+  const needsQuote = Math.round(totalPrice * 100) < FREE_SHIPPING_MINIMUM_CENTS
+  const en = locale === 'en'
 
   return (
     <>
@@ -123,6 +127,13 @@ export default function CartDrawer({ open, onClose }) {
               <span className="text-sm text-gray-500">{t('checkout.total')}</span>
               <span className="text-xl text-chinese-red font-serif font-bold">${totalPrice.toFixed(2)}</span>
             </div>
+            <p className="mb-3 text-sm text-stone-700">
+              {en ? `Free shipping on orders of US$${minimum} or more after discounts. Below that amount, we quote the actual shipping cost before payment.`
+                : `折扣後滿 US$${minimum} 免運，未達門檻會在付款前確認實際運費。`}
+            </p>
+            {needsQuote && <Link href="/shipping-quote" onClick={onClose} className="timing-link mb-3 block text-sm">
+              {en ? 'Request a shipping quote for this cart' : '詢問購物車商品的運費'}
+            </Link>}
             <Link
               href="/checkout"
               onClick={onClose}

@@ -4,9 +4,10 @@ import { useState } from 'react'
 import { useI18n } from '@/lib/I18nContext'
 
 export default function AboutForm({ initialSubject = '' }) {
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const [form, setForm] = useState({ name: '', email: '', subject: initialSubject, message: '' })
   const [status, setStatus] = useState('')
+  const [reference, setReference] = useState(null)
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -15,9 +16,11 @@ export default function AboutForm({ initialSubject = '' }) {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, locale }),
       })
       if (res.ok) {
+        const result = await res.json()
+        setReference(result.reference)
         setStatus('success')
         setForm({ name: '', email: '', subject: '', message: '' })
       } else {
@@ -61,7 +64,7 @@ export default function AboutForm({ initialSubject = '' }) {
       <button type="submit" disabled={status === 'sending'} className="chinese-btn-primary w-full">
         {status === 'sending' ? t('about.formSending') : t('about.formSubmit')}
       </button>
-      {status === 'success' && <p className="text-green-600 text-sm">{t('about.formSuccess')}</p>}
+      {status === 'success' && <p role="status" className="text-green-600 text-sm">{t('about.formSuccess')} #{reference}</p>}
       {status === 'error' && <p className="text-red-600 text-sm">{t('about.formError')}</p>}
     </form>
   )

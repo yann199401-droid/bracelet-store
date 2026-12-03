@@ -1,6 +1,7 @@
-import { lanternCatalogPath, lanternGuidePath } from './seo'
+import { lanternCatalogPath, lanternGuidePath, lanternOrderSheetPath } from './seo'
 
 const sourceLabels = {
+  [lanternOrderSheetPath]: 'Lantern bulk order sheet',
   outreach: 'Customer outreach',
   [lanternCatalogPath]: 'Lantern catalog',
   [lanternGuidePath]: 'Restaurant lantern guide',

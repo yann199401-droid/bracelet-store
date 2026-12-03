@@ -15,8 +15,9 @@ const catalogLabels = {
   th: ['จำนวน', 'ประเทศหรือพื้นที่จัดส่ง', 'ขนาดชามเสียงที่ต้องการ (ไม่บังคับ)', 'เส้นผ่านศูนย์กลางก้านธูปหรือขนาดธูปขด (ไม่บังคับ)', 'รายละเอียดเพิ่มเติม (ไม่บังคับ)'],
 }
 
-export default function PracticeInquiry({ locale, subject, catalog }) {
+export default function PracticeInquiry({ locale, subject, catalog, shippingItems }) {
   const [status, setStatus] = useState('')
+  const [reference, setReference] = useState(null)
   const [name, email, message, send, sent, failed] = labels[locale]
 
   const [quantity, country, bowlSize, incenseSize, notes] = catalogLabels[locale] || catalogLabels.en
@@ -30,16 +31,20 @@ export default function PracticeInquiry({ locale, subject, catalog }) {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(catalog ? { ...fields, ...catalog, kind: 'catalog', locale } : { ...fields, subject }),
+        body: JSON.stringify(shippingItems
+          ? { ...fields, kind: 'shipping', items: shippingItems, locale }
+          : catalog ? { ...fields, ...catalog, kind: 'catalog', locale } : { ...fields, subject, locale }),
       })
       if (!response.ok) throw new Error('Inquiry not saved')
+      const result = await response.json()
+      setReference(result.reference)
       setStatus('sent')
     } catch {
       setStatus('failed')
     }
   }
 
-  if (status === 'sent') return <p role="status">{sent}</p>
+  if (status === 'sent') return <p role="status">{sent} #{reference}</p>
 
   return (
     <form onSubmit={submit} className="space-y-4">
@@ -66,8 +71,18 @@ export default function PracticeInquiry({ locale, subject, catalog }) {
           </label>
         </>
       )}
-      <label className="block text-sm">{catalog ? notes : message}
-        <textarea name="message" required={!catalog} maxLength={catalog ? 2400 : 3000} rows={3} className="chinese-input mt-1" />
+      {shippingItems && (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <label className="block text-sm">{country}
+            <input name="country" required maxLength={100} autoComplete="country-name" className="chinese-input mt-1" />
+          </label>
+          <label className="block text-sm">Postal code (if applicable)
+            <input name="postalCode" maxLength={30} autoComplete="postal-code" className="chinese-input mt-1" />
+          </label>
+        </div>
+      )}
+      <label className="block text-sm">{catalog || shippingItems ? notes : message}
+        <textarea name="message" required={!catalog && !shippingItems} maxLength={shippingItems ? 1500 : catalog ? 2400 : 3000} rows={3} className="chinese-input mt-1" />
       </label>
       {status === 'failed' && <p role="alert" className="text-sm text-red-700">{failed}</p>}
       <button className="timing-button disabled:opacity-60" disabled={status === 'sending'}>{send}</button>

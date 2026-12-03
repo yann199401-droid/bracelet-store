@@ -197,9 +197,9 @@ export default function CheckoutPage() {
             {quoteOnly ? (
               <div className="space-y-3">
                 <p className="text-sm text-stone-700">{en
-                  ? 'For orders below US$200, contact us with the product SKUs, quantities, country and postal code. We will confirm the actual shipping cost before arranging payment.'
+                  ? 'For orders below US$200 after discounts, we confirm the actual shipping cost before arranging payment. Your cart items and quantities will be included in the request.'
                   : '未满 US$200 的订单，请提供商品 SKU、件数、收货国家和邮编。客服确认实际运费后再安排付款。'}</p>
-                <Link href="/about#contact" className="timing-button">{en ? 'Request a shipping quote' : '联系确认运费'}</Link>
+                <Link href="/shipping-quote" className="timing-button">{en ? 'Request a shipping quote' : '联系确认运费'}</Link>
               </div>
             ) : (
               <button
