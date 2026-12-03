@@ -1,3 +1,5 @@
+import { catalogDetails } from '@/lib/catalog-details'
+import { buyingGuidePath, buyingGuides } from '@/lib/buying-guides'
 import { homePaths, storefrontAlternates } from '@/lib/storefront-paths'
 import prisma from '@/lib/prisma'
 import { incenseGuidePaths } from '@/components/practice/IncenseGuide'
@@ -13,6 +15,8 @@ export const dynamic = 'force-dynamic'
 
 export default async function sitemap() {
   const paths = [...Object.values(homePaths), ...Object.values(storefrontAlternates('/about')), ...Object.values(practicePaths), ...Object.values(incenseGuidePaths), '/products', '/blog', '/forum', '/about', ...Object.values(storefrontAlternates(timingPath)), '/archive', '/guide', '/products/lanterns', lanternGuidePath,
+    ...catalogDetails.map(({ href }) => href),
+    ...buyingGuides.map(({ slug }) => buyingGuidePath(slug)),
     ...newCollections.flatMap(({ href }) => Object.values(storefrontAlternates(href))),
     ...bracelets.map(({ id }) => `/archive?code=${encodeURIComponent(id)}`),
     ...lanterns.map(({ slug }) => `/products/lanterns/${slug}`)]

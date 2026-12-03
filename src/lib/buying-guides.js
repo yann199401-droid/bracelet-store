@@ -1,0 +1,66 @@
+import { detailPath } from './catalog-details'
+
+export const buyingGuides = [
+  {
+    slug: 'incense',
+    topic: 'Incense holders and burners',
+    title: 'Stick or coil incense: which holder should you use?',
+    summary: 'Match your incense to the right holder, check the fit and leave enough room to catch the ash.',
+    collection: '/en/collections/incense-holders',
+    existing: [['How to measure an incense stick for a holder', '/en/guides/incense-holders']],
+    sections: [
+      ['For sticks, measure the end that goes into the holder', 'Measure the bare bamboo core if there is one, or the incense itself if the stick is coreless. The drop-shaped brass insert has an opening of about 2.2 mm. Confirm fit before ordering, especially for thick or irregular sticks.'],
+      ['Choose a tray that catches the ash', 'For an angled stick, check the full length of the burning section over the tray before lighting it. A separate tray lets you pair different inserts with the same ash-catching surface. A long walnut holder combines the two in one piece.'],
+      ['For coils, check the inside of the burner', 'Measure the coil at its widest point. For a lidded burner, ask about internal clearance and airflow, since outside measurements alone do not tell you what fits. Burn incense on a stable, heat-resistant surface and keep it attended.'],
+    ],
+    related: [
+      ['Brass incense stick insert', detailPath('incense-holders', 'brass-holder')],
+      ['Lotus-pattern ash tray', detailPath('incense-holders', 'lotus-tray')],
+      ['Walnut incense stick holder', detailPath('incense-holders', 'walnut-holder')],
+      ['Vintage coil incense box', '/en/collections/incense-holders#coil-box'],
+    ],
+  },
+  {
+    slug: 'singing-bowls',
+    topic: 'Meditation singing bowls',
+    title: 'How to choose a singing bowl size and accessories',
+    summary: 'Compare rim diameter, height and the items you’ll need to use and store the bowl.',
+    collection: '/en/collections/singing-bowls',
+    sections: [
+      ['Start with rim diameter and height', 'Rim diameter is measured across the opening. Height is measured from the base to the rim. The Buddha Tone collection lists eight sizes. Choose by available space and how you plan to handle the bowl, and ask for its actual weight if portability matters.'],
+      ['Ask about the sound of the specific bowl', 'If tone matters, ask whether a recording of the specific bowl is available. A size table helps compare dimensions, but does not establish pitch or how long a bowl will ring.'],
+      ['Confirm the mallet and cushion', 'Ask whether a mallet and cushion are included, and state your preferred size and delivery destination. For the Buddha Tone size 1, request confirmed measurements before ordering because the supplied references differ.'],
+    ],
+    related: [['Buddha Tone singing bowl and size chart', detailPath('singing-bowls', 'buddha-tone-bowl')]],
+  },
+  {
+    slug: 'beads',
+    topic: 'Prayer beads and bracelets',
+    title: 'Bead diameter, bead count and wrist fit',
+    summary: 'Know which measurements matter for a bracelet and what to check when choosing prayer beads for recitation.',
+    collection: '/en/collections/timing',
+    existing: [['Daily practice: choosing prayer beads and bracelets', '/en/practice'], ['Bracelet fit and care', '/guide']],
+    sections: [
+      ['Measure your wrist where the bracelet will sit', 'Wrap a soft tape around your wrist without pulling tight. Give us the measured circumference and say whether you prefer a close or loose fit. The size of the individual beads can also affect how the strand sits.'],
+      ['Read bead diameter and count separately', 'A measurement such as 10 mm describes one bead. Bead count is the number of beads on the strand. Check both if you are comparing two bracelets or choosing one as a gift.'],
+      ['Check the design before using it to count recitations', 'Look for a confirmed bead count and ask how the strand is laid out. Choose according to your own practice tradition. A long wearable strand can have a different layout from prayer beads intended for counting.'],
+    ],
+    related: [['Sandalwood bracelet style record', '/archive?code=red-sandalwood-bracelet-10mm']],
+  },
+  {
+    slug: 'restaurant-lanterns',
+    topic: 'Restaurant lanterns',
+    title: 'Round or long lanterns: a bulk-order checklist',
+    summary: 'Plan the hanging space, shortlist designs and prepare the details needed for a quote.',
+    collection: '/products/lanterns',
+    existing: [['Japanese and Korean restaurant lanterns: designs and sizes', '/guides/restaurant-lanterns']],
+    sections: [
+      ['Measure the space before choosing a shape', 'For storefronts and narrow bays, compare the hanging height and diameter of long lanterns. For clusters, check the available width and sightlines before choosing round lanterns. Ask for the dimensions of your selected round style.'],
+      ['List the style codes, quantities and destination', 'Include the design code, size, quantity and destination country. Minimum order is 200 pieces and the stated lead time is 15–20 days. Confirm the dispatch schedule and transit time for your destination when you request a quote.'],
+      ['Tell us if you need electrical accessories', 'If the lantern will be illuminated, share the destination country and your installation requirements. Confirm suitable accessories and local electrical requirements before ordering.'],
+    ],
+    related: [['Round ramen lantern', '/products/lanterns/ramen-round'], ['Sushi lettering lantern', '/products/lanterns/sushi'], ['Korean lettering lantern', '/products/lanterns/korean-lettering']],
+  },
+]
+
+export const buyingGuidePath = (slug) => `/guides/buying/${slug}`

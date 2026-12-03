@@ -120,8 +120,8 @@ export default async function HomePage() {
           <p className="mt-2 text-sm text-stone-700">{en ? 'Measure your wrist, choose a gift, or ask about caring for your bracelet.' : traditional('量手围、选礼物、了解日常保养和联系售后。', language)}</p>
         </Link>
         <Link href="/blog" className="timing-card p-6">
-          <h2 className="text-2xl">{en ? 'Journal' : traditional('时间有迹手记', language)}</h2>
-          <p className="mt-2 text-sm text-stone-700">{en ? 'Read about materials, wearing and giving.' : traditional('看一串的来历，找佩戴灵感与赠礼建议。', language)}</p>
+          <h2 className="text-2xl">{en ? 'Buying guides' : traditional('时间有迹手记', language)}</h2>
+          <p className="mt-2 text-sm text-stone-700">{en ? 'Compare styles, specifications and uses across all four collections.' : traditional('看一串的来历，找佩戴灵感与赠礼建议。', language)}</p>
         </Link>
       </section>
     </div>

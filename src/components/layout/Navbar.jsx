@@ -86,7 +86,7 @@ export default function Navbar({ language }) {
     { href: '/products', label: t('nav.products') },
     { href: storefrontPath('/practice', language || locale), label: language === 'th' ? 'การปฏิบัติ' : locale === 'en' ? 'Practice' : traditional('日常修习', language) },
     { href: '/promotions', label: t('nav.promotions') },
-    { href: '/blog', label: t('nav.blog') },
+    { href: '/blog', label: locale === 'en' ? 'Buying guides' : t('nav.blog') },
     { href: storefrontPath('/about', language), label: t('nav.about') },
     { href: '/forum', label: t('nav.forum') },
   ]

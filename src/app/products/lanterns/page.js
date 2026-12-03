@@ -57,6 +57,7 @@ export default function LanternsPage({ searchParams }) {
         <Link href={lanternGuidePath} className="timing-link text-sm">
           {en ? 'Restaurant lantern size and bulk-order guide' : '餐厅灯笼尺寸与批量采购指南（英文）'}
         </Link>
+        {en && <Link href="/guides/buying/restaurant-lanterns" className="timing-link mt-2 block">Round vs. long lanterns and bulk-order checklist</Link>}
       </div>
       <div className="timing-shell py-8">
         <nav aria-label={en ? 'Lantern shapes' : '按灯笼形状筛选'} className="mb-6 flex flex-wrap gap-2">

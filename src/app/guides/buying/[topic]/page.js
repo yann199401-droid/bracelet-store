@@ -1,0 +1,50 @@
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { buyingGuidePath, buyingGuides } from '@/lib/buying-guides'
+
+export function generateStaticParams() {
+  return buyingGuides.map(({ slug }) => ({ topic: slug }))
+}
+
+function guideFor(topic) {
+  return buyingGuides.find(({ slug }) => slug === topic) ?? notFound()
+}
+
+export function generateMetadata({ params }) {
+  const guide = guideFor(params.topic)
+  return { title: guide.title, description: guide.summary, alternates: { canonical: buyingGuidePath(guide.slug) } }
+}
+
+export default function BuyingGuidePage({ params }) {
+  const guide = guideFor(params.topic)
+  return (
+    <div className="timing-page">
+      <article className="timing-shell max-w-4xl py-12">
+        <Link href={`/blog#${guide.slug}`} className="timing-link text-sm">All buying guides</Link>
+        <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">{guide.title}</h1>
+        <p className="mt-4 text-lg text-stone-700">{guide.summary}</p>
+        {guide.sections.map(([heading, body]) => (
+          <section key={heading} className="mt-7 border-t border-stone-200 pt-5">
+            <h2 className="text-2xl">{heading}</h2>
+            <p className="mt-2 leading-relaxed text-stone-700">{body}</p>
+          </section>
+        ))}
+        <section className="timing-card mt-8 p-5">
+          <h2 className="text-2xl">Compare styles and specifications</h2>
+          <ul className="mt-3 space-y-2">
+            {guide.related.map(([label, href]) => <li key={href}><Link href={href} className="timing-link">{label}</Link></li>)}
+          </ul>
+          <Link href={guide.collection} className="timing-button mt-5">Browse {guide.topic.toLowerCase()}</Link>
+        </section>
+        {guide.existing?.length > 0 && (
+          <section className="mt-8">
+            <h2 className="text-xl">Related guides</h2>
+            <ul className="mt-3 space-y-2">
+              {guide.existing.map(([label, href]) => <li key={href}><Link href={href} className="timing-link">{label}</Link></li>)}
+            </ul>
+          </section>
+        )}
+      </article>
+    </div>
+  )
+}

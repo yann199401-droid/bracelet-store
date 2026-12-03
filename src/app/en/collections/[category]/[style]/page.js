@@ -1,0 +1,88 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { notFound } from 'next/navigation'
+import { catalogDetails } from '@/lib/catalog-details'
+
+function getDetail({ category, style }) {
+  return catalogDetails.find(({ item, collection }) => item.id === style && collection.id === category) ?? notFound()
+}
+
+export function generateMetadata({ params }) {
+  const { title, intro, href, item } = getDetail(params)
+  return {
+    title,
+    description: intro,
+    alternates: { canonical: href },
+    openGraph: { title, description: intro, url: href, images: [item.images[0]] },
+  }
+}
+
+export default function CatalogDetailPage({ params }) {
+  const { title, intro, item, collection, specs, note, guide } = getDetail(params)
+  const quoteUrl = `/en/about?collection=${collection.id}&item=${item.id}#contact`
+
+  return (
+    <div className="timing-page">
+      <div className="timing-shell py-10 sm:py-14">
+        <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-sm">
+          <Link href="/products" className="timing-link">Product catalog</Link><span aria-hidden="true">/</span>
+          <Link href={'/en' + collection.href} className="timing-link">{collection.name.en}</Link>
+        </nav>
+        <div className="grid items-start gap-8 md:grid-cols-2">
+          <div>
+            <div className="timing-card relative aspect-[4/3] bg-white">
+              <Image src={item.images[0]} fill priority alt={title}
+                sizes="(max-width: 767px) 100vw, 50vw" className="object-contain" />
+            </div>
+            <ul className="mt-3 grid grid-cols-2 gap-3" aria-label="Product photos">
+              {item.images.slice(1).map((src, index) => (
+                <li key={src}>
+                  <a href={src} className="timing-card relative block aspect-square bg-white">
+                    <Image src={src} fill alt={`${title}, photo ${index + 2}`}
+                      sizes="(max-width: 767px) 50vw, 25vw" className="object-contain" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h1 className="text-4xl leading-tight">{title}</h1>
+            <p className="mt-4 leading-relaxed text-stone-700">{intro}</p>
+            <Link href={quoteUrl} className="timing-button mt-5">Request a quote for this style</Link>
+            <section className="mt-7">
+              <h2 className="text-2xl">Specifications</h2>
+              <dl className="mt-2 divide-y divide-stone-200">
+                {specs.map(([label, value]) => (
+                  <div key={label} className="grid grid-cols-2 gap-3 py-2 text-sm">
+                    <dt className="font-semibold">{label}</dt><dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {item.sizes && (
+                <table className="mt-4 w-full text-left text-sm">
+                  <caption className="mb-2 text-left font-semibold">Approximate dimensions by size</caption>
+                  <thead className="border-b border-stone-300"><tr>
+                    <th scope="col" className="py-2">Size</th>
+                    <th scope="col">Rim diameter (cm)</th>
+                    <th scope="col">Height (cm)</th>
+                  </tr></thead>
+                  <tbody>
+                    {item.sizes.map(([diameter, height], index) => (
+                      <tr key={diameter} className="border-b border-stone-200">
+                        <th scope="row" className="py-1 font-normal">{index + 1}</th><td>{diameter}</td><td>{height}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              )}
+              <h2 className="mt-6 text-2xl">Before you order</h2>
+              <p className="mt-2 leading-relaxed text-stone-700">{note}</p>
+              <p className="mt-2 text-sm text-stone-700">Include your preferred size, quantity and delivery destination so we can confirm price, availability and lead time.</p>
+            </section>
+            <Link href={`/guides/buying/${guide}`} className="timing-link mt-5 inline-block">Read the related buying guide</Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}

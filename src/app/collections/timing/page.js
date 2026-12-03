@@ -88,6 +88,7 @@ export default function TimingCollectionPage({ searchParams }) {
             </article>
           ))}
         </section>
+        {english && <Link href="/guides/buying/beads" className="timing-link mt-8 inline-block">Compare bead size, count and wrist fit</Link>}
         <section className="mt-10 border-t border-stone-200 pt-6 text-sm leading-relaxed text-stone-700">
           <h2 className="mb-2 text-xl text-stone-900">{english ? 'How to measure' : traditional('怎么量手围', language)}</h2>
           <p>{english

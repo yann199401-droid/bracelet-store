@@ -1,3 +1,4 @@
+import { detailPath } from '@/lib/catalog-details'
 import { thaiCollections } from '@/lib/th-collections'
 import { storefrontAlternates, storefrontPath } from '@/lib/storefront-paths'
 import { traditional } from '@/lib/traditional'
@@ -60,6 +61,7 @@ export default function NewCollectionPage({ params }) {
           {items.map((item) => {
             const thaiItem = thai?.items[item.id]
             const itemName = thaiItem?.name ?? traditional(item.name[locale], language)
+            const detailUrl = language === 'en' ? detailPath(id, item.id) : null
             return (
               <li key={item.id} id={item.id} className="timing-card scroll-mt-24">
                 <div className="relative aspect-[4/3] bg-white">
@@ -67,7 +69,7 @@ export default function NewCollectionPage({ params }) {
                     sizes="(max-width: 767px) 100vw, 50vw" className="object-contain" />
                 </div>
                 <div className="space-y-3 p-5">
-                  <h3 className="text-2xl">{itemName}</h3>
+                  <h3 className="text-2xl">{detailUrl ? <Link href={detailUrl} className="timing-link">{itemName}</Link> : itemName}</h3>
                   {(thaiItem?.details ?? item.details[locale]).map((detail) => (
                     <p key={detail} className="leading-relaxed text-stone-700">{traditional(detail, language)}</p>
                   ))}
@@ -109,6 +111,7 @@ export default function NewCollectionPage({ params }) {
                     })}
                   </ul>
                 </details>
+                  {detailUrl && <Link href={detailUrl} className="timing-link mr-4 inline-block">View product details</Link>}
                   <Link href={storefrontPath(`/about?collection=${id}&item=${item.id}#contact`, language)} className="timing-button">
                     {label('按款询价', 'Inquire about this style', 'ขอใบเสนอราคาสำหรับรุ่นนี้')}
                   </Link>
@@ -122,6 +125,9 @@ export default function NewCollectionPage({ params }) {
           <p className="leading-relaxed text-stone-700">{thai?.quote ?? traditional(quote[locale], language)}</p>
           {id === 'incense-holders' && <Link href={incenseGuidePaths[language || 'en']} className="timing-link inline-block">
             {label('查看香座尺寸选购指南', 'Read the incense holder sizing guide', 'อ่านวิธีเลือกขนาดที่วางธูป')}
+          </Link>}
+          {language === 'en' && <Link href={`/guides/buying/${id === 'incense-holders' ? 'incense' : 'singing-bowls'}`} className="timing-link block">
+            {id === 'incense-holders' ? 'Compare holders for sticks and coils' : 'How to choose a singing bowl'}
           </Link>}
           <p className="text-sm text-stone-700">{label('报价、供货情况和交期请通过询价确认。', 'Contact us to confirm pricing, availability, and lead times.', 'สอบถามราคา สินค้าพร้อมจำหน่ายหรือไม่ และระยะเวลาเตรียมสินค้าได้ก่อนสั่งซื้อ')}</p>
         </section>

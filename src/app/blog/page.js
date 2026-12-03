@@ -1,37 +1,27 @@
 import Link from 'next/link'
 import prisma from '@/lib/prisma'
-import { getLocale, t } from '@/lib/i18n-server'
+import { getLocale } from '@/lib/i18n-server'
+import { buyingGuidePath, buyingGuides } from '@/lib/buying-guides'
 
 export const dynamic = 'force-dynamic'
 
-export async function generateMetadata() {
-  const locale = getLocale()
+export function generateMetadata({ searchParams }) {
+  const page = Math.max(1, parseInt(searchParams?.page, 10) || 1)
   return {
-    title: locale === 'en' ? 'Time in Detail Journal' : '时间有迹手记',
-    description: locale === 'en'
-      ? 'Read about bead materials, bracelet care, and choosing a gift.'
-      : '阅读材质资料、手串养护与赠礼选款指南。',
+    title: 'Buying Guides and Journal',
+    description: 'Practical buying guides for incense holders, singing bowls, prayer beads, bracelets and restaurant lanterns.',
+    alternates: { canonical: page > 1 ? `/blog?page=${page}` : '/blog' },
   }
 }
 
 export default async function BlogPage({ searchParams }) {
   const params = await searchParams
-  const page = Math.max(1, parseInt(params.page, 10) || 1)
+  const page = Math.max(1, parseInt(params?.page, 10) || 1)
   const pageSize = 9
   const locale = getLocale()
 
-  const en = locale === 'en'
-  const topics = [
-    { title: en ? 'Where a bead comes from' : '一串的来历', href: '/archive',
-      text: en ? 'Read style records and their source notes.' : '查看款式规格和材质资料来源。' },
-    { title: en ? 'Care after wearing' : '佩戴与保养', href: '/guide',
-      text: en ? 'Measure your wrist and care for beads and cord.' : '量手围，养护珠子与绳线。' },
-    { title: en ? 'A gift for a moment' : '给某一刻的礼物', href: '/collections/timing?series=gifts',
-      text: en ? 'Browse designs selected for giving.' : '按赠礼和纪念场景选款。' },
-  ]
   let posts = []
   let total = 0
-  let unavailable = false
   try {
     [posts, total] = await Promise.all([
       prisma.blogPost.findMany({
@@ -44,7 +34,6 @@ export default async function BlogPage({ searchParams }) {
     ])
   } catch (error) {
     console.error('Journal posts could not be loaded', error)
-    unavailable = true
   }
 
   const totalPages = Math.ceil(total / pageSize)
@@ -52,22 +41,26 @@ export default async function BlogPage({ searchParams }) {
   return (
     <div className="timing-page">
       <div className="timing-shell py-12">
-      <h1 className="timing-heading">{en ? 'Time in Detail Journal' : '时间有迹手记'}</h1>
-      <div className="mb-8 grid gap-4 sm:grid-cols-3">
-        {topics.map(({ title, href, text }) => (
-          <Link key={href} href={href} className="timing-card p-5">
-            <h2 className="text-lg">{title}</h2>
-            <p className="mt-2 text-sm text-stone-700">{text}</p>
-          </Link>
+      <h1 className="timing-heading">Buying Guides and Journal</h1>
+      <p className="mb-6 max-w-2xl text-stone-700">Compare sizes, materials and uses before choosing a style or requesting a quote.</p>
+      <nav className="mb-8 flex flex-wrap gap-4 text-sm" aria-label="Buying guide topics">
+        {buyingGuides.map(({ slug, topic }) => <a key={slug} href={`#${slug}`} className="timing-link">{topic}</a>)}
+      </nav>
+      <div className="mb-10 grid gap-4 sm:grid-cols-2">
+        {buyingGuides.map(({ slug, topic, title, summary, existing, collection }) => (
+          <section key={slug} id={slug} className="timing-card scroll-mt-24 p-5">
+            <h2 className="text-2xl">{topic}</h2>
+            <Link href={buyingGuidePath(slug)} className="timing-link mt-3 inline-block font-medium">{title}</Link>
+            <p className="mt-2 text-sm leading-relaxed text-stone-700">{summary}</p>
+            {existing?.map(([label, href]) => <Link key={href} href={href} className="timing-link mt-3 block text-sm">{label}</Link>)}
+            <Link href={collection} className="timing-link mt-4 inline-block text-sm">View products</Link>
+          </section>
         ))}
       </div>
 
-      {posts.length === 0 ? (
-        <div className="text-center py-16 text-gray-400">
-          {unavailable ? (en ? 'Articles are temporarily unavailable.' : '文章暂不可用。') : (en ? 'No articles yet.' : '暂无文章。')}
-        </div>
-      ) : (
+      {posts.length > 0 && (
         <>
+          <h2 className="timing-heading">Latest journal articles</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {posts.map(post => {
               let tags = []
