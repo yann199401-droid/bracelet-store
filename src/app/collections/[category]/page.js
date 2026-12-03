@@ -1,3 +1,4 @@
+import { catalogQuotePath, getInquirySource } from '@/lib/catalog-inquiry'
 import { detailPath } from '@/lib/catalog-details'
 import { thaiCollections } from '@/lib/th-collections'
 import { storefrontAlternates, storefrontPath } from '@/lib/storefront-paths'
@@ -27,12 +28,13 @@ export function generateMetadata({ params }) {
   }
 }
 
-export default function NewCollectionPage({ params }) {
+export default function NewCollectionPage({ params, searchParams }) {
   const { id, name, description, items, quote, image, imageAlt } = getCollection(params.category)
   const language = getPageLanguage()
   const locale = getLocale()
   const thai = language === 'th' ? thaiCollections[params.category] : null
   const en = locale === 'en'
+  const source = getInquirySource(searchParams?.from) || storefrontPath(`/collections/${id}`, language)
   const label = (zh, english, th) => thai ? th : en ? english : traditional(zh, language)
 
   return (
@@ -43,7 +45,7 @@ export default function NewCollectionPage({ params }) {
             <Link href={thai || language === 'en' || language === 'zh-Hant' ? storefrontPath('/', language) : '/products'} className="timing-link text-sm">{label('全部品类', 'All categories', 'การปฏิบัติประจำวัน')}</Link>
             <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">{thai?.name ?? traditional(name[locale], language)}</h1>
             <p className="mt-4 max-w-xl leading-relaxed text-stone-700">{thai?.description ?? traditional(description[locale], language)}</p>
-            <Link href={storefrontPath(`/about?collection=${id}#contact`, language)} className="timing-button mt-6">
+            <Link href={catalogQuotePath({ language, collection: id, source })} className="timing-button mt-6">
               {label('咨询此品类', 'Inquire about this category', 'สอบถามสินค้ากลุ่มนี้')}
             </Link>
           </div>
@@ -61,7 +63,8 @@ export default function NewCollectionPage({ params }) {
           {items.map((item) => {
             const thaiItem = thai?.items[item.id]
             const itemName = thaiItem?.name ?? traditional(item.name[locale], language)
-            const detailUrl = language === 'en' ? detailPath(id, item.id) : null
+            const detail = language === 'en' ? detailPath(id, item.id) : null
+            const detailUrl = detail && getInquirySource(searchParams?.from) ? `${detail}?from=${encodeURIComponent(source)}` : detail
             return (
               <li key={item.id} id={item.id} className="timing-card scroll-mt-24">
                 <div className="relative aspect-[4/3] bg-white">
@@ -112,7 +115,7 @@ export default function NewCollectionPage({ params }) {
                   </ul>
                 </details>
                   {detailUrl && <Link href={detailUrl} className="timing-link mr-4 inline-block">View product details</Link>}
-                  <Link href={storefrontPath(`/about?collection=${id}&item=${item.id}#contact`, language)} className="timing-button">
+                  <Link href={catalogQuotePath({ language, collection: id, item: item.id, source })} className="timing-button">
                     {label('按款询价', 'Inquire about this style', 'ขอใบเสนอราคาสำหรับรุ่นนี้')}
                   </Link>
                 </div>

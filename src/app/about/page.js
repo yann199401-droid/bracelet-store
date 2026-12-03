@@ -1,3 +1,4 @@
+import { getInquirySource } from '@/lib/catalog-inquiry'
 import { thaiCollections } from '@/lib/th-collections'
 import PracticeInquiry from '@/components/practice/PracticeInquiry'
 import { traditional } from '@/lib/traditional'
@@ -34,7 +35,8 @@ export default function AboutPage({ searchParams }) {
         <section id="contact" className="timing-shell max-w-3xl py-12">
           <h1 className="timing-heading">{thai ? 'ขอใบเสนอราคา' : en ? 'Request a quote' : '詢問報價'}</h1>
           {(collection || lantern) && <p className="mb-4">{subject}</p>}
-          <PracticeInquiry key={subject} locale={language} subject={subject} />
+          <PracticeInquiry key={subject} locale={language} subject={subject}
+            catalog={collection && { collection: collection.id, item: item?.id, source: getInquirySource(searchParams?.from) }} />
         </section>
       </div>
     )

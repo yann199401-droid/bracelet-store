@@ -9,9 +9,17 @@ const labels = {
   th: ['ชื่อ', 'อีเมล', 'รุ่นที่สนใจ จำนวน และประเทศหรือพื้นที่จัดส่ง', 'ส่งคำขอใบเสนอราคา', 'เราได้รับคำขอของคุณแล้ว', 'ส่งคำขอไม่สำเร็จ กรุณาลองอีกครั้ง'],
 }
 
-export default function PracticeInquiry({ locale, subject }) {
+const catalogLabels = {
+  en: ['Quantity', 'Delivery country or region', 'Preferred bowl size (optional)', 'Incense stick diameter or coil size (optional)', 'Notes (optional)'],
+  'zh-Hant': ['數量', '配送國家或地區', '偏好的頌缽尺寸（選填）', '線香香腳直徑或盤香尺寸（選填）', '備註（選填）'],
+  th: ['จำนวน', 'ประเทศหรือพื้นที่จัดส่ง', 'ขนาดชามเสียงที่ต้องการ (ไม่บังคับ)', 'เส้นผ่านศูนย์กลางก้านธูปหรือขนาดธูปขด (ไม่บังคับ)', 'รายละเอียดเพิ่มเติม (ไม่บังคับ)'],
+}
+
+export default function PracticeInquiry({ locale, subject, catalog }) {
   const [status, setStatus] = useState('')
   const [name, email, message, send, sent, failed] = labels[locale]
+
+  const [quantity, country, bowlSize, incenseSize, notes] = catalogLabels[locale] || catalogLabels.en
 
   async function submit(event) {
     event.preventDefault()
@@ -22,7 +30,7 @@ export default function PracticeInquiry({ locale, subject }) {
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...fields, subject }),
+        body: JSON.stringify(catalog ? { ...fields, ...catalog, kind: 'catalog', locale } : { ...fields, subject }),
       })
       if (!response.ok) throw new Error('Inquiry not saved')
       setStatus('sent')
@@ -43,8 +51,23 @@ export default function PracticeInquiry({ locale, subject }) {
           <input name="email" type="email" required maxLength={254} autoComplete="email" className="chinese-input mt-1" />
         </label>
       </div>
-      <label className="block text-sm">{message}
-        <textarea name="message" required maxLength={3000} rows={3} className="chinese-input mt-1" />
+      {catalog && (
+        <>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <label className="block text-sm">{quantity}
+              <input name="quantity" type="number" min={1} max={100000} step={1} required className="chinese-input mt-1" />
+            </label>
+            <label className="block text-sm">{country}
+              <input name="country" required maxLength={100} autoComplete="country-name" className="chinese-input mt-1" />
+            </label>
+          </div>
+          <label className="block text-sm">{catalog.collection === 'singing-bowls' ? bowlSize : incenseSize}
+            <input name="dimensions" maxLength={150} className="chinese-input mt-1" />
+          </label>
+        </>
+      )}
+      <label className="block text-sm">{catalog ? notes : message}
+        <textarea name="message" required={!catalog} maxLength={catalog ? 2400 : 3000} rows={3} className="chinese-input mt-1" />
       </label>
       {status === 'failed' && <p role="alert" className="text-sm text-red-700">{failed}</p>}
       <button className="timing-button disabled:opacity-60" disabled={status === 'sending'}>{send}</button>

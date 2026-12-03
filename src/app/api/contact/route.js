@@ -1,3 +1,4 @@
+import { catalogInquiryFields } from '@/lib/catalog-inquiry'
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
 import { sendInquiryNotification } from '@/lib/email'
@@ -50,7 +51,9 @@ export async function POST(request) {
     const body = await request.json()
     const name = field(body.name, 100)
     const email = field(body.email, 254)
-    const fields = ['bracelet', 'lantern'].includes(body.kind)
+    const fields = body.kind === 'catalog'
+      ? catalogInquiryFields(body)
+      : ['bracelet', 'lantern'].includes(body.kind)
       ? productInquiry(body)
       : { subject: field(body.subject, 180), message: field(body.message, 3000) }
     if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !fields?.subject || !fields.message) {

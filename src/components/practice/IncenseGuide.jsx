@@ -1,3 +1,4 @@
+import { catalogQuotePath } from '@/lib/catalog-inquiry'
 import { storefrontPath } from '@/lib/storefront-paths'
 import Link from 'next/link'
 
@@ -73,7 +74,7 @@ export default function IncenseGuide({ lang }) {
             </section>
           ))}
         </div>
-        <Link href={storefrontPath('/about?collection=incense-holders#contact', lang)} className="timing-button mt-7">
+        <Link href={catalogQuotePath({ language: lang, collection: 'incense-holders', source: incenseGuidePaths[lang] })} className="timing-button mt-7">
           {inquiry}
         </Link>
       </div>

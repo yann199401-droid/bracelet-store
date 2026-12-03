@@ -17,6 +17,12 @@ export function generateMetadata({ params }) {
 
 export default function BuyingGuidePage({ params }) {
   const guide = guideFor(params.topic)
+  const from = encodeURIComponent(buyingGuidePath(guide.slug))
+  function visit(href) {
+    if (!href.startsWith('/en/collections/') || !['incense', 'singing-bowls'].includes(guide.slug)) return href
+    const [path, hash] = href.split('#')
+    return `${path}?from=${from}${hash ? '#' + hash : ''}`
+  }
   return (
     <div className="timing-page">
       <article className="timing-shell max-w-4xl py-12">
@@ -32,9 +38,9 @@ export default function BuyingGuidePage({ params }) {
         <section className="timing-card mt-8 p-5">
           <h2 className="text-2xl">Compare styles and specifications</h2>
           <ul className="mt-3 space-y-2">
-            {guide.related.map(([label, href]) => <li key={href}><Link href={href} className="timing-link">{label}</Link></li>)}
+            {guide.related.map(([label, href]) => <li key={href}><Link href={visit(href)} className="timing-link">{label}</Link></li>)}
           </ul>
-          <Link href={guide.collection} className="timing-button mt-5">Browse {guide.topic.toLowerCase()}</Link>
+          <Link href={visit(guide.collection)} className="timing-button mt-5">Browse {guide.topic.toLowerCase()}</Link>
         </section>
         {guide.existing?.length > 0 && (
           <section className="mt-8">

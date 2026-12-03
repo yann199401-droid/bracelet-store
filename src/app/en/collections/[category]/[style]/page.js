@@ -1,3 +1,4 @@
+import { catalogQuotePath, getInquirySource } from '@/lib/catalog-inquiry'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -17,9 +18,11 @@ export function generateMetadata({ params }) {
   }
 }
 
-export default function CatalogDetailPage({ params }) {
-  const { title, intro, item, collection, specs, note, guide } = getDetail(params)
-  const quoteUrl = `/en/about?collection=${collection.id}&item=${item.id}#contact`
+export default function CatalogDetailPage({ params, searchParams }) {
+  const { title, intro, item, collection, specs, note, guide, href } = getDetail(params)
+  const quoteUrl = catalogQuotePath({
+    language: 'en', collection: collection.id, item: item.id, source: getInquirySource(searchParams?.from) || href,
+  })
 
   return (
     <div className="timing-page">

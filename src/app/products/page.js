@@ -1,3 +1,4 @@
+import { detailPath } from '@/lib/catalog-details'
 import { storefrontPath } from '@/lib/storefront-paths'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -29,10 +30,17 @@ export default function ProductsPage({ searchParams }) {
   ]
   const results = [
     ...newCollections,
+    ...newCollections.flatMap(({ id, href, items }) => items.map((item) => ({
+      ...item,
+      description: { en: item.details.en.join(' '), zh: item.details.zh.join(' ') },
+      image: item.images[0],
+      imageAlt: item.name,
+      href: detailPath(id, item.id) || `${href}#${item.id}`,
+    }))),
     ...bracelets.map((item) => ({ ...item, description: item.material, href: `/collections/timing#${item.id}` })),
     ...lanterns.map((item) => ({ ...item, href: `/products/lanterns/${item.slug}` })),
   ].filter((item) => [item.code, item.id, ...Object.values(item.name), ...Object.values(item.description)]
-    .some((value) => value?.toLowerCase().includes(search.toLowerCase())))
+    .some((value) => value?.toLowerCase().replace(/-/g, ' ').includes(search.toLowerCase().replace(/-/g, ' '))))
 
   return (
     <div className="timing-page">
