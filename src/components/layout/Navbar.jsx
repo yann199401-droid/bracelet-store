@@ -4,7 +4,7 @@ import { traditional } from '@/lib/traditional'
 
 import { storefrontLanguageLinks, storefrontPath } from '@/lib/storefront-paths'
 import Link from 'next/link'
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import { useCart } from '@/lib/CartContext'
 import { useAuth } from '@/lib/AuthContext'
@@ -12,49 +12,63 @@ import { useToast } from '@/lib/ToastContext'
 import { useI18n } from '@/lib/I18nContext'
 import { useSidebar } from '@/lib/SidebarContext'
 import CartDrawer from '@/components/cart/CartDrawer'
+import { lanternOrderSheetPath } from '@/lib/seo'
 import { databaseProductsPublished } from '@/lib/catalog-visibility'
 
-const navIcon = (href) => {
-  const icons = {
-    '/': (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-      </svg>
-    ),
-    '/products': (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-      </svg>
-    ),
-    '/collections/timing': (
-      <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="8" strokeWidth={2} />
-        <path d="M12 8v4l3 2" strokeWidth={2} strokeLinecap="round" />
-      </svg>
-    ),
-    '/promotions': (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
-      </svg>
-    ),
-    '/about': (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-      </svg>
-    ),
-    '/blog': (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
-      </svg>
-    ),
-    '/forum': (
-      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-      </svg>
-    ),
-  }
-  if (href === '/en') return icons['/']
-  return icons[href === '/practice' || href === '/en/practice' ? '/collections/timing' : href] || null
+const navIcons = {
+  home: (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+    </svg>
+  ),
+  catalog: (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+    </svg>
+  ),
+  practice: (
+    <svg aria-hidden="true" className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8" strokeWidth={2} />
+      <path d="M12 8v4l3 2" strokeWidth={2} strokeLinecap="round" />
+    </svg>
+  ),
+  promotions: (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
+    </svg>
+  ),
+  contact: (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+    </svg>
+  ),
+  guides: (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+    </svg>
+  ),
+  forum: (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+    </svg>
+  ),
+  incense: (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" d="M3 18h18M6 18l2 3h8l2-3M10 18l6-9M17 6c0-2 3-2 3-4" />
+    </svg>
+  ),
+  bowl: (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" d="M3 10h18a9 9 0 0 1-18 0Zm4 11h10M16 7l4-4" />
+    </svg>
+  ),
+  lantern: (
+    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" d="M12 2v2m-3 0h6m-3 15v3m-3-3h6" />
+      <ellipse cx="12" cy="11.5" rx="7" ry="7.5" strokeWidth={2} />
+      <ellipse cx="12" cy="11.5" rx="3" ry="7.5" strokeWidth={1.5} />
+    </svg>
+  ),
 }
 
 export default function Navbar({ language }) {
@@ -73,25 +87,41 @@ export default function Navbar({ language }) {
   const home = storefrontPath('/', language || 'en')
   const languagePaths = storefrontLanguageLinks(pathname)
 
+  const menuButton = useRef(null)
+  const menuLabel = { 'zh-Hant': '選單', th: 'เมนู' }[language] || 'Menu'
+  const menuName = { 'zh-Hant': '主選單', th: 'เมนูหลัก' }[language] || 'Main menu'
+
   const navItems = language === 'th' ? [
-    { href: home, label: 'การปฏิบัติประจำวัน' },
-    { href: '/th/collections/incense-holders', label: 'ที่วางธูป' },
-    { href: '/th/collections/singing-bowls', label: 'ชามเสียง' },
-    { href: '/th/about', label: 'ติดต่อเรา' },
+    { icon: 'practice', href: home, label: 'การปฏิบัติประจำวัน', exact: true },
+    { icon: 'incense', href: '/th/collections/incense-holders', label: 'ที่วางธูป' },
+    { icon: 'bowl', href: '/th/collections/singing-bowls', label: 'ชามเสียง' },
+    { icon: 'guides', href: '/th/guides/incense-holders', label: 'คู่มือเลือกที่ปักธูป' },
+    { icon: 'lantern', href: lanternOrderSheetPath, label: 'ข้อมูลสั่งซื้อโคมไฟ (English)' },
+    { icon: 'contact', href: '/th/about', label: 'ติดต่อเรา' },
+  ] : language === 'zh-Hant' ? [
+    { icon: 'home', href: home, label: '首頁', exact: true },
+    { icon: 'practice', href: '/zh-hant/practice', label: '日常修習' },
+    { icon: 'catalog', href: '/zh-hant/collections/timing', label: '念珠與手串' },
+    { icon: 'incense', href: '/zh-hant/collections/incense-holders', label: '香座與香爐' },
+    { icon: 'bowl', href: '/zh-hant/collections/singing-bowls', label: '冥想頌缽' },
+    { icon: 'guides', href: '/zh-hant/guides/incense-holders', label: '香座選購指南' },
+    { icon: 'lantern', href: lanternOrderSheetPath, label: '燈籠採購單 (English)' },
+    { icon: 'catalog', href: '/products', label: '商品總覽 (English)', exact: true },
+    { icon: 'promotions', href: '/promotions', label: '優惠與運費 (English)' },
+    { icon: 'guides', href: '/blog', label: '選購指南總覽 (English)' },
+    { icon: 'contact', href: '/zh-hant/about', label: '聯絡我們' },
+    { icon: 'forum', href: '/forum', label: '討論區 (English)' },
   ] : [
-    { href: home, label: t('nav.home') },
-    { href: '/products', label: t('nav.products') },
-    { href: storefrontPath('/practice', language || locale), label: language === 'th' ? 'การปฏิบัติ' : locale === 'en' ? 'Practice' : traditional('日常修习', language) },
-    { href: '/promotions', label: t('nav.promotions') },
-    { href: '/blog', label: locale === 'en' ? 'Buying guides' : t('nav.blog') },
-    { href: storefrontPath('/about', language), label: t('nav.about') },
-    { href: '/forum', label: t('nav.forum') },
+    { icon: 'home', href: home, label: t('nav.home'), exact: true },
+    { icon: 'catalog', href: '/products', label: t('nav.products') },
+    { icon: 'practice', href: '/en/practice', label: 'Practice' },
+    { icon: 'promotions', href: '/promotions', label: t('nav.promotions') },
+    { icon: 'guides', href: '/blog', label: 'Buying guides' },
+    { icon: 'contact', href: '/en/about', label: t('nav.about') },
+    { icon: 'forum', href: '/forum', label: t('nav.forum') },
   ]
 
-  const isActive = (href) => {
-    if (href === '/' || href === '/en') return pathname === href
-    return pathname.startsWith(href)
-  }
+  const isActive = ({ href, exact }) => pathname === href || (!exact && pathname.startsWith(href + '/'))
 
   const handleSearch = (e) => {
     e.preventDefault()
@@ -125,13 +155,17 @@ export default function Navbar({ language }) {
           {/* Left: hamburger + logo */}
           <div className="flex items-center gap-2">
             <button
+              ref={menuButton}
               onClick={toggle}
-              className="p-1.5 text-gray-300 hover:text-chinese-gold transition-colors cursor-pointer"
-              aria-label="切换导航"
+              className="flex min-h-11 items-center gap-1 px-1.5 text-gray-300 hover:text-chinese-gold transition-colors cursor-pointer"
+              aria-label={menuName}
+              aria-controls="storefront-navigation"
+              aria-expanded={isOpen}
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
               </svg>
+              <span className="text-xs lg:hidden">{menuLabel}</span>
             </button>
             <Link href={home} className="flex items-center gap-2 group">
               <div className="flex h-7 w-7 items-center justify-center rounded border border-stone-400/60">
@@ -274,11 +308,18 @@ export default function Navbar({ language }) {
         )}
 
         <aside
+          id="storefront-navigation"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && isOpen) {
+              setOpen(false)
+              menuButton.current?.focus()
+            }
+          }}
           className={`fixed left-0 top-0 h-full z-40 bg-chinese-ink border-r border-chinese-gold/10
             flex flex-col
             transition-all duration-300 ease-out
             ${isOpen ? 'w-56' : 'w-16'}
-            ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}
+            ${isOpen ? 'translate-x-0' : 'invisible -translate-x-full lg:visible lg:translate-x-0'}`}
         >
           {/* Logo area */}
           <div className={`h-[72px] lg:h-20 flex items-center justify-center border-b border-chinese-gold/10 flex-shrink-0
@@ -302,10 +343,10 @@ export default function Navbar({ language }) {
           </div>
 
           {/* Navigation items */}
-          <nav className="flex-1 py-4 overflow-y-auto">
+          <nav aria-label={menuName} className="flex-1 py-4 overflow-y-auto">
             <ul className="space-y-1 px-2">
               {navItems.map((item) => {
-                const active = isActive(item.href)
+                const active = isActive(item)
                 return (
                   <li key={item.href}>
                     <Link
@@ -317,11 +358,13 @@ export default function Navbar({ language }) {
                           : 'text-gray-400 hover:text-chinese-gold-light hover:bg-white/5'
                         }
                         ${isOpen ? 'px-3 py-2.5' : 'justify-center py-2.5'}`}
+                      aria-label={item.label}
+                      aria-current={active ? (pathname === item.href ? 'page' : 'location') : undefined}
                       title={!isOpen ? item.label : undefined}
                     >
-                      <span className="flex-shrink-0">{navIcon(item.href)}</span>
+                      <span aria-hidden="true" className="flex-shrink-0">{navIcons[item.icon]}</span>
                       {isOpen && (
-                        <span className="text-sm tracking-wider whitespace-nowrap">{item.label}</span>
+                        <span className="text-sm leading-snug">{item.label}</span>
                       )}
                       {isOpen && active && (
                         <span className="ml-auto w-1 h-4 rounded-full bg-chinese-gold" />
@@ -348,26 +391,6 @@ export default function Navbar({ language }) {
           </div>
         </aside>
       </>
-
-      {/* Mobile inline nav (hidden on desktop) */}
-      {isOpen && (
-        <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-chinese-ink border-t border-chinese-gold/10 px-2 py-2">
-          <div className="flex justify-between gap-1 overflow-x-auto">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className={`flex min-w-0 flex-1 flex-col items-center gap-0.5 px-0.5 py-1 text-center rounded transition-colors
-                  ${isActive(item.href) ? 'text-chinese-gold' : 'text-gray-400 hover:text-chinese-gold-light'}`}
-              >
-                <span className="w-4 h-4">{navIcon(item.href)}</span>
-                <span className="text-[9px] tracking-wider">{item.label}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
-      )}
 
       {/* Cart Drawer */}
       {databaseProductsPublished && <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />}
