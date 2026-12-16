@@ -3,7 +3,7 @@ import { getLocale } from '@/lib/i18n-server'
 
 export function generateMetadata() {
   const en = getLocale() === 'en'
-  return { title: en ? 'Bracelet fit and care' : '手围与保养指南', alternates: { canonical: '/guide' } }
+  return { title: en ? 'Bracelet fit and care' : '手围与保养指南', description: 'Measure your wrist in centimetres, choose a standard or custom bracelet size and learn how to care for your beads.', alternates: { canonical: '/guide' } }
 }
 
 export default function GuidePage() {

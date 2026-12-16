@@ -35,6 +35,13 @@ export default function AboutPage({ searchParams }) {
         <section id="contact" className="timing-shell max-w-3xl py-12">
           <h1 className="timing-heading">{thai ? 'ขอใบเสนอราคา' : en ? 'Request a quote' : '詢問報價'}</h1>
           {(collection || lantern) && <p className="mb-4">{subject}</p>}
+          {thai && collection?.id === 'singing-bowls' && (
+            <div className="mb-6 space-y-2 leading-7">
+              <p>หากต้องการเปรียบเทียบราคา โปรดระบุขนาดที่สนใจและแจ้งว่าต้องการไม้ตีหรือเบาะรองด้วยหรือไม่</p>
+              {item && <Link className="timing-link block" href={`/th/items/${item.id}`}>ดูรายละเอียดและขนาดของรุ่นนี้</Link>}
+              <Link className="timing-link block" href="/th/guides/singing-bowls">วิธีเลือกขนาดและเปรียบเทียบราคาชามเสียง</Link>
+            </div>
+          )}
           <PracticeInquiry key={subject} locale={language} subject={subject}
             catalog={collection && { collection: collection.id, item: item?.id, source: getInquirySource(searchParams?.from) }} />
         </section>

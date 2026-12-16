@@ -19,11 +19,11 @@ export function generateMetadata({ searchParams }) {
   const label = locale === 'en' ? 'Product archive' : '产品档案'
   const input = searchParams?.code
   const design = typeof input === 'string' ? findDesign(input.trim()) : undefined
-  if (!design) return { title: label, alternates: { canonical: '/archive' } }
+  if (!design) return { title: label, description: 'Look up a MyZenBeads bracelet by its design code to check the material, photographs and sizing notes.', alternates: { canonical: '/archive' } }
 
   return {
     title: `${design.name[locale]} · ${label}`,
-    description: design.material[locale],
+    description: `${design.name[locale]} — ${design.material[locale]}`,
     alternates: { canonical: `/archive?code=${encodeURIComponent(design.id)}`, languages: itemLanguages(`/archive?code=${encodeURIComponent(design.id)}`, design.id) },
     openGraph: { images: [design.image] },
   }

@@ -9,7 +9,7 @@ function lookup(key) { return Object.hasOwn(thaiTopics,key) ? thaiTopics[key] : 
 export function generateMetadata({params}) {
   const g = lookup(params.topic)
   const languages = guideLanguages(params.topic)
-  return { title:g.guide, description:g.tips[0][1], alternates:{canonical:languages.th,languages} }
+  return { title:g.guide, description:g.tips[1][1], alternates:{canonical:languages.th,languages} }
 }
 export default function Guide({params}) {
   const g = lookup(params.topic)
