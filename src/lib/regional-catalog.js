@@ -1,3 +1,4 @@
+import { thaiProducts } from './th-products'
 import { records } from './product-reference'
 import { LANTERN_MINIMUM_QUANTITY, LANTERN_LEAD_TIME } from './lantern-specs'
 
@@ -50,6 +51,7 @@ const names = {
 }
 
 export function regionalItems(language) {
+  if (language === 'th') return thaiProducts
   const ja = language === 'ja'
   return records.map(record => {
     const { key, group, sku, images, href, shape } = record
@@ -65,7 +67,7 @@ export function regionalItems(language) {
 }
 
 export function regionalInquiry(body) {
-  if (!['ja', 'ko'].includes(body.locale)) return null
+  if (!['th', 'ja', 'ko'].includes(body.locale)) return null
   const note = typeof body.message === 'string' ? body.message.trim().slice(0,2000) : ''
   if (!body.item) return note ? { subject: 'Inquiry · ' + body.locale, message: note } : null
   const item = regionalItems(body.locale).find(i => i.key === body.item)
@@ -74,7 +76,7 @@ export function regionalInquiry(body) {
   const destination = typeof body.country === 'string' ? body.country.replace(/[\r\n]/g, ' ').trim().slice(0,100) : ''
   const minimum = item.group === 'restaurant-lanterns' ? LANTERN_MINIMUM_QUANTITY : 1
   if (!destination || !Number.isInteger(count) || count < minimum || count > 100000) return null
-  const source = '/' + body.locale + sections.find(s => s[0] === item.group)[1] + '#' + item.key
+  const source = '/' + body.locale + '/items/' + item.key
   return {
     subject: ['Product inquiry', body.locale, item.sku || item.key, item.name].join(' · '),
     message: ['Source: ' + source, 'Quantity: ' + count, 'Delivery: ' + destination, note].filter(Boolean).join('\n'),

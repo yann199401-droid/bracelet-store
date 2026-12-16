@@ -62,7 +62,12 @@ const copy = {
 
 function practiceCopy(locale) {
   if (locale !== 'zh-Hant') return copy[locale]
-  return Object.fromEntries(Object.entries(copy.zh).map(([key, value]) => [key, traditional(value, locale)]))
+  return {
+    ...Object.fromEntries(Object.entries(copy.zh).map(([key, value]) => [key, traditional(value, locale)])),
+    title: '念珠與手串怎麼選？從珠數、珠徑到手圍',
+    description: '念珠一定要 108 顆嗎？以 10 毫米、19 顆的紫檀手串為例，分辨珠數、珠徑與手圍，依持誦或日常佩戴需求挑選。',
+    intro: '挑選持誦用的念珠，先確認珠數與隔珠的位置。日常佩戴的手串，則要看珠徑與手圍。例如「10 毫米、19 顆」指每顆珠子的直徑和整串的珠數，無法直接換算成適合的手圍。',
+  }
 }
 
 export function practiceMetadata(locale) {
@@ -88,6 +93,15 @@ export default function PracticeLanding({ locale }) {
         <h1 className="max-w-3xl text-4xl leading-tight sm:text-5xl">{page.title}</h1>
         <p className="mt-5 max-w-2xl leading-loose text-stone-700">{page.intro}</p>
 
+        {locale === 'zh-Hant' && <div className="mt-5 flex flex-wrap items-center gap-5">
+          <Link className="timing-button" href="/zh-hant/collections/timing#red-sandalwood-bracelet-10mm">查看 19 顆紫檀手串與訂製手圍</Link>
+          <Link className="timing-link" href="/zh-hant/guides/incense-holders">線香座怎麼挑？</Link>
+        </div>}
+        {locale === 'th' && <div className="mt-5 flex flex-wrap gap-5">
+          <Link className="timing-button" href="/th/collections/timing">เลือกดูสร้อยข้อมือ</Link>
+          <Link className="timing-link" href="/th/guides/beads">วิธีวัดรอบข้อมือ</Link>
+          <Link className="timing-link" href="/th/products/lanterns">โคมไฟสำหรับร้านค้า</Link>
+        </div>}
         <div className="mt-9 grid gap-4 sm:grid-cols-2">
           <section className="timing-card p-5">
             <h2 className="text-2xl">{page.count}</h2>
@@ -108,7 +122,7 @@ export default function PracticeLanding({ locale }) {
             <h3 className="mt-2 text-lg">{page.sample}</h3>
             <p className="mt-2 leading-loose text-stone-700">{page.specs}</p>
             {(locale === 'en' || locale === 'zh-Hant') && <Link href={storefrontPath('/collections/timing', locale) + '#' + sample.id} className="timing-link mt-3 inline-block text-sm">{locale === 'en' ? 'View bracelet collection' : '查看珠串款式'}</Link>}
-            {locale === 'th' && <Link href={practicePaths.en} className="timing-link mt-3 inline-block text-sm">{page.sampleLink}</Link>}
+            {locale === 'th' && <Link href={'/th/items/'+sample.id} className="timing-link mt-3 inline-block text-sm">ดูรายละเอียดสร้อยข้อมือ</Link>}
           </div>
         </section>
 

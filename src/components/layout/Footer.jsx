@@ -12,6 +12,8 @@ export default function Footer({ language }) {
   const en = locale === 'en'
   const thai = language === 'th'
   const shopping = thai ? [
+    ['/th/collections/timing', 'ลูกประคำและสร้อยข้อมือ'],
+    ['/th/products/lanterns', 'โคมไฟตกแต่งร้าน'],
     ['/th/collections/incense-holders', 'ที่วางธูปและกระถางธูป'],
     ['/th/collections/singing-bowls', 'ชามเสียงสำหรับการทำสมาธิ'],
   ] : [

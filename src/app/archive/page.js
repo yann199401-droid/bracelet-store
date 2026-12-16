@@ -54,7 +54,7 @@ export default async function ArchivePage({ searchParams }) {
   return (
     <div className="timing-page">
       <div className="timing-shell max-w-4xl py-12">
-        <h1 className="timing-heading">{en ? 'Product archive' : '产品档案'}</h1>
+        <h1 className="timing-heading">{design ? design.name[locale] : en ? 'Product archive' : '产品档案'}</h1>
         <p className="mb-6 leading-relaxed text-stone-700">{en
           ? 'Look up by style code or SKU. Each record identifies where its current information comes from.'
           : '输入款式编号或 SKU，查看规格、材质信息及其来源。'}</p>
@@ -71,7 +71,8 @@ export default async function ArchivePage({ searchParams }) {
         {design && <StructuredData data={productData('beads', design.id)} />}
         {design && (
           <article className="timing-card p-6">
-            <h2 className="text-2xl">{design.name[locale]}</h2>
+            <h2 className="text-2xl">Design record</h2>
+            <a className="timing-link" href={'/th/items/'+design.id}>ไทย</a>
             <div className="mt-2 flex gap-4">
               <a lang="ja" className="timing-link" href={'/ja/items/'+design.id}>日本語</a>
               <a lang="ko" className="timing-link" href={'/ko/items/'+design.id}>한국어</a>

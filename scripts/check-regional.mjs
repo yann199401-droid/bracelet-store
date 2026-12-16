@@ -7,22 +7,22 @@ async function read(path) {
   return response.text()
 }
 const xml = await read('/sitemap.xml')
-const paths = Array.from(xml.matchAll(/<loc>https:\/\/myzenbeads\.com(\/(?:ja|ko)\/(?:items|guides)\/[^<]+)<\/loc>/g),m=>m[1])
-assert.equal(new Set(paths).size,68)
+const paths = Array.from(xml.matchAll(/<loc>https:\/\/myzenbeads\.com(\/(?:ja|ko|th)\/(?:items|guides)\/[^<]+)<\/loc>/g),m=>m[1]).filter(p=>p!=='/th/guides/incense-holders')
+assert.equal(new Set(paths).size,102)
 for(let i=0;i<paths.length;i+=4) {
   await Promise.all(paths.slice(i,i+4).map(async path=>{
     const html = await read(path)
     const lang = path.split('/')[1]
     assert(html.includes('<html lang="'+lang+'"'),path)
     assert(html.includes('rel="canonical" href="'+site+path+'"'),path)
-    for(const code of ['ja','ko']) assert(html.toLowerCase().includes('hreflang="'+code+'" href="'+site+'/'+code+path.slice(3)+'"'),path)
+    for(const code of ['ja','ko','th']) assert(html.toLowerCase().includes('hreflang="'+code+'" href="'+site+'/'+code+path.slice(3)+'"'),path)
     const product = path.includes('/items/')
     const blocks = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]))
     const data = blocks.find(x=>x['@type']===(product?'Product':'Article'))
     assert(data,path)
     if(product){
       assert(data.image.length && data.description && data.url===site+path,path)
-      assert(html.includes('href="/'+lang+'/about?item='+path.split('/').pop()+'"'),path)
+      assert(lang==='th' ? html.includes('id="quote"') : html.includes('href="/'+lang+'/about?item='+path.split('/').pop()+'"'),path)
     } else assert(data.articleBody && data.mainEntityOfPage===site+path,path)
   }))
 }

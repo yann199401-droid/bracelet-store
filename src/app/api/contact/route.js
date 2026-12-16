@@ -116,6 +116,7 @@ export async function POST(request) {
     }
 
     const { receipt, ...message } = fields
+    if (body.channel === 'google-referral') message.message = 'Tagged visit: google-referral\n' + message.message
     if (body.channel === 'chatgpt.com') message.message = 'Tagged visit: chatgpt.com\n' + message.message
     const record = await prisma.contactMessage.create({ data: { name, email, ...message }, select: { id: true } })
     if (['bracelet', 'lantern', 'catalog'].includes(body.kind)) {

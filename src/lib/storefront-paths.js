@@ -1,6 +1,6 @@
 export const homePaths = { en: '/en', 'zh-Hant': '/zh-hant', ja: '/ja', ko: '/ko' }
 
-const thaiPaths = ['/practice', '/collections/incense-holders', '/collections/singing-bowls',
+const thaiPaths = ['/collections/timing', '/products/lanterns', '/practice', '/collections/incense-holders', '/collections/singing-bowls',
   '/guides/incense-holders', '/about']
 
 export function storefrontPath(path, language) {
@@ -14,7 +14,7 @@ export function storefrontPath(path, language) {
 }
 
 export function storefrontAlternates(path) {
-  if (path === '/products/lanterns') return { en: path, ja: '/ja' + path, ko: '/ko' + path }
+  if (path === '/products/lanterns') return { en: path, th: '/th'+path, ja: '/ja' + path, ko: '/ko' + path }
   const languages = ['en', 'zh-Hant']
   if (thaiPaths.includes(path)) languages.push('th')
   if (path === '/' || path === '/about' || path.startsWith('/collections/')) languages.push('ja', 'ko')
@@ -28,12 +28,21 @@ const localizedNavigationPaths = [
 
 export function storefrontLanguageLinks(pathname) {
   const basePath = pathname.replace(/^\/(en|zh-hant|th|ja|ko)(?=\/|$)/, '') || '/'
+  const thaiItem = pathname.match(/^\/th\/items\/([a-z0-9-]+)$/)
+  if (thaiItem) {
+    const key = thaiItem[1]
+    const en = key.includes('mala') || key.includes('bracelet') || key.startsWith('red-sandalwood-')
+      ? '/archive?code='+key : key.endsWith('-bowl') ? '/en/collections/singing-bowls/'+key
+      : ['lotus-tray','brass-holder','coil-box','walnut-holder'].includes(key) ? '/en/collections/incense-holders/'+key : '/products/lanterns/'+key
+    return { ...homePaths, ...itemLanguages(en,key) }
+  }
   const guide = basePath.match(/^\/guides\/buying\/([a-z-]+)$/)
+  if (pathname.startsWith('/th/guides/') && basePath !== '/guides/incense-holders') return { ...homePaths, ...guideLanguages(basePath.split('/').pop()) }
   if (guide) return { ...homePaths, th: '/th/practice', ...guideLanguages(guide[1]) }
   const lantern = basePath.match(/^\/products\/lanterns(?:\/([^/]+))?$/)
   if (lantern) {
     const target = lantern[1] && lantern[1] !== 'bulk-order-sheet' ? '/items/' + lantern[1] : '/products/lanterns'
-    return { en: basePath, 'zh-Hant': '/zh-hant', th: '/th/practice', ja: '/ja'+target, ko: '/ko'+target }
+    return { en: basePath, 'zh-Hant': '/zh-hant', th: '/th'+target, ja: '/ja'+target, ko: '/ko'+target }
   }
   const style = basePath.match(/^\/collections\/(incense-holders|singing-bowls)\/([a-z0-9-]+)$/)
   if (style) {
@@ -43,7 +52,7 @@ export function storefrontLanguageLinks(pathname) {
       en: storefrontPath(basePath, 'en'),
       ja: '/ja/items/'+item, ko: '/ko/items/'+item,
       'zh-Hant': storefrontPath(`${collection}#${item}`, 'zh-Hant'),
-      th: storefrontPath(`${collection}#${item}`, 'th'),
+      th: '/th/items/'+item,
     }
   }
   const path = localizedNavigationPaths.includes(basePath) ? basePath : '/'
@@ -51,9 +60,9 @@ export function storefrontLanguageLinks(pathname) {
 }
 
 export function itemLanguages(en, key) {
-  return { en, ja: '/ja/items/' + key, ko: '/ko/items/' + key }
+  return { en, th: '/th/items/'+key, ja: '/ja/items/' + key, ko: '/ko/items/' + key }
 }
 
 export function guideLanguages(slug) {
-  return { en: '/guides/buying/' + slug, ja: '/ja/guides/' + slug, ko: '/ko/guides/' + slug }
+  return { th: '/th/guides/'+slug, en: '/guides/buying/' + slug, ja: '/ja/guides/' + slug, ko: '/ko/guides/' + slug }
 }

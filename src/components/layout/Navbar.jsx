@@ -93,6 +93,8 @@ export default function Navbar({ language }) {
 
   const navItems = language === 'th' ? [
     { icon: 'practice', href: home, label: 'การปฏิบัติประจำวัน', exact: true },
+    { icon: 'catalog', href: '/th/collections/timing', label: 'ลูกประคำและสร้อยข้อมือ' },
+    { icon: 'lantern', href: '/th/products/lanterns', label: 'โคมไฟตกแต่งร้าน' },
     { icon: 'incense', href: '/th/collections/incense-holders', label: 'ที่วางธูป' },
     { icon: 'bowl', href: '/th/collections/singing-bowls', label: 'ชามเสียง' },
     { icon: 'guides', href: '/th/guides/incense-holders', label: 'คู่มือเลือกที่ปักธูป' },

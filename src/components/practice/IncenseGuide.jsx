@@ -66,6 +66,13 @@ export default function IncenseGuide({ lang }) {
         </nav>
         <h1 className="text-4xl leading-tight sm:text-5xl">{title}</h1>
         <p className="mt-5 max-w-2xl leading-loose text-stone-700">{description}</p>
+        {lang !== 'th' && <section className="timing-card mt-6 p-5">
+          <h2 className="text-2xl">{lang === 'en' ? 'Which material works best for an incense holder?' : '黃銅、胡桃木和不鏽鋼怎麼選？'}</h2>
+          <p className="my-3 leading-8">{lang === 'en'
+            ? 'For an upright stick, a brass insert pairs with a separate stainless steel ash tray. Our drop-shaped insert has a hole of about 2.2 mm. For angled sticks, the walnut holder has a long channel for ash. Check the projected length of the stick against the channel before choosing.'
+            : '直立插香可以選黃銅香插，另配不鏽鋼香盤接灰。水滴款孔徑約 2.2 毫米，選購前請先量香腳。若習慣斜插，可比較胡桃木長形香座，確認香灰會落在凹槽內。'}</p>
+          <Link className="timing-link" href={storefrontPath('/collections/incense-holders', lang)+'#brass-holder'}>{lang==='en'?'Compare holder dimensions':'比較香插與香盤尺寸'}</Link>
+        </section>}
         <div className="mt-8 space-y-4">
           {sections.map(([heading, body]) => (
             <section key={heading} className="timing-card p-5 sm:p-6">

@@ -2,6 +2,12 @@ import { NextResponse } from 'next/server'
 
 export function middleware(request) {
   const { pathname } = request.nextUrl
+  if (pathname === '/products') {
+    if (request.nextUrl.searchParams.get('page') !== '1') return NextResponse.next()
+    const clean = request.nextUrl.clone()
+    clean.searchParams.delete('page')
+    return NextResponse.redirect(clean, 308)
+  }
   const segment = pathname.split('/')[1]
   if (!['en', 'th', 'zh-hant', 'ja', 'ko'].includes(segment)) {
     const destination = request.nextUrl.clone()
@@ -15,5 +21,5 @@ export function middleware(request) {
 }
 
 export const config = {
-  matcher: ['/', '/practice', '/collections/timing', '/collections/incense-holders', '/collections/singing-bowls', '/guides/incense-holders', '/en/:path*', '/zh-hant/:path*', '/th/:path*', '/ja/:path*', '/ko/:path*'],
+  matcher: ['/', '/products', '/practice', '/collections/timing', '/collections/incense-holders', '/collections/singing-bowls', '/guides/incense-holders', '/en/:path*', '/zh-hant/:path*', '/th/:path*', '/ja/:path*', '/ko/:path*'],
 }

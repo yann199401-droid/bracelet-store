@@ -103,7 +103,6 @@ export default function RegionalStore({ params, searchParams }) {
   const links = { ...storefrontLanguageLinks(detail || topic ? root+category.url : root+path), ...languages }
   if (detail && category.group !== 'restaurant-lanterns') {
     links['zh-Hant'] += '#'+detail.key
-    if (category.group !== 'beads') links.th += '#'+detail.key
   }
   const hero = '/images/banners/hero-bracelet.jpg'
   const go = ja ? 'この商品の見積もりを依頼する' : '이 상품 견적 문의하기'

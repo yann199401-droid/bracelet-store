@@ -148,6 +148,11 @@ export default async function HomePage() {
           ['Where do you ship?', 'Please contact us with your country or region so we can confirm delivery options and freight.', '可以寄到哪些地區？','請告訴我們收貨國家或地區，以便確認配送方式與運費。']
         ].map(([q,a,z,r]) => <details key={q} className="border-b border-stone-300"><summary className="cursor-pointer py-4 font-medium">{en?q:z}</summary><p className="pb-5 leading-7">{en?a:r}</p></details>)}
       </section>
+      {en && <nav className="timing-shell flex flex-wrap gap-5 pt-10" aria-label="Collection guides">
+        <Link href="/guides/buying/beads" className="timing-link">Bead size and wrist fit</Link>
+        <Link href="/guides/buying/restaurant-lanterns" className="timing-link">Restaurant lantern checklist</Link>
+        <Link href="/products/lanterns" className="timing-link">All lantern designs</Link>
+      </nav>}
       <section className="timing-shell grid gap-4 py-12 sm:grid-cols-3">
         <Link href={storefrontPath("/about#contact", language)} className="timing-card p-6">
           <h2 className="text-2xl">{en ? 'Contact us' : traditional('联系我们', language)}</h2>

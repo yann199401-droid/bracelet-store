@@ -8,15 +8,14 @@ function getAuth() {
 
   if (!credentials.client_email || !credentials.private_key) return null
 
-  return new google.auth.JWT(
-    credentials.client_email,
-    null,
-    credentials.private_key,
-    ['https://www.googleapis.com/auth/webmasters.readonly']
-  )
+  return new google.auth.JWT({
+    email: credentials.client_email,
+    key: credentials.private_key,
+    scopes: ['https://www.googleapis.com/auth/webmasters.readonly'],
+  })
 }
 
-const siteUrl = () => process.env.SEARCH_CONSOLE_SITE_URL
+const siteUrl = () => process.env.SEARCH_CONSOLE_SITE_URL || 'sc-domain:myzenbeads.com'
 
 export async function getSearchPerformance(days = 28) {
   const auth = getAuth()
@@ -27,7 +26,7 @@ export async function getSearchPerformance(days = 28) {
 
   const today = new Date()
   const startDate = new Date(today)
-  startDate.setDate(startDate.getDate() - days)
+  startDate.setDate(startDate.getDate() - days + 1)
 
   const fmt = (d) => d.toISOString().split('T')[0]
 
@@ -48,7 +47,7 @@ export async function getSearchPerformance(days = 28) {
       (acc, row) => ({
         clicks: acc.clicks + (row.clicks || 0),
         impressions: acc.impressions + (row.impressions || 0),
-        position: acc.position + (row.position || 0),
+        position: acc.position + (row.position || 0) * (row.impressions || 0),
       }),
       { clicks: 0, impressions: 0, position: 0 }
     )
@@ -60,8 +59,8 @@ export async function getSearchPerformance(days = 28) {
         ctr: rows.length > 0
           ? parseFloat((total.clicks / (total.impressions || 1) * 100).toFixed(1))
           : 0,
-        position: rows.length > 0
-          ? parseFloat((total.position / rows.length).toFixed(1))
+        position: total.impressions > 0
+          ? parseFloat((total.position / total.impressions).toFixed(1))
           : 0,
       },
     }
@@ -80,7 +79,7 @@ export async function getTopQueries(days = 28, limit = 15) {
 
   const today = new Date()
   const startDate = new Date(today)
-  startDate.setDate(startDate.getDate() - days)
+  startDate.setDate(startDate.getDate() - days + 1)
 
   const fmt = (d) => d.toISOString().split('T')[0]
 
@@ -119,7 +118,7 @@ export async function getTopPages(days = 28, limit = 15) {
 
   const today = new Date()
   const startDate = new Date(today)
-  startDate.setDate(startDate.getDate() - days)
+  startDate.setDate(startDate.getDate() - days + 1)
 
   const fmt = (d) => d.toISOString().split('T')[0]
 

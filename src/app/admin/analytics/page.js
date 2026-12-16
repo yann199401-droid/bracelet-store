@@ -6,14 +6,17 @@ export default function AdminAnalytics() {
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [days, setDays] = useState(28)
-  const [activeTab, setActiveTab] = useState('ga4')
+  const [activeTab, setActiveTab] = useState('sc')
 
   const loadData = () => {
     setLoading(true)
     fetch(`/api/admin/analytics?days=${days}`)
-      .then(r => r.json())
+      .then(r => {
+        if (!r.ok) throw new Error()
+        return r.json()
+      })
       .then(setData)
-      .catch(() => {})
+      .catch(() => setData(null))
       .finally(() => setLoading(false))
   }
 
@@ -49,50 +52,7 @@ export default function AdminAnalytics() {
     return <div className="text-gray-500 py-12 text-center">加载数据中...</div>
   }
 
-  // Not configured
-  if (data && !data.configured) {
-    return (
-      <div>
-        <h1 className="text-2xl font-bold text-gray-800 mb-6">数据面板</h1>
-        <div className="bg-white rounded-lg shadow p-8 text-center">
-          <div className="text-4xl mb-4">📊</div>
-          <h2 className="text-lg font-bold text-gray-700 mb-2">Google Analytics 尚未配置</h2>
-          <p className="text-gray-500 text-sm mb-6 max-w-lg mx-auto">
-            请先在 Google Cloud Console 创建服务账号，启用 Analytics Data API 和 Search Console API，
-            并将服务账号添加到 GA4 和 Search Console 中。
-          </p>
-          <div className="bg-gray-50 border rounded p-4 text-left text-sm space-y-2 max-w-xl mx-auto">
-            <p className="font-medium text-gray-700">环境变量配置：</p>
-            <code className="block text-xs text-gray-600 bg-white p-2 rounded border">
-{`GA4_PROPERTY_ID=properties/123456789
-GOOGLE_SERVICE_ACCOUNT_EMAIL=xxx@xxx.iam.gserviceaccount.com
-GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\\n...\\n-----END PRIVATE KEY-----\\n"
-SEARCH_CONSOLE_SITE_URL=https://myzenbeads.com`}
-            </code>
-          </div>
-        </div>
-      </div>
-    )
-  }
-
-  // Error state
-  if (data?.error && !data?.ga4 && !data?.searchConsole) {
-    return (
-      <div>
-        <h1 className="text-2xl font-bold text-gray-800 mb-6">数据面板</h1>
-        <div className="bg-white rounded-lg shadow p-8 text-center">
-          <div className="text-4xl mb-4">⚠️</div>
-          <h2 className="text-lg font-bold text-gray-700 mb-2">数据加载失败</h2>
-          <p className="text-red-500 text-sm">{data.error}</p>
-          <button onClick={loadData}
-            className="mt-4 bg-chinese-red text-white px-4 py-2 rounded text-sm hover:bg-red-800 transition-colors">
-            重新加载
-          </button>
-        </div>
-      </div>
-    )
-  }
-
+  if (!data) return <button onClick={loadData}>无法读取后台数据，点击重试</button>
   const ga4 = data?.ga4
   const sc = data?.searchConsole
 
@@ -112,6 +72,16 @@ SEARCH_CONSOLE_SITE_URL=https://myzenbeads.com`}
         </div>
       </div>
 
+      <section className="mb-6 rounded-lg bg-white p-5 text-gray-800 shadow">
+        <h2 className="mb-4 font-semibold">近 {days} 天收到的询价与留言</h2>
+        {data?.inquiries ? <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+          {[['全部','total'],['未读','unread'],['已回复','replied'],['Google 引荐','google'],['ChatGPT 来源','chatgpt']].map(([label,key])=>
+            <div key={key}><p className="text-sm text-gray-600">{label}</p><strong className="text-xl">{data.inquiries[key]}</strong></div>)}
+        </div> : <p>询价统计暂不可用。</p>}
+        <p className="my-3 text-xs text-gray-600">来源按同一标签页内 30 分钟的引荐或标记统计，无法识别的访问不归入渠道。Google 引荐可能包含其他 Google 服务，不能直接换算成自然搜索转化率。</p>
+        <a className="mr-5 underline" href="/admin/inquiries">查看询价</a>
+        <a className="underline" href="https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Amyzenbeads.com">Google 排名和搜索词</a>
+      </section>
       {/* Tab switcher */}
       <div className="flex gap-4 mb-6 border-b">
         <button onClick={() => setActiveTab('ga4')}

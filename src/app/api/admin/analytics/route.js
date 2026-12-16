@@ -1,3 +1,4 @@
+import prisma from '@/lib/prisma'
 import { NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/admin-auth'
 import { getOverview, getTrafficSources, getTopPages as getGaTopPages } from '@/lib/ga4'
@@ -10,18 +11,15 @@ export async function GET(request) {
   if (!auth) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
 
   const { searchParams } = new URL(request.url)
-  const days = parseInt(searchParams.get('days') || '28')
-
-  const isConfigured = !!(process.env.GA4_PROPERTY_ID && process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL && process.env.GOOGLE_PRIVATE_KEY)
-
-  if (!isConfigured) {
-    return NextResponse.json({
-      configured: false,
-      error: 'Google Analytics 尚未配置',
-      ga4: null,
-      searchConsole: null,
-    })
-  }
+  const requested = Number(searchParams.get('days'))
+  const days = [7,28,90].includes(requested) ? requested : 28
+  const since = new Date(Date.now() - days * 86400000)
+  const count = extra => prisma.contactMessage.count({where:{createdAt:{gte:since},...extra}})
+  const inquiries = await Promise.all([
+    count({}), count({isRead:false}), count({repliedAt:{not:null}}),
+    count({message:{startsWith:'Tagged visit: chatgpt.com\n'}}),
+    count({message:{startsWith:'Tagged visit: google-referral\n'}}),
+  ]).then(([total,unread,replied,chatgpt,google])=>({total,unread,replied,chatgpt,google})).catch(()=>null)
 
   try {
     const [ga4Overview, ga4Sources, ga4Pages, scPerformance, scQueries, scPages] = await Promise.all([
@@ -31,10 +29,10 @@ export async function GET(request) {
       getSearchPerformance(days),
       getTopQueries(days),
       getScTopPages(days),
-    ])
+    ].map(result => result.catch(() => null)))
 
     return NextResponse.json({
-      configured: true,
+      configured: true, inquiries,
       days,
       ga4: {
         overview: ga4Overview,
@@ -50,10 +48,10 @@ export async function GET(request) {
   } catch (err) {
     console.error('Analytics API error:', err.message)
     return NextResponse.json({
-      configured: true,
-      error: err.message,
+      configured: true, inquiries,
+      error: 'Google 数据暂不可用',
       ga4: null,
       searchConsole: null,
-    }, { status: 500 })
+    })
   }
 }

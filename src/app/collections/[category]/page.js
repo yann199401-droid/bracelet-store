@@ -62,11 +62,12 @@ export default function NewCollectionPage({ params, searchParams }) {
       </div>
       <div className="timing-shell py-10">
         <h2 className="timing-heading">{label('款式与规格', 'Styles and specifications', 'แบบสินค้าและข้อมูลจำเพาะ')}</h2>
+        {thai && <Link className="timing-link mb-6 inline-block" href={'/th/guides/'+(id==='incense-holders'?'incense':'singing-bowls')}>อ่านคู่มือเลือกสินค้า</Link>}
         <ul className="grid items-start gap-5 md:grid-cols-2">
           {items.map((item) => {
             const thaiItem = thai?.items[item.id]
             const itemName = thaiItem?.name ?? traditional(item.name[locale], language)
-            const detail = language === 'en' ? detailPath(id, item.id) : null
+            const detail = thai ? '/th/items/'+item.id : language === 'en' ? detailPath(id, item.id) : null
             const detailUrl = detail && getInquirySource(searchParams?.from) ? `${detail}?from=${encodeURIComponent(source)}` : detail
             return (
               <li key={item.id} id={item.id} className="timing-card scroll-mt-24">
@@ -117,7 +118,7 @@ export default function NewCollectionPage({ params, searchParams }) {
                     })}
                   </ul>
                 </details>
-                  {detailUrl && <Link href={detailUrl} className="timing-link mr-4 inline-block">View product details</Link>}
+                  {detailUrl && <Link href={detailUrl} className="timing-link mr-4 inline-block">{thai ? 'ดูรายละเอียดสินค้า' : 'View product details'}</Link>}
                   <Link href={catalogQuotePath({ language, collection: id, item: item.id, source })} className="timing-button">
                     {label('按款询价', 'Inquire about this style', 'ขอใบเสนอราคาสำหรับรุ่นนี้')}
                   </Link>
