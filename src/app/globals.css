@@ -107,7 +107,7 @@
 
 @layer components {
   .timing-page {
-    @apply min-h-screen bg-[#f7f3ec] text-[#25231e];
+    @apply min-h-screen bg-[#f7f5ef] text-[#292d28];
   }
 
   .timing-shell {
@@ -127,7 +127,7 @@
   }
 
   .timing-button {
-    @apply inline-flex items-center justify-center rounded-md border border-[#4b543e] bg-[#4b543e] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#3e4633] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4b543e];
+    @apply min-h-11 inline-flex items-center justify-center rounded-md border border-[#45594a] bg-[#45594a] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#3e4633] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#45594a];
   }
 
   .timing-button-secondary {
@@ -137,4 +137,24 @@
   .timing-link {
     @apply font-medium text-[#414936] underline underline-offset-4;
   }
+}
+
+.mobile-quote { display: none; }
+@media (max-width: 767px) {
+  .mobile-quote {
+    display: flex;
+    position: fixed;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    left: 1rem;
+    right: 6rem;
+    z-index: 25;
+    box-shadow: 0 2px 12px #292d2820;
+  }
+  body:has(#bulk-inquiry details[open]) .mobile-quote { display: none; }
+  .photo-strip { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .photo-strip li { flex: 0 0 64%; scroll-snap-align: start; }
+  .timing-page :is(p, input, select, textarea) { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html, body, * { scroll-behavior: auto !important; transition-duration: 0s !important; animation: none !important; }
 }

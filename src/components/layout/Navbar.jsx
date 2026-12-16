@@ -97,6 +97,7 @@ export default function Navbar({ language }) {
     { icon: 'bowl', href: '/th/collections/singing-bowls', label: 'ชามเสียง' },
     { icon: 'guides', href: '/th/guides/incense-holders', label: 'คู่มือเลือกที่ปักธูป' },
     { icon: 'lantern', href: lanternOrderSheetPath, label: 'ข้อมูลสั่งซื้อโคมไฟ (English)' },
+    { icon: 'lantern', href: '/wholesale', label: 'สั่งซื้อจำนวนมาก (ภาษาอังกฤษ)' },
     { icon: 'contact', href: '/th/about', label: 'ติดต่อเรา' },
   ] : language === 'zh-Hant' ? [
     { icon: 'home', href: home, label: '首頁', exact: true },
@@ -110,6 +111,7 @@ export default function Navbar({ language }) {
     { icon: 'promotions', href: '/promotions', label: '優惠與運費 (English)' },
     { icon: 'guides', href: '/blog', label: '選購指南總覽 (English)' },
     { icon: 'contact', href: '/zh-hant/about', label: '聯絡我們' },
+    { icon: 'lantern', href: '/wholesale', label: '批量採購（英文）' },
     { icon: 'forum', href: '/forum', label: '討論區 (English)' },
   ] : [
     { icon: 'home', href: home, label: t('nav.home'), exact: true },
@@ -117,7 +119,8 @@ export default function Navbar({ language }) {
     { icon: 'practice', href: '/en/practice', label: 'Practice' },
     { icon: 'promotions', href: '/promotions', label: t('nav.promotions') },
     { icon: 'guides', href: '/blog', label: 'Buying guides' },
-    { icon: 'contact', href: '/en/about', label: t('nav.about') },
+    { icon: 'contact', href: '/en/about', label: 'Request a quote' },
+    { icon: 'lantern', href: '/wholesale', label: 'Wholesale' },
     { icon: 'forum', href: '/forum', label: t('nav.forum') },
   ]
 
@@ -146,7 +149,7 @@ export default function Navbar({ language }) {
           right-0`}
       >
         {/* Free shipping banner */}
-        <div className="bg-chinese-red text-white text-center py-1 text-xs tracking-wider">
+        <div className="bg-[#45594a] text-white text-center py-1 text-xs tracking-wider">
           {t('nav.freeShipping')}
         </div>
 
@@ -169,11 +172,11 @@ export default function Navbar({ language }) {
             </button>
             <Link href={home} className="flex items-center gap-2 group">
               <div className="flex h-7 w-7 items-center justify-center rounded border border-stone-400/60">
-                <span className="text-chinese-gold font-serif text-xs font-bold">禅</span>
+                <span className="text-chinese-gold font-serif text-xs font-bold">M</span>
               </div>
               <div className="hidden sm:block">
                 <span className="font-serif text-sm leading-tight text-stone-100">{t('nav.brandName')}</span>
-                <p className="text-chinese-slate-light text-[8px] tracking-widest uppercase">{t('nav.brandSub')}</p>
+                <p className="text-chinese-slate-light text-xs tracking-widest uppercase">{t('nav.brandSub')}</p>
               </div>
             </Link>
           </div>
@@ -181,7 +184,12 @@ export default function Navbar({ language }) {
           {/* Right: actions */}
           <div className="flex items-center gap-1">
             {/* Language Switcher */}
-            <div className="flex flex-wrap items-center gap-1 text-[11px] text-stone-100" aria-label="Languages">
+            <select aria-label={{ th: 'ภาษา', 'zh-Hant': '語言' }[language] || 'Language'}
+              value={language || 'en'} onChange={event => window.location.assign(languagePaths[event.target.value])}
+              className="h-11 rounded bg-transparent px-1 text-sm text-white sm:hidden">
+              <option value="en">EN</option><option value="zh-Hant">繁中</option><option value="th">ไทย</option>
+            </select>
+            <div className="hidden items-center gap-1 text-sm text-stone-100 sm:flex" aria-label="Languages">
               {Object.entries({ en: 'EN', 'zh-Hant': '繁中', th: 'ไทย' }).map(([code, label]) => (
                 <a key={code} href={languagePaths[code]} hrefLang={code}
                   aria-current={pathname === languagePaths[code] ? 'page' : undefined}
@@ -193,7 +201,7 @@ export default function Navbar({ language }) {
             {/* Search */}
             <button
               onClick={() => setSearchOpen(!searchOpen)}
-              className="p-1.5 text-gray-300 hover:text-chinese-gold transition-colors cursor-pointer"
+              className="grid h-11 w-11 place-items-center text-gray-300 hover:text-chinese-gold transition-colors cursor-pointer"
               aria-label={t('nav.search')}
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -219,7 +227,7 @@ export default function Navbar({ language }) {
               )}
             </button>
             ) : (
-              <Link href={storefrontPath("/about#contact", language)} className="px-2 py-1 text-sm text-chinese-gold-light hover:underline">
+              <Link href={storefrontPath("/about#contact", language || "en")} className="inline-flex min-h-11 items-center px-1 text-sm text-chinese-gold-light hover:underline">
                 {language === 'th' ? 'ขอใบเสนอราคา' : locale === 'en' ? 'Inquire' : traditional('询价', language)}
               </Link>
             )}
@@ -328,16 +336,16 @@ export default function Navbar({ language }) {
             {isOpen ? (
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 border-2 border-chinese-gold flex items-center justify-center flex-shrink-0">
-                  <span className="text-chinese-gold font-serif text-xs font-bold">禅</span>
+                  <span className="text-chinese-gold font-serif text-xs font-bold">M</span>
                 </div>
                 <div className="overflow-hidden">
                   <p className="text-chinese-gold font-serif text-sm leading-tight">{t('nav.brandName')}</p>
-                  <p className="text-chinese-slate text-[8px] tracking-widest uppercase">{t('nav.brandSub')}</p>
+                  <p className="text-chinese-slate text-xs tracking-widest uppercase">{t('nav.brandSub')}</p>
                 </div>
               </div>
             ) : (
               <div className="w-8 h-8 border-2 border-chinese-gold flex items-center justify-center">
-                <span className="text-chinese-gold font-serif text-xs font-bold">禅</span>
+                <span className="text-chinese-gold font-serif text-xs font-bold">M</span>
               </div>
             )}
           </div>
@@ -379,13 +387,13 @@ export default function Navbar({ language }) {
           {/* Bottom decoration */}
           <div className="flex-shrink-0 py-3 flex justify-center border-t border-chinese-gold/10">
             {isOpen ? (
-              <p className="text-chinese-slate/40 text-[9px] tracking-[0.25em] font-serif">禅意手作</p>
+              <p className="text-stone-300 text-xs tracking-[0.25em] font-serif">{language === 'th' ? 'ของใช้ในชีวิตประจำวัน' : language === 'zh-Hant' ? '時間有跡' : 'Time in Detail'}</p>
             ) : (
               <span
                 className="text-chinese-gold/25 text-xs font-serif select-none"
                 style={{ writingMode: 'vertical-rl' }}
               >
-                禅
+                M
               </span>
             )}
           </div>

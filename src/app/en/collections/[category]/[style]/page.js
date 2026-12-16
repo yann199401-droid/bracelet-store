@@ -26,7 +26,8 @@ export default function CatalogDetailPage({ params, searchParams }) {
   })
 
   return (
-    <div className="timing-page">
+    <div className="timing-page pb-20 md:pb-0">
+      <Link href={quoteUrl} className="timing-button mobile-quote">Ask about this item</Link>
       <BreadcrumbData trail={[
         ['Product catalog', '/products'],
         [collection.name.en, '/en' + collection.href],
@@ -39,11 +40,11 @@ export default function CatalogDetailPage({ params, searchParams }) {
         </nav>
         <div className="grid items-start gap-8 md:grid-cols-2">
           <div>
-            <div className="timing-card relative aspect-[4/3] bg-white">
+            <a href={item.images[0]} className="timing-card relative aspect-[4/3] bg-white">
               <Image src={item.images[0]} fill priority alt={title}
                 sizes="(max-width: 767px) 100vw, 50vw" className="object-contain" />
-            </div>
-            <ul className="mt-3 grid grid-cols-2 gap-3" aria-label="Product photos">
+            </a>
+            <ul className="photo-strip mt-3 grid grid-cols-2 gap-3" aria-label="Product photos">
               {item.images.slice(1).map((src, index) => (
                 <li key={src}>
                   <a href={src} className="timing-card relative block aspect-square bg-white">
@@ -57,7 +58,7 @@ export default function CatalogDetailPage({ params, searchParams }) {
           <div>
             <h1 className="text-4xl leading-tight">{title}</h1>
             <p className="mt-4 leading-relaxed text-stone-700">{intro}</p>
-            <Link href={quoteUrl} className="timing-button mt-5">Request a quote for this style</Link>
+            <Link href={quoteUrl} className="timing-button mt-5">Ask about this item</Link>
             <section className="mt-7">
               <h2 className="text-2xl">Specifications</h2>
               <dl className="mt-2 divide-y divide-stone-200">

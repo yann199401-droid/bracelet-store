@@ -35,7 +35,7 @@ export default function BuyingGuidePage({ params }) {
         [guide.title, buyingGuidePath(guide.slug)],
       ]} />
       <article className="timing-shell max-w-4xl py-12">
-        <Link href={`/blog#${guide.slug}`} className="timing-link text-sm">All buying guides</Link>
+        <Link href={`/blog/topics/${guide.slug}`} className="timing-link text-sm">{guide.topic} guides</Link>
         <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">{guide.title}</h1>
         <p className="mt-4 text-lg text-stone-700">{guide.summary}</p>
         {guide.sections.map(([heading, body]) => (

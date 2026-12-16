@@ -22,7 +22,10 @@ export function generateMetadata({ params }) {
   const locale = getLocale()
   const thai = language === 'th' ? thaiCollections[params.category] : null
   return {
-    title: thai?.name ?? traditional(collection.name[locale], language),
+    title: language === 'en'
+      ? (collection.id === 'incense-holders' ? 'Incense Holders & Burners for Daily Practice' : 'Singing Bowls for Meditation')
+      : thai?.name ?? traditional(collection.name[locale], language),
+    openGraph: { images: [collection.image] },
     description: thai?.description ?? traditional(collection.description[locale], language),
     alternates: { canonical: storefrontPath(collection.href, language), languages: storefrontAlternates(collection.href) },
   }

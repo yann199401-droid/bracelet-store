@@ -16,8 +16,9 @@ const shapes = [
 export function generateMetadata() {
   const en = getLocale() === 'en'
   return {
-    title: en ? 'Japanese & Korean Lanterns' : '日韩灯笼',
-    description: en ? 'Browse round and long lanterns for restaurants, shops and interiors.' : '浏览适合餐饮门店和室内陈列的日韩风格灯笼，包含圆形、长形和文字印花款。',
+    openGraph: { images: [lanterns[0].image] },
+    title: en ? 'Wholesale Japanese & Korean Lanterns' : '日韩灯笼',
+    description: en ? 'Compare round and long lanterns for restaurants and shops. Minimum order 200 pieces. Lead time 15–20 days.' : '浏览适合餐饮门店和室内陈列的日韩风格灯笼，包含圆形、长形和文字印花款。',
     alternates: { canonical: path },
   }
 }
@@ -56,6 +57,7 @@ export default function LanternsPage({ searchParams }) {
         </div>
       </header>
       <div className="timing-shell pt-5">
+        <Link href="/wholesale" className="timing-button mb-5">Plan a wholesale order</Link>
         <Link href={lanternOrderSheetPath} className="timing-link mb-2 block text-sm font-semibold">View the shareable bulk order sheet</Link>
         <Link href={lanternGuidePath} className="timing-link text-sm">
           {en ? 'Restaurant lantern size and bulk-order guide' : '餐厅灯笼尺寸与批量采购指南（英文）'}

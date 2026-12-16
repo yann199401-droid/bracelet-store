@@ -96,6 +96,8 @@ export default function LanternPage({ params, searchParams }) {
                 <dd className="text-stone-700">{en ? 'Contact customer service to confirm delivery to your destination.' : '请咨询客服确认目的地是否可配送。'}</dd>
               </div>
             </dl>
+            <Link className="timing-link mt-4 block" href="/guides/buying/restaurant-lanterns">Compare shapes and prepare your order</Link>
+            <a className="timing-button mobile-quote" href="#bulk-inquiry">Wholesale quote</a>
             <div id="bulk-inquiry" className="mt-6 scroll-mt-24">
               <ProductInquiry kind="lantern" code={item.code} shape={item.shape} english={en} source={source} />
             </div>

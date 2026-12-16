@@ -1,6 +1,8 @@
 import { lanternCatalogPath, lanternGuidePath, lanternOrderSheetPath } from './seo'
 
 const sourceLabels = {
+  '/blog/topics/restaurant-lanterns': 'Restaurant lantern topic',
+  '/wholesale': 'Wholesale landing page',
   [lanternOrderSheetPath]: 'Lantern bulk order sheet',
   outreach: 'Customer outreach',
   [lanternCatalogPath]: 'Lantern catalog',

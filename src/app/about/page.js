@@ -10,7 +10,7 @@ import lanterns from '../products/lanterns/catalog.json'
 import { newCollections } from '@/lib/new-collections'
 
 export const metadata = {
-  alternates: { canonical: '/about' },
+  title: 'Our Story and Materials', description: 'Discover Time in Detail, our bracelet series and how we document the materials behind each design.', alternates: { canonical: '/about' },
 }
 
 export default function AboutPage({ searchParams }) {

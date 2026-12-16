@@ -2,6 +2,12 @@ import Link from 'next/link'
 import prisma from '@/lib/prisma'
 import { getLocale, t } from '@/lib/i18n-server'
 
+export const metadata = {
+  title: 'Community Forum',
+  description: 'Join the MyZenBeads community to discuss daily practice, materials and care.',
+  alternates: { canonical: '/forum' },
+}
+
 export const dynamic = 'force-dynamic'
 
 export default async function ForumPage() {
@@ -31,8 +37,8 @@ export default async function ForumPage() {
       <div className="max-w-5xl mx-auto px-4 py-10">
         {categories.length === 0 ? (
           <div className="text-center py-16">
-            <p className="text-gray-400 text-lg mb-4">暂无论坛板块</p>
-            <Link href="/forum/new" className="chinese-btn-primary">创建第一篇帖子</Link>
+            <p className="text-gray-400 text-lg mb-4">No discussions yet.</p>
+            <Link href="/forum/new" className="chinese-btn-primary">Start a discussion</Link>
           </div>
         ) : (
           <div className="space-y-8">

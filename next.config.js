@@ -4,7 +4,9 @@ const nextConfig = {
     return [{ source: '/products/:id(\\d+)', destination: '/products', permanent: false }]
   },
   images: {
-    unoptimized: true,
+    deviceSizes: [360, 480, 640, 828, 1080, 1440, 1920],
+    imageSizes: [32, 64, 128, 240, 320],
+    formats: ['image/webp'],
   },
 }
 

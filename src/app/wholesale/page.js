@@ -1,0 +1,59 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import lanterns from '../products/lanterns/catalog.json'
+import { LANTERN_MINIMUM_QUANTITY, LANTERN_LEAD_TIME, LONG_LANTERN_SIZES } from '@/lib/lantern-specs'
+import { lanternSourceLink } from '@/lib/lantern-inquiry-source'
+import { newCollections } from '@/lib/new-collections'
+
+export const metadata = {
+  title: 'Wholesale Lanterns & Buddhist Supplies',
+  description: 'Plan a restaurant or shop display. Compare lantern dimensions and request a quote for 200 or more pieces. Ask about smaller goods by style.',
+  alternates: { canonical: '/wholesale' },
+  openGraph: { images: [lanterns[0].image] },
+}
+
+export default function Wholesale() {
+  return <div className="timing-page">
+    <div className="timing-shell py-12">
+      <section className="grid items-center gap-8 md:grid-cols-2">
+        <div>
+          <p className="timing-kicker">Wholesale · Restaurants and retailers</p>
+          <h1 className="my-5 text-4xl md:text-5xl">Plan a lantern display</h1>
+          <p className="text-lg">{LANTERN_MINIMUM_QUANTITY} pieces minimum · {LANTERN_LEAD_TIME} days lead time</p>
+          <p className="my-5 leading-7">Choose a design below, then enter your quantity and destination. Include any artwork or packaging requirements for review. We’ll confirm availability, shipping options and pricing by email.</p>
+          <a className="timing-button" href="#design">Request a wholesale quote</a>
+          <Link className="timing-link mt-4 block" href="/products/lanterns/bulk-order-sheet">Share the order sheet with your team</Link>
+        </div>
+        <div className="relative aspect-[5/4] rounded-xl bg-white">
+          <Image priority src={lanterns[0].image} fill sizes="(max-width: 767px) 100vw, 50vw" alt="Long white lantern with green bamboo" className="object-contain" />
+        </div>
+      </section>
+      <section className="my-12 grid gap-6 border-y border-stone-300 py-10 md:grid-cols-2">
+        <div>
+          <h2 className="timing-heading">Check the hanging space</h2>
+          <p className="leading-7">Use the table for long lanterns. Ask for round dimensions by design code. For illuminated displays, include your destination’s voltage and plug type so we can check suitable accessories.</p>
+          <p className="mt-4">Confirm the delivery area and transit time separately before setting an opening date.</p>
+        </div>
+        <table className="w-full text-left">
+          <caption className="mb-3 text-left font-medium">Long lantern dimensions</caption>
+          <thead><tr><th>Model</th><th>Diameter</th><th>Height</th></tr></thead>
+          <tbody>{LONG_LANTERN_SIZES.map(s => <tr className="border-t border-stone-200" key={s.model}><th className="py-2">{s.model}</th><td>{s.diameter} cm</td><td>{s.height} cm</td></tr>)}</tbody>
+        </table>
+      </section>
+      <h2 id="design" className="timing-heading scroll-mt-24">Choose a design for your quote</h2>
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        {lanterns.map(item => <a className="timing-card p-3" key={item.slug} href={lanternSourceLink('/products/lanterns/' + item.slug, '/wholesale') + '#bulk-inquiry'}>
+          <div className="relative aspect-square"><Image src={item.image} fill sizes="(max-width: 767px) 45vw, 25vw" className="object-contain" alt={item.name.en} /></div>
+          <p className="my-2 text-sm">{item.code} · {item.shape}</p>
+          <span className="timing-link">{item.name.en} →</span>
+        </a>)}
+      </div>
+      <h2 className="mb-3 mt-12 text-3xl">Stocking a shop or practice space?</h2>
+      <p>Ask about quantities and lead times for each style. The 200-piece minimum applies to lanterns only.</p>
+      <div className="mt-5 flex flex-wrap gap-5">
+        <Link href="/en/collections/timing?from=%2Fwholesale" className="timing-link">Bracelets and strands</Link>
+        {newCollections.map(c => <Link key={c.id} className="timing-link" href={'/en'+c.href+'?from=%2Fwholesale'}>{c.name.en}</Link>)}
+      </div>
+    </div>
+  </div>
+}

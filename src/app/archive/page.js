@@ -32,6 +32,7 @@ export default async function ArchivePage({ searchParams }) {
   const input = searchParams?.code
   const code = typeof input === 'string' ? input.trim().slice(0, 80) : ''
   const design = findDesign(code)
+  const origin = ['/wholesale', '/blog/topics/beads'].includes(searchParams?.from) ? '?from=' + encodeURIComponent(searchParams.from) : ''
   let product
   let lookupFailed = false
 
@@ -77,7 +78,9 @@ export default async function ArchivePage({ searchParams }) {
             <p className="mt-4 text-sm text-stone-700">{en
               ? 'Record scope: style. Details are based on the accompanying images. No independent test report or batch record is available here.'
               : '档案范围为款式。当前资料来自配图，暂无可公开的独立检测报告或批次记录。'}</p>
-            <Link href={`${timingPath}#${design.id}`} className="timing-link mt-4 inline-block">{en ? 'See the design' : '查看款式'}</Link>
+            <Link className="timing-button mobile-quote" href={`/en/collections/timing${origin}#${design.id}`}>Ask about this item</Link>
+            <Link className="timing-link mt-4 block" href="/guides/buying/beads">Compare bead sizes and fit</Link>
+            <Link href={`/en/collections/timing${origin}#${design.id}`} className="timing-link mt-4 inline-block">{en ? 'See the design' : '查看款式'}</Link>
           </article>
         )}
 

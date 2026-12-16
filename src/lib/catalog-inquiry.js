@@ -10,6 +10,7 @@ const languages = ['en', 'zh-Hant', 'th']
 export function getInquirySource(value) {
   if (typeof value !== 'string') return ''
   const knownPaths = [
+    '/wholesale', '/blog/topics/incense', '/blog/topics/singing-bowls',
     ...catalogDetails.map(({ href }) => href),
     ...buyingGuides.map(({ slug }) => buyingGuidePath(slug)),
     ...newCollections.flatMap(({ href }) => Object.values(storefrontAlternates(href))),

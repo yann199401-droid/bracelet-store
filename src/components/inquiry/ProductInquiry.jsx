@@ -2,7 +2,7 @@
 
 import { traditional } from '@/lib/traditional'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import WristSize from '@/app/collections/timing/WristSize'
 import { LANTERN_MINIMUM_QUANTITY, LONG_LANTERN_SIZES, lanternSizeLabel } from '@/lib/lantern-specs'
 
@@ -13,6 +13,22 @@ export default function ProductInquiry({ kind, code, english, shape, language, s
   const [reference, setReference] = useState(null)
   const bracelet = kind === 'bracelet'
   const minimumQuantity = bracelet ? 1 : LANTERN_MINIMUM_QUANTITY
+
+  useEffect(() => {
+    if (bracelet) return
+    function revealInquiry() {
+      if (window.location.hash !== '#bulk-inquiry') return
+      const section = document.getElementById('bulk-inquiry')
+      const details = section?.querySelector('details')
+      if (details) {
+        details.open = true
+        section.scrollIntoView({ block: 'start' })
+      }
+    }
+    revealInquiry()
+    window.addEventListener('hashchange', revealInquiry)
+    return () => window.removeEventListener('hashchange', revealInquiry)
+  }, [bracelet, code])
 
   async function submit(event) {
     event.preventDefault()
@@ -38,7 +54,7 @@ export default function ProductInquiry({ kind, code, english, shape, language, s
   return (
     <form onSubmit={submit} className="space-y-3">
       {bracelet && <WristSize english={english} language={language} />}
-      <details open={(source === 'outreach' || source === '/products/lanterns/bulk-order-sheet') || undefined} className="rounded-lg border border-stone-200 bg-stone-50 p-3">
+      <details open={(source === '/wholesale' || source === 'outreach' || source === '/products/lanterns/bulk-order-sheet') || undefined} className="rounded-lg border border-stone-200 bg-stone-50 p-3">
         <summary className="cursor-pointer font-medium text-[#414936]">
           {english ? 'Request a quote' : traditional('咨询此款', language)}
         </summary>

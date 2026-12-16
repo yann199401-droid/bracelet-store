@@ -44,12 +44,12 @@ export default async function BlogPage({ searchParams }) {
       <h1 className="timing-heading">Buying Guides and Journal</h1>
       <p className="mb-6 max-w-2xl text-stone-700">Compare sizes, materials and uses before choosing a style or requesting a quote.</p>
       <nav className="mb-8 flex flex-wrap gap-4 text-sm" aria-label="Buying guide topics">
-        {buyingGuides.map(({ slug, topic }) => <a key={slug} href={`#${slug}`} className="timing-link">{topic}</a>)}
+        {buyingGuides.map(({ slug, topic }) => <Link key={slug} href={`/blog/topics/${slug}`} className="timing-link">{topic}</Link>)}
       </nav>
       <div className="mb-10 grid gap-4 sm:grid-cols-2">
         {buyingGuides.map(({ slug, topic, title, summary, existing, collection }) => (
           <section key={slug} id={slug} className="timing-card scroll-mt-24 p-5">
-            <h2 className="text-2xl">{topic}</h2>
+            <h2 className="text-2xl"><Link href={`/blog/topics/${slug}`}>{topic} →</Link></h2>
             <Link href={buyingGuidePath(slug)} className="timing-link mt-3 inline-block font-medium">{title}</Link>
             <p className="mt-2 text-sm leading-relaxed text-stone-700">{summary}</p>
             {existing?.map(([label, href]) => <Link key={href} href={href} className="timing-link mt-3 block text-sm">{label}</Link>)}

@@ -44,6 +44,8 @@ function productInquiry(body) {
       specs,
       `国家 / Country: ${country}`,
       `邮编 / Postal code: ${field(body.postalCode, 30) || '—'}`,
+      bracelet && body.source === '/blog/topics/beads' && 'Source: Bead topic',
+      bracelet && body.source === '/wholesale' && 'Source: Wholesale landing page',
       !bracelet && `Source / 來源: ${lanternInquirySourceLabel(body.source)}`,
       field(body.message, 1500),
     ].filter(Boolean).join('\n'),
@@ -113,6 +115,10 @@ export async function POST(request) {
 
     const { receipt, ...message } = fields
     const record = await prisma.contactMessage.create({ data: { name, email, ...message }, select: { id: true } })
+    if (['bracelet', 'lantern', 'catalog'].includes(body.kind)) {
+      const source = ['/wholesale', '/blog/topics/beads', '/blog/topics/incense', '/blog/topics/singing-bowls', '/blog/topics/restaurant-lanterns'].includes(body.source) ? body.source : 'other'
+      console.info('inquiry_saved', { kind: body.kind, source })
+    }
     const [notification, confirmation] = await Promise.all([
       sendInquiryNotification(record.id).catch(() => ({ sent: false })),
       acknowledge(record, email, body.locale, receipt).catch(() => ({ sent: false })),

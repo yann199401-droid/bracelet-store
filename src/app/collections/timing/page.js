@@ -14,7 +14,8 @@ export function generateMetadata() {
   const language = getPageLanguage()
   const english = getLocale() === 'en'
   return {
-    title: english ? 'Time in Detail · Bracelet Collection' : traditional('时间有迹 · 首批新品', language),
+    title: english ? 'Bead Bracelets & Long Bead Strands' : '時間有跡 · 手串與長珠串',
+    openGraph: { images: [catalog[0].image] },
     description: english
       ? 'Explore ten new bead designs and compare materials, details, and wrist sizes.'
       : traditional('浏览禅意手作首批十款新品，查看珠串图片、材质说明与可定制手围。', language),
@@ -27,6 +28,8 @@ export default function TimingCollectionPage({ searchParams }) {
   const locale = getLocale()
   const english = locale === 'en'
   const collectionPath = storefrontPath(path, language)
+  const source = ['/wholesale', '/blog/topics/beads'].includes(searchParams?.from) ? searchParams.from : undefined
+  const from = source ? 'from=' + encodeURIComponent(source) : ''
   const selected = series.find(({ id }) => id === searchParams?.series)
   const items = selected ? catalog.filter(({ id }) => selected.designs.includes(id)) : catalog
 
@@ -46,12 +49,12 @@ export default function TimingCollectionPage({ searchParams }) {
       </header>
       <div className="mx-auto max-w-6xl px-5 py-8 sm:py-12">
         <nav aria-label={english ? 'Filter by occasion' : traditional('按系列选款', language)} className="mb-6 flex flex-wrap gap-2">
-          <Link href={collectionPath} aria-current={!selected ? 'page' : undefined}
+          <Link href={from ? collectionPath + '?' + from : collectionPath} aria-current={!selected ? 'page' : undefined}
             className={`timing-button ${selected ? 'timing-button-secondary' : ''}`}>
             {english ? 'All designs' : '全部款式'}
           </Link>
           {series.map((item) => (
-            <Link key={item.id} href={`${collectionPath}?series=${item.id}`}
+            <Link key={item.id} href={`${collectionPath}?series=${item.id}${from ? '&'+from : ''}`}
               aria-current={selected?.id === item.id ? 'page' : undefined}
               className={`timing-button ${selected?.id === item.id ? '' : 'timing-button-secondary'}`}>
               {traditional(item.name[locale], language)}
@@ -80,8 +83,8 @@ export default function TimingCollectionPage({ searchParams }) {
                   </p>
                 )}
                 <p className="text-sm text-stone-700">{english ? `Stock: ${item.stock} pcs` : (language === 'zh-Hant' ? `庫存 ${item.stock} 件` : `库存 ${item.stock} 件`)}</p>
-                <ProductInquiry kind="bracelet" code={item.id} english={english} language={language} />
-                <Link href={`/archive?code=${encodeURIComponent(item.id)}`} className="timing-link inline-block text-sm">
+                <ProductInquiry source={source} kind="bracelet" code={item.id} english={english} language={language} />
+                <Link href={`/archive?code=${encodeURIComponent(item.id)}${from ? '&'+from : ''}`} className="timing-link inline-block text-sm">
                   {english ? 'View style record' : traditional('查阅款式档案', language)}
                 </Link>
               </div>
