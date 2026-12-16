@@ -186,14 +186,14 @@ export default function Navbar({ language }) {
             {/* Language Switcher */}
             <select aria-label={{ th: 'ภาษา', 'zh-Hant': '語言' }[language] || 'Language'}
               value={language || 'en'} onChange={event => window.location.assign(languagePaths[event.target.value])}
-              className="h-11 rounded bg-transparent px-1 text-sm text-white sm:hidden">
-              <option value="en">EN</option><option value="zh-Hant">繁中</option><option value="th">ไทย</option>
+              className="h-11 rounded bg-transparent px-1 text-sm text-white lg:hidden">
+              <option value="en">EN</option><option value="zh-Hant">繁中</option><option value="th">ไทย</option><option value="ja">日本語</option><option value="ko">한국어</option>
             </select>
-            <div className="hidden items-center gap-1 text-sm text-stone-100 sm:flex" aria-label="Languages">
-              {Object.entries({ en: 'EN', 'zh-Hant': '繁中', th: 'ไทย' }).map(([code, label]) => (
+            <div className="hidden items-center gap-1 text-sm text-stone-100 lg:flex" aria-label="Languages">
+              {Object.entries({ en: 'EN', 'zh-Hant': '繁中', th: 'ไทย', ja: '日本語', ko: '한국어' }).map(([code, label]) => (
                 <a key={code} href={languagePaths[code]} hrefLang={code}
                   aria-current={pathname === languagePaths[code] ? 'page' : undefined}
-                  aria-label={{ en: 'English', 'zh-Hant': '繁體中文', th: 'ภาษาไทย' }[code]}
+                  aria-label={{ en: 'English', 'zh-Hant': '繁體中文', th: 'ภาษาไทย', ja: '日本語', ko: '한국어' }[code]}
                   className="rounded border border-stone-400/60 px-1.5 py-1 aria-[current=page]:bg-white/20">{label}</a>
               ))}
             </div>

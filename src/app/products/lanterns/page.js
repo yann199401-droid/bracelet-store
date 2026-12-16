@@ -1,3 +1,4 @@
+import { storefrontAlternates } from '@/lib/storefront-paths'
 import { lanternInquirySource, lanternSourceLink } from '@/lib/lantern-inquiry-source'
 import Link from 'next/link'
 import { getLocale } from '@/lib/i18n-server'
@@ -19,7 +20,7 @@ export function generateMetadata() {
     openGraph: { images: [lanterns[0].image] },
     title: en ? 'Wholesale Japanese & Korean Lanterns' : '日韩灯笼',
     description: en ? 'Compare round and long lanterns for restaurants and shops. Minimum order 200 pieces. Lead time 15–20 days.' : '浏览适合餐饮门店和室内陈列的日韩风格灯笼，包含圆形、长形和文字印花款。',
-    alternates: { canonical: path },
+    alternates: { canonical: path, languages: storefrontAlternates(path) },
   }
 }
 

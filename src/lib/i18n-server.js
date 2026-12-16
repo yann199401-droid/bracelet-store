@@ -15,7 +15,7 @@ function interpolate(msg, params) {
 
 export function getPageLanguage() {
   const explicit = headers().get('x-storefront-language')
-  return ['en', 'th', 'zh-Hant'].includes(explicit) ? explicit : null
+  return ['en', 'th', 'zh-Hant', 'ja', 'ko'].includes(explicit) ? explicit : null
 }
 
 export function getLocale() {

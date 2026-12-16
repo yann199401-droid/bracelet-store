@@ -288,6 +288,8 @@ export function sendInquiryNotification(reference) {
 }
 
 const inquiryReceiptCopy = {
+  ja: ['お問い合わせを受け付けました', 'MyZenBeadsにお問い合わせいただき、ありがとうございます。内容を確認のうえ、メールでご連絡いたします。', '商品名', '数量', 'お届け先の国・地域', 'このメールにお心当たりがない場合は、お手数ですが破棄してください。'],
+  ko: ['문의가 접수되었습니다', 'MyZenBeads에 문의해 주셔서 감사합니다. 내용을 확인한 후 이메일로 답변드리겠습니다.', '상품명', '수량', '배송 국가 또는 지역', '직접 문의하신 내용이 아니라면 이 메일을 삭제해 주세요.'],
   en: ['Inquiry received', 'Thank you for contacting MyZenBeads. We’ll review your request and reply by email.', 'Style or item', 'Quantity', 'Delivery country or region', 'If you did not submit this request, you can ignore this email.'],
   'zh-Hant': ['已收到您的詢價', '感謝您聯絡 MyZenBeads。我們會確認您的需求，再以電子郵件回覆。', '款式或商品', '數量', '配送國家或地區', '如果您沒有提出這筆詢價，可以忽略這封郵件。'],
   th: ['ได้รับคำขอของคุณแล้ว', 'ขอบคุณที่ติดต่อ MyZenBeads เราจะตรวจสอบรายละเอียดและตอบกลับทางอีเมล', 'รุ่นหรือสินค้า', 'จำนวน', 'ประเทศหรือพื้นที่จัดส่ง', 'หากคุณไม่ได้ส่งคำขอนี้ สามารถละเว้นอีเมลฉบับนี้ได้'],

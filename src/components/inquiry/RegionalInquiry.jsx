@@ -1,0 +1,38 @@
+'use client'
+
+import { useState } from 'react'
+import { searchChannel } from '@/lib/search-visit'
+
+export default function RegionalInquiry({ language, item, minimum }) {
+  const ja = language === 'ja'
+  const [state, setState] = useState('idle')
+  const [reference, setReference] = useState(null)
+  async function submit(event) {
+    event.preventDefault()
+    if (state === 'sending') return
+    const fields = Object.fromEntries(new FormData(event.currentTarget))
+    setState('sending')
+    try {
+      const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...fields, locale: language, kind: 'regional', item, channel: searchChannel() }) })
+      if (!res.ok) throw new Error()
+      setReference((await res.json()).reference)
+      setState('sent')
+    } catch { setState('failed') }
+  }
+  if (state === 'sent') return <p role="status">{ja ? 'お問い合わせを受け付けました。受付番号' : '문의가 접수되었습니다. 접수 번호'} #{reference}</p>
+  const input = 'mt-1 block w-full rounded border border-stone-300 bg-white p-3'
+  return <form onSubmit={submit} className="grid gap-5 sm:grid-cols-2">
+    <label>{ja ? 'お名前' : '이름'}<input name="name" autoComplete="name" required maxLength={100} className={input}/></label>
+    <label>{ja ? 'メールアドレス' : '이메일 주소'}<input name="email" type="email" autoComplete="email" required maxLength={254} className={input}/></label>
+    {item && <>
+      <label>{ja ? 'ご希望の数量' : '희망 수량'}<input name="quantity" type="number" required min={minimum} defaultValue={minimum} max={100000} className={input}/></label>
+      <label>{ja ? 'お届け先の国・地域' : '배송 국가 또는 지역'}<input name="country" autoComplete="country-name" required maxLength={100} className={input}/></label>
+    </>}
+    <label className="sm:col-span-2">{item ? (ja ? 'サイズなどのご要望（任意）' : '크기 등 요청 사항 (선택)') : (ja ? 'お問い合わせ内容' : '문의 내용')}
+      <textarea name="message" required={!item} maxLength={2000} rows={4} className={input}/>
+    </label>
+    {state === 'failed' && <p role="alert">{ja ? '送信できませんでした。もう一度お試しください。' : '전송하지 못했습니다. 다시 시도해 주세요.'}</p>}
+    <button disabled={state === 'sending'} className="timing-button">{ja ? '問い合わせを送信する' : '문의 보내기'}</button>
+  </form>
+}

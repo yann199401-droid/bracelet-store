@@ -41,6 +41,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   const locale = getLocale()
+  const regional = ['ja', 'ko'].includes(getPageLanguage())
 
   return (
     <html lang={getPageLanguage() || 'en'}>
@@ -59,6 +60,7 @@ export default function RootLayout({ children }) {
                 <SidebarProvider>
                   <SiteGuard>
                     <SearchVisit />
+                    {regional ? <main>{children}</main> : <>
                     <Navbar language={getPageLanguage()} />
                     <ContentShell>
                       <main className="flex-1 motion-safe:animate-fadeIn">
@@ -66,9 +68,10 @@ export default function RootLayout({ children }) {
                       </main>
                       <Footer language={getPageLanguage()} />
                     </ContentShell>
+                    </>}
                   </SiteGuard>
-                  <BackToTop />
-                  <ContactWidget language={getPageLanguage()} />
+                  {!regional && <BackToTop />}
+                  {!regional && <ContactWidget language={getPageLanguage()} />}
                 </SidebarProvider>
               </CartProvider>
             </AuthProvider>
