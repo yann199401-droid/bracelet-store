@@ -1,3 +1,4 @@
+import { itemLanguages } from '@/lib/storefront-paths'
 import StructuredData from '@/components/ui/StructuredData'
 import { productData } from '@/lib/product-reference'
 import { beadUses } from '@/lib/practice'
@@ -23,7 +24,7 @@ export function generateMetadata({ searchParams }) {
   return {
     title: `${design.name[locale]} · ${label}`,
     description: design.material[locale],
-    alternates: { canonical: `/archive?code=${encodeURIComponent(design.id)}` },
+    alternates: { canonical: `/archive?code=${encodeURIComponent(design.id)}`, languages: itemLanguages(`/archive?code=${encodeURIComponent(design.id)}`, design.id) },
     openGraph: { images: [design.image] },
   }
 }
@@ -71,6 +72,10 @@ export default async function ArchivePage({ searchParams }) {
         {design && (
           <article className="timing-card p-6">
             <h2 className="text-2xl">{design.name[locale]}</h2>
+            <div className="mt-2 flex gap-4">
+              <a lang="ja" className="timing-link" href={'/ja/items/'+design.id}>日本語</a>
+              <a lang="ko" className="timing-link" href={'/ko/items/'+design.id}>한국어</a>
+            </div>
             <p className="timing-kicker mt-2">{beadUses[design.use][locale]}</p>
             <div className="relative mt-4 aspect-square w-full max-w-[240px] overflow-hidden rounded bg-stone-100">
               <Image src={design.image} alt={design.name[locale]} fill sizes="240px" className="object-contain" />

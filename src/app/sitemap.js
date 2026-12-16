@@ -1,3 +1,4 @@
+import { regionalItems, sections } from '@/lib/regional-catalog'
 import { catalogDetails } from '@/lib/catalog-details'
 import { buyingGuidePath, buyingGuides } from '@/lib/buying-guides'
 import { homePaths, storefrontAlternates } from '@/lib/storefront-paths'
@@ -15,6 +16,10 @@ export const dynamic = 'force-dynamic'
 
 export default async function sitemap() {
   const paths = [...Object.values(homePaths), ...Object.values(storefrontAlternates('/about')), ...Object.values(practicePaths), ...Object.values(incenseGuidePaths), '/products', '/product-reference', '/wholesale', '/blog', '/forum', '/about', ...Object.values(storefrontAlternates(timingPath)), '/archive', '/guide', ...Object.values(storefrontAlternates('/products/lanterns')), lanternGuidePath, lanternOrderSheetPath,
+    ...['ja','ko'].flatMap(lang => [
+      ...regionalItems(lang).map(i => '/' + lang + '/items/' + i.key),
+      ...sections.map(([group]) => '/' + lang + '/guides/' + group),
+    ]),
     ...catalogDetails.map(({ href }) => href),
     ...buyingGuides.map(({ slug }) => `/blog/topics/${slug}`),
     ...buyingGuides.map(({ slug }) => buyingGuidePath(slug)),

@@ -19,7 +19,7 @@ export const records = [
   })),
   ...lanterns.map(item => ({
     group: 'restaurant-lanterns', key: item.slug, name: item.name.en,
-    href: '/products/lanterns/' + item.slug, images: [item.image], sku: item.code,
+    href: '/products/lanterns/' + item.slug, images: [item.image], sku: item.code, shape: item.shape,
     description: item.description.en,
     specs: [
       ['Minimum order', LANTERN_MINIMUM_QUANTITY + ' pieces'],

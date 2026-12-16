@@ -1,3 +1,4 @@
+import { itemLanguages } from '@/lib/storefront-paths'
 import StructuredData from '@/components/ui/StructuredData'
 import { productData } from '@/lib/product-reference'
 import BreadcrumbData from '@/components/ui/BreadcrumbData'
@@ -16,7 +17,7 @@ export function generateMetadata({ params }) {
   return {
     title,
     description: intro,
-    alternates: { canonical: href },
+    alternates: { canonical: href, languages: itemLanguages(href, item.id) },
     openGraph: { title, description: intro, url: href, images: [item.images[0]] },
   }
 }

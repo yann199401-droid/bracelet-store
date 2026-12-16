@@ -3,7 +3,8 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { getPageLanguage } from '@/lib/i18n-server'
 import { regionalItems, sections } from '@/lib/regional-catalog'
-import { storefrontAlternates, storefrontLanguageLinks } from '@/lib/storefront-paths'
+import { regionalGuides } from '@/lib/regional-guides'
+import { itemLanguages, guideLanguages, storefrontAlternates, storefrontLanguageLinks } from '@/lib/storefront-paths'
 import { LANTERN_MINIMUM_QUANTITY, LONG_LANTERN_SIZES } from '@/lib/lantern-specs'
 import { catalogDetails } from '@/lib/catalog-details'
 import { siteUrl } from '@/lib/seo'
@@ -18,26 +19,33 @@ function pageInfo(params) {
   const categories = sections.map(([group, url, jp, kr, jText, kText]) => ({
     group, url, name: ja ? jp : kr, text: ja ? jText : kText,
   }))
-  const category = categories.find(c => c.url === path)
+  const items = regionalItems(lang)
+  const detail = items.find(i => path === '/items/'+i.key)
+  const topic = categories.find(c => path === '/guides/'+c.group)
+  const category = topic || categories.find(c => detail ? c.group === detail.group : c.url === path)
+  const guide = category && regionalGuides[category.group][lang]
   const contact = path === '/about'
   if (!category && !contact && path !== '/') notFound()
   const quote = ja ? 'お問い合わせ' : '문의하기'
-  const title = category?.name || (contact ? quote : ja ? 'ブレスレット・お香の道具・シンギングボウル・提灯' : '구슬 팔찌와 향꽂이, 싱잉볼, 매장용 장식등')
-  const description = category?.text || (contact
+  const title = detail?.name || (topic && guide[0]) || category?.name || (contact ? quote : ja ? 'ブレスレット・お香の道具・シンギングボウル・提灯' : '구슬 팔찌와 향꽂이, 싱잉볼, 매장용 장식등')
+  const round = detail?.shape === 'round'
+  const detailText = detail && (detail.sku
+    ? detail.name + ' (' + detail.sku + ') ' + category.text + (round ? (ja ? ' 丸提灯の寸法はお問い合わせください。' : ' 원형 장식등의 치수는 문의해 주세요.') : '')
+    : detail.name + (ja ? '。' : ' · ') + detail.note)
+  const description = detailText || (topic && guide[1][1]) || category?.text || (contact
     ? (ja ? '価格や在庫、配送についてのご質問は、こちらからお寄せください。' : '가격과 재고, 배송에 관해 궁금한 점을 남겨 주세요.')
     : (ja ? '静かに座る時間に、日々の装いに。手首に合うブレスレットや、お香を楽しむための道具をお選びください。' : '가만히 앉아 마음을 가다듬는 시간, 손목에 팔찌를 두르는 아침. 일상에 어울리는 물건을 골라 보세요.'))
-  const items = regionalItems(lang)
   const list = items.filter(i => i.group === category?.group)
-  return { lang, ja, root, path, category, categories, contact, title, quote, description, items, list }
+  const languages = detail ? itemLanguages(detail.href,detail.key) : topic ? guideLanguages(topic.group) : storefrontAlternates(path)
+  return { detail, topic, guide, languages, lang, ja, root, path, category, categories, contact, title, quote, description, items, list }
 }
 
 export function generateMetadata({ params }) {
-  const { path, lang, title, description, list } = pageInfo(params)
-  const languages = storefrontAlternates(path)
+  const { languages, detail, lang, title, description, list } = pageInfo(params)
   return {
     title, description, alternates: { canonical: languages[lang], languages },
     openGraph: { title, description, url: languages[lang], locale: lang === 'ja' ? 'ja_JP' : 'ko_KR',
-      images: [list[0]?.images[0] || '/images/banners/hero-bracelet.jpg'] },
+      images: [detail?.images[0] || list[0]?.images[0] || '/images/banners/hero-bracelet.jpg'] },
   }
 }
 
@@ -51,11 +59,52 @@ function SizeTable({ ja, lantern }) {
   </table>
 }
 
+function RegionalDetail({ detail, category, guide, ja, root, go, title, description, path }) {
+  const url = siteUrl(root + path)
+  const round = detail?.shape === 'round'
+  return <>
+    <Link className="timing-link mb-6 inline-block" href={root+category.url}>← {category.name}</Link>
+    {detail ? <div className="grid items-start gap-8 md:grid-cols-2">
+      <StructuredData data={{ '@context':'https://schema.org', '@type':'Product', '@id':url+'#product',
+        name:title, url, description, sku:detail.sku, image:detail.images.map(siteUrl), category:category.name }}/>
+      <div className="grid grid-cols-2 gap-3">
+        {detail.images.map((src,i) => <a href={src} key={src} className={'timing-card relative aspect-square '+(!i?'col-span-2':'')}>
+          <Image fill priority={!i} src={src} alt={title+' '+(i+1)} className="object-contain"
+            sizes={i?'(max-width:767px) 44vw, 24vw':'(max-width:767px) 92vw, 48vw'}/>
+        </a>)}
+      </div>
+      <div>
+        <p className="timing-kicker">{detail.sku || category.name}</p>
+        <h1 className="timing-heading mt-3">{title}</h1>
+        <p className="mb-5">{description}</p>
+        <Link className="timing-button" href={root+'/about?item='+detail.key}>{go}</Link>
+        {detail.sku && !round && <SizeTable ja={ja} lantern/>}
+        {detail.key==='buddha-tone-bowl' && <SizeTable ja={ja}/>}
+        {!detail.sku && <p className="mt-6">{category.text}</p>}
+        <Link className="timing-link mt-8 block" href={root+'/guides/'+category.group}>{guide[0]} →</Link>
+      </div>
+    </div> : <article className="max-w-3xl">
+      <StructuredData data={{ '@context':'https://schema.org', '@type':'Article', headline:title, inLanguage:ja?'ja':'ko',
+        mainEntityOfPage:url, articleBody:guide.slice(1).flat().join(' '), publisher:{ '@id':siteUrl('/#organization') } }}/>
+      <h1 className="timing-heading">{title}</h1>
+      {guide.slice(1).map(([heading,body]) => <section className="border-t border-stone-300 py-6" key={heading}>
+        <h2 className="mb-3 text-2xl">{heading}</h2><p className="leading-8">{body}</p>
+      </section>)}
+      <Link className="timing-button" href={root+category.url}>{ja?'商品一覧を見る':'상품 목록 보기'}</Link>
+    </article>}
+  </>
+}
+
 export default function RegionalStore({ params, searchParams }) {
-  const { lang, ja, root, path, category, categories, contact, title, quote, description, items, list } = pageInfo(params)
+  const info = pageInfo(params)
+  const { detail, topic, guide, languages, ja, lang, root, path, category, categories, contact, title, quote, description, items, list } = info
   const selected = contact && items.find(i => i.key === searchParams?.item)
   if (contact && searchParams?.item && !selected) notFound()
-  const links = storefrontLanguageLinks(root + path)
+  const links = { ...storefrontLanguageLinks(detail || topic ? root+category.url : root+path), ...languages }
+  if (detail && category.group !== 'restaurant-lanterns') {
+    links['zh-Hant'] += '#'+detail.key
+    if (category.group !== 'beads') links.th += '#'+detail.key
+  }
   const hero = '/images/banners/hero-bracelet.jpg'
   const go = ja ? 'この商品の見積もりを依頼する' : '이 상품 견적 문의하기'
   return <div className={'timing-page leading-7 ' + (ja ? '' : 'break-keep')}>
@@ -87,27 +136,28 @@ export default function RegionalStore({ params, searchParams }) {
           <h2 className="p-5 text-xl">{c.name} →</h2>
         </Link>)}
       </div>
-    </> : <div className="timing-shell py-10">
+    </> : detail || topic ? <div className="timing-shell py-10"><RegionalDetail {...info} go={go}/></div> : <div className="timing-shell py-10">
       <h1 className="timing-heading">{title}</h1>
       <p className="mb-6 max-w-2xl">{description}</p>
       {contact ? <div className="timing-card max-w-3xl p-5">
-        {selected && <Link href={root+categories.find(c=>c.group===selected.group).url+'#'+selected.key} className="timing-link mb-5 block">{selected.sku} {selected.name}</Link>}
+        {selected && <Link href={root+'/items/'+selected.key} className="timing-link mb-5 block">{selected.sku} {selected.name}</Link>}
         <RegionalInquiry key={selected?.key || 'general'} language={lang} item={selected?.key} minimum={selected?.sku ? LANTERN_MINIMUM_QUANTITY : 1}/>
       </div> : <>
         <StructuredData data={{ '@context':'https://schema.org', '@type':'CollectionPage', name:title, inLanguage:lang, url:siteUrl(root+path),
           mainEntity:{ '@type':'ItemList', itemListElement:list.map((item,i)=>({
-            '@type':'ListItem', position:i+1, name:item.name, url:siteUrl(root+path+'#'+item.key),
+            '@type':'ListItem', position:i+1, name:item.name, url:siteUrl(root+'/items/'+item.key),
           })) } }}/>
+        <Link className="timing-link mb-6 inline-block" href={root+'/guides/'+category.group}>{guide[0]} →</Link>
         {category.group==='restaurant-lanterns' && <>
           <SizeTable ja={ja} lantern/>
           <p className="mb-6 max-w-2xl">{ja ? '丸提灯の寸法、素材の種類、配送可能な地域については、品番を添えてお問い合わせください。' : '원형 장식등의 치수와 소재 종류, 배송 가능 지역은 품번과 함께 문의해 주세요.'}</p>
         </>}
         <div className="grid items-start gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {list.map((item,i)=><article className="timing-card scroll-mt-5" key={item.key} id={item.key}>
-            <a href={item.images[0]} className="relative block aspect-[4/3]"><Image src={item.images[0]} fill priority={i===0} sizes="(max-width:639px) 94vw, (max-width:1023px) 46vw, 33vw" alt={item.name} className="object-contain"/></a>
+            <Link href={root+'/items/'+item.key} className="relative block aspect-[4/3]"><Image src={item.images[0]} fill priority={i===0} sizes="(max-width:639px) 94vw, (max-width:1023px) 46vw, 33vw" alt={item.name} className="object-contain"/></Link>
             <div className="p-5">
               {item.sku && <p className="timing-kicker">{item.sku}</p>}
-              <h2 className="mb-3 text-xl">{item.name}</h2>
+              <h2 className="mb-3 text-xl"><Link className="timing-link" href={root+'/items/'+item.key}>{item.name}</Link></h2>
               {item.note && <p>{item.note}</p>}
               {item.key==='buddha-tone-bowl' && <SizeTable ja={ja}/>}
               <Link className="timing-button mt-5" href={root+'/about?item='+item.key}>{go}</Link>

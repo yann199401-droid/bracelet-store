@@ -52,7 +52,7 @@ const names = {
 export function regionalItems(language) {
   const ja = language === 'ja'
   return records.map(record => {
-    const { key, group, sku, images, href } = record
+    const { key, group, sku, images, href, shape } = record
     const copy = names[key]
     let note = copy?.[ja ? 2 : 3]
     if (group === 'beads') {
@@ -60,7 +60,7 @@ export function regionalItems(language) {
       note = size ? (ja ? '珠径' + size.replace('19 beads','19珠') : '구슬 지름 ' + size.replace('19 beads','19알'))
         : (ja ? '素材や珠径はお問い合わせください。' : '소재와 구슬 지름은 문의해 주세요.')
     }
-    return { key, group, sku, images, href, name: copy?.[ja ? 0 : 1], note }
+    return { key, group, sku, images, href, shape, name: copy?.[ja ? 0 : 1], note }
   }).filter(item => item.name)
 }
 

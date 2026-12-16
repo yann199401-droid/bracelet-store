@@ -1,3 +1,4 @@
+import { itemLanguages } from '@/lib/storefront-paths'
 import { productData } from '@/lib/product-reference'
 import { lanternInquirySource, lanternSourceLink } from '@/lib/lantern-inquiry-source'
 import Image from 'next/image'
@@ -19,7 +20,7 @@ export function generateMetadata({ params }) {
     description: locale === 'en'
       ? `${item.description.en} Design ${item.code}. Minimum order ${LANTERN_MINIMUM_QUANTITY} pcs; lead time ${LANTERN_LEAD_TIME} days. Request a quote.`
       : `${item.description.zh} 款号 ${item.code}，${LANTERN_MINIMUM_QUANTITY} 个起订，交期 ${LANTERN_LEAD_TIME} 天，支持按款询价。`,
-    alternates: { canonical: `/products/lanterns/${item.slug}` },
+    alternates: { canonical: `/products/lanterns/${item.slug}`, languages: itemLanguages(`/products/lanterns/${item.slug}`, item.slug) },
     openGraph: { images: [{ url: item.image, width: item.width, height: item.height }] },
   }
 }

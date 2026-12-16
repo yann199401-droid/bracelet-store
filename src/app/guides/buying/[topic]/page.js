@@ -1,3 +1,4 @@
+import { guideLanguages } from '@/lib/storefront-paths'
 import StructuredData from '@/components/ui/StructuredData'
 import { siteUrl } from '@/lib/seo'
 import BreadcrumbData from '@/components/ui/BreadcrumbData'
@@ -16,7 +17,7 @@ function guideFor(topic) {
 
 export function generateMetadata({ params }) {
   const guide = guideFor(params.topic)
-  return { title: guide.title, description: guide.summary, alternates: { canonical: buyingGuidePath(guide.slug) } }
+  return { title: guide.title, description: guide.summary, alternates: { canonical: buyingGuidePath(guide.slug), languages: guideLanguages(guide.slug) } }
 }
 
 export default function BuyingGuidePage({ params }) {
