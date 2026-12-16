@@ -1,3 +1,5 @@
+import StructuredData from '@/components/ui/StructuredData'
+import { siteUrl } from '@/lib/seo'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { buyingGuides, buyingGuidePath } from '@/lib/buying-guides'
@@ -31,10 +33,21 @@ export default function Topic({ params }) {
   const articles = notes[g.slug]
   const visit = path => path + (path.includes('?') ? '&' : '?') + 'from=' + encodeURIComponent(topicPath(g.slug))
   return <div className="timing-page">
+    <StructuredData data={{
+      '@context': 'https://schema.org', '@type': 'CollectionPage',
+      name: g.topic, url: siteUrl(topicPath(g.slug)), inLanguage: 'en',
+      hasPart: articles.map(([id, headline, first, second]) => ({
+        '@type': 'Article', headline, inLanguage: 'en',
+        url: siteUrl(topicPath(g.slug) + '#' + id),
+        publisher: { '@id': siteUrl('/#organization') },
+        articleBody: first + ' ' + second,
+      })),
+    }} />
     <div className="mx-auto max-w-3xl px-5 py-12">
       <Link href="/blog" className="timing-link">All buying guides</Link>
       <h1 className="mb-4 mt-6 text-4xl md:text-5xl">{g.topic}</h1>
       <p className="text-lg leading-8">{g.summary}</p>
+      <Link className="timing-link mt-5 inline-block" href={'/product-reference#'+g.slug}>Compare listed specifications</Link>
       <nav className="my-8 grid gap-4 rounded-xl bg-[#ede9df] p-6" aria-label="In this collection">
         <Link className="timing-link" href={buyingGuidePath(g.slug)}>{g.title}</Link>
         {articles.map(([id,title]) => <a key={id} className="timing-link" href={'#'+id}>{title}</a>)}

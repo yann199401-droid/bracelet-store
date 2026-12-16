@@ -1,3 +1,4 @@
+import SearchVisit from '@/components/layout/SearchVisit'
 import './globals.css'
 import StructuredData from '@/components/ui/StructuredData'
 import { siteUrl, siteOrigin } from '@/lib/seo'
@@ -57,6 +58,7 @@ export default function RootLayout({ children }) {
               <CartProvider>
                 <SidebarProvider>
                   <SiteGuard>
+                    <SearchVisit />
                     <Navbar language={getPageLanguage()} />
                     <ContentShell>
                       <main className="flex-1 motion-safe:animate-fadeIn">

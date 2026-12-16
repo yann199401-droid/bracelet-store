@@ -1,5 +1,7 @@
 'use client'
 
+import { searchChannel } from '@/lib/search-visit'
+
 import { useState } from 'react'
 
 const labels = {
@@ -26,7 +28,7 @@ export default function PracticeInquiry({ locale, subject, catalog, shippingItem
     event.preventDefault()
     if (status === 'sending') return
     setStatus('sending')
-    const fields = Object.fromEntries(new FormData(event.currentTarget))
+    const fields = { ...Object.fromEntries(new FormData(event.currentTarget)), channel: searchChannel() }
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',

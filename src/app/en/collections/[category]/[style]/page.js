@@ -1,3 +1,5 @@
+import StructuredData from '@/components/ui/StructuredData'
+import { productData } from '@/lib/product-reference'
 import BreadcrumbData from '@/components/ui/BreadcrumbData'
 import { catalogQuotePath, getInquirySource } from '@/lib/catalog-inquiry'
 import Image from 'next/image'
@@ -28,6 +30,7 @@ export default function CatalogDetailPage({ params, searchParams }) {
   return (
     <div className="timing-page pb-20 md:pb-0">
       <Link href={quoteUrl} className="timing-button mobile-quote">Ask about this item</Link>
+      <StructuredData data={productData(guide, item.id)} />
       <BreadcrumbData trail={[
         ['Product catalog', '/products'],
         [collection.name.en, '/en' + collection.href],

@@ -1,3 +1,5 @@
+import StructuredData from '@/components/ui/StructuredData'
+import { siteUrl } from '@/lib/seo'
 import BreadcrumbData from '@/components/ui/BreadcrumbData'
 import { lanternSourceLink } from '@/lib/lantern-inquiry-source'
 import Link from 'next/link'
@@ -30,6 +32,13 @@ export default function BuyingGuidePage({ params }) {
   }
   return (
     <div className="timing-page">
+      <StructuredData data={{
+        '@context': 'https://schema.org', '@type': 'Article',
+        headline: guide.title, description: guide.summary, inLanguage: 'en',
+        mainEntityOfPage: siteUrl(buyingGuidePath(guide.slug)),
+        publisher: { '@id': siteUrl('/#organization') },
+        articleBody: guide.sections.flat().join(' '),
+      }} />
       <BreadcrumbData trail={[
         ['Buying guides', '/blog'],
         [guide.title, buyingGuidePath(guide.slug)],

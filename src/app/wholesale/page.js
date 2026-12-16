@@ -48,6 +48,7 @@ export default function Wholesale() {
           <span className="timing-link">{item.name.en} →</span>
         </a>)}
       </div>
+      <Link className="timing-link mt-6 inline-block" href="/product-reference#questions">Ordering and delivery FAQ</Link>
       <h2 className="mb-3 mt-12 text-3xl">Stocking a shop or practice space?</h2>
       <p>Ask about quantities and lead times for each style. The 200-piece minimum applies to lanterns only.</p>
       <div className="mt-5 flex flex-wrap gap-5">

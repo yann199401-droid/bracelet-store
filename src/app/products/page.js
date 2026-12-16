@@ -46,6 +46,7 @@ export default function ProductsPage({ searchParams }) {
     <div className="timing-page">
       <div className="timing-shell py-10">
         <h1 className="timing-heading">{en ? 'Product catalog' : '商品目录'}</h1>
+        <Link className="timing-link mb-6 inline-block" href="/product-reference">Compare product specifications & ordering FAQ →</Link>
         <form action="/products" className="mb-7 flex max-w-md items-end gap-2">
           <label className="min-w-0 flex-1 text-sm">
             {en ? 'Search designs' : '搜索款式'}

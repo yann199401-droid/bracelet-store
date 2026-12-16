@@ -1,5 +1,7 @@
 'use client'
 
+import { searchChannel } from '@/lib/search-visit'
+
 import { useState } from 'react'
 import { useI18n } from '@/lib/I18nContext'
 
@@ -16,7 +18,7 @@ export default function AboutForm({ initialSubject = '' }) {
       const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...form, locale }),
+        body: JSON.stringify({ ...form, locale, channel: searchChannel() }),
       })
       if (res.ok) {
         const result = await res.json()

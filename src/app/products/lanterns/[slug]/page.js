@@ -1,3 +1,4 @@
+import { productData } from '@/lib/product-reference'
 import { lanternInquirySource, lanternSourceLink } from '@/lib/lantern-inquiry-source'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -32,6 +33,7 @@ export default function LanternPage({ params, searchParams }) {
 
   return (
     <div className="timing-page">
+      <StructuredData data={productData('restaurant-lanterns', item.slug)} />
       <StructuredData data={{
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',

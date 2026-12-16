@@ -1,3 +1,5 @@
+import StructuredData from '@/components/ui/StructuredData'
+import { productData } from '@/lib/product-reference'
 import { beadUses } from '@/lib/practice'
 import { databaseProductsPublished } from '@/lib/catalog-visibility'
 import Link from 'next/link'
@@ -64,6 +66,8 @@ export default async function ArchivePage({ searchParams }) {
           <button className="timing-button">{en ? 'Look up' : '查询'}</button>
         </form>
 
+        <Link href="/product-reference#beads" className="timing-link my-5 inline-block">Compare bead records</Link>
+        {design && <StructuredData data={productData('beads', design.id)} />}
         {design && (
           <article className="timing-card p-6">
             <h2 className="text-2xl">{design.name[locale]}</h2>
