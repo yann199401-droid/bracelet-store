@@ -1,3 +1,4 @@
+import { fieldNotes, notePath } from '@/lib/field-notes'
 import SizePlanner from '@/components/practice/SizePlanner'
 import StructuredData from '@/components/ui/StructuredData'
 import { siteUrl } from '@/lib/seo'
@@ -52,6 +53,7 @@ export default function Topic({ params }) {
       {['incense', 'restaurant-lanterns'].includes(g.slug) && <SizePlanner lantern={g.slug === 'restaurant-lanterns'} />}
       <nav className="my-8 grid gap-4 rounded-xl bg-[#ede9df] p-6" aria-label="In this collection">
         <Link className="timing-link" href={buyingGuidePath(g.slug)}>{g.title}</Link>
+        <Link className="timing-link" href={notePath(g.slug)}>{fieldNotes.find(n => n.slug === g.slug)?.title}</Link>
         {articles.map(([id,title]) => <a key={id} className="timing-link" href={'#'+id}>{title}</a>)}
       </nav>
       {articles.map(([id,title,first,second],i) => {
