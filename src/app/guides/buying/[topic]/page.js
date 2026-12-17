@@ -48,6 +48,11 @@ export default function BuyingGuidePage({ params }) {
         <Link href={`/blog/topics/${guide.slug}`} className="timing-link text-sm">{guide.topic} guides</Link>
         <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">{guide.title}</h1>
         <p className="mt-4 text-lg text-stone-700">{guide.summary}</p>
+        {['incense', 'restaurant-lanterns'].includes(guide.slug) && (
+          <Link className="timing-link mt-4 inline-block" href={`/blog/topics/${guide.slug}#planner`}>
+            {guide.slug === 'incense' ? 'Check your stick against three tray sizes' : 'Calculate how many lanterns fit your storefront'} →
+          </Link>
+        )}
         {guide.sections.map(([heading, body]) => (
           <section key={heading} className="mt-7 border-t border-stone-200 pt-5">
             <h2 className="text-2xl">{heading}</h2>

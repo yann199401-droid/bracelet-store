@@ -1,3 +1,4 @@
+import SizePlanner from '@/components/practice/SizePlanner'
 import StructuredData from '@/components/ui/StructuredData'
 import { siteUrl } from '@/lib/seo'
 import Link from 'next/link'
@@ -21,7 +22,7 @@ export function generateMetadata({ params }) {
   const image = catalogDetails.find(d => d.guide === g.slug)?.item.images[0] ||
     (g.slug === 'beads' ? beads[0] : lanterns[0]).image
   return {
-    title: g.topic + ' | Practical guides',
+    title: ({ incense: 'Incense tray size calculator and holder guide', 'restaurant-lanterns': 'Restaurant lantern spacing calculator and layout guide' })[g.slug] || g.topic + ' | Practical guides',
     description: 'Eight practical notes on ' + g.topic.toLowerCase() + '. ' + g.summary,
     openGraph: { images: [image] },
     alternates: { canonical: topicPath(g.slug) },
@@ -48,6 +49,7 @@ export default function Topic({ params }) {
       <h1 className="mb-4 mt-6 text-4xl md:text-5xl">{g.topic}</h1>
       <p className="text-lg leading-8">{g.summary}</p>
       <Link className="timing-link mt-5 inline-block" href={'/product-reference#'+g.slug}>Compare listed specifications</Link>
+      {['incense', 'restaurant-lanterns'].includes(g.slug) && <SizePlanner lantern={g.slug === 'restaurant-lanterns'} />}
       <nav className="my-8 grid gap-4 rounded-xl bg-[#ede9df] p-6" aria-label="In this collection">
         <Link className="timing-link" href={buyingGuidePath(g.slug)}>{g.title}</Link>
         {articles.map(([id,title]) => <a key={id} className="timing-link" href={'#'+id}>{title}</a>)}
