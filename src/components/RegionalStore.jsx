@@ -65,8 +65,8 @@ function RegionalDetail({ detail, category, guide, ja, root, go, title, descript
   return <>
     <Link className="timing-link mb-6 inline-block" href={root+category.url}>← {category.name}</Link>
     {detail ? <div className="grid items-start gap-8 md:grid-cols-2">
-      <StructuredData data={{ '@context':'https://schema.org', '@type':'Product', '@id':url+'#product',
-        name:title, url, description, sku:detail.sku, image:detail.images.map(siteUrl), category:category.name }}/>
+      <StructuredData data={{ '@context':'https://schema.org', '@type':'WebPage', '@id':url+'#webpage',
+        name:title, url, description, identifier:detail.sku, image:detail.images.map(siteUrl), about:category.name }}/>
       <div className="grid grid-cols-2 gap-3">
         {detail.images.map((src,i) => <a href={src} key={src} className={'timing-card relative aspect-square '+(!i?'col-span-2':'')}>
           <Image fill priority={!i} src={src} alt={title+' '+(i+1)} className="object-contain"

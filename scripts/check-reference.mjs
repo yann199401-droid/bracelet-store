@@ -27,7 +27,9 @@ assert.deepEqual(list.map(x => x.url).sort(), products.sort())
 for (let i = 0; i < list.length; i += 3) {
   await Promise.all(list.slice(i,i+3).map(async ({name,url}) => {
     assert.equal(new URL(url).origin, origin)
-    const product = (await graph(url.slice(origin.length))).find(x => x['@type'] === 'Product')
+    const blocks = await graph(url.slice(origin.length))
+    assert(!blocks.some(x => x['@type'] === 'Product'), url)
+    const product = blocks.find(x => x['@type'] === 'WebPage')
     assert.equal(product?.url, url)
     assert.equal(product.name, name)
     assert(product.description && product.image.length && product.image.every(img => img.startsWith(origin+'/')))

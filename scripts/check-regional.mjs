@@ -18,9 +18,10 @@ for(let i=0;i<paths.length;i+=4) {
     for(const code of ['ja','ko','th']) assert(html.toLowerCase().includes('hreflang="'+code+'" href="'+site+'/'+code+path.slice(3)+'"'),path)
     const product = path.includes('/items/')
     const blocks = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]))
-    const data = blocks.find(x=>x['@type']===(product?'Product':'Article'))
+    const data = blocks.find(x=>x['@type']===(product?'WebPage':'Article'))
     assert(data,path)
     if(product){
+      assert(!blocks.some(x => x['@type'] === 'Product'),path)
       assert(data.image.length && data.description && data.url===site+path,path)
       assert(lang==='th' ? html.includes('id="quote"') : html.includes('href="/'+lang+'/about?item='+path.split('/').pop()+'"'),path)
     } else assert(data.articleBody && data.mainEntityOfPage===site+path,path)

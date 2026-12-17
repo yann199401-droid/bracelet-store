@@ -36,11 +36,10 @@ export function productData(group, key) {
   if (!record) return null
   const url = siteUrl(record.href)
   return {
-    '@context': 'https://schema.org', '@type': 'Product', '@id': url + '#product',
-    url, name: record.name, sku: record.sku,
+    '@context': 'https://schema.org', '@type': 'WebPage', '@id': url + '#webpage',
+    url, name: record.name, identifier: record.sku,
     description: [record.description, record.note].filter(Boolean).join(' '),
     image: record.images.map(siteUrl),
-    additionalProperty: record.specs.length ? record.specs.map(([name, value]) =>
-      ({ '@type': 'PropertyValue', name, value })) : undefined,
+    keywords: record.specs.map(([name, value]) => name + ' ' + value),
   }
 }

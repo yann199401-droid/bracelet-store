@@ -24,7 +24,7 @@ export default function ThaiItem({params}) {
   const sizes = i.shape === 'long' ? LONG_LANTERN_SIZES.map(s=>[s.model,s.diameter,s.height])
     : catalogDetails.find(d=>d.item.id===i.key)?.item.sizes?.map(([d,h],j)=>[j+1,d,h])
   return <div className="timing-page"><div className="timing-shell py-10">
-    <StructuredData data={{'@context':'https://schema.org','@type':'Product','@id':url+'#product',url,name:i.name,description:i.note,image:i.images.map(siteUrl),sku:i.sku}}/>
+    <StructuredData data={{'@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage',url,name:i.name,description:i.note,image:i.images.map(siteUrl),identifier:i.sku}}/>
     <Link className="timing-link" href={g.path}>← {g.title}</Link>
     <div className="mt-6 grid items-start gap-8 md:grid-cols-2">
       <div className="grid grid-cols-2 gap-3">
