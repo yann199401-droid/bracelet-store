@@ -1,3 +1,4 @@
+import StyleComparison from '@/components/StyleComparison'
 import { itemLanguages } from '@/lib/storefront-paths'
 import StructuredData from '@/components/ui/StructuredData'
 import { productData } from '@/lib/product-reference'
@@ -96,6 +97,7 @@ export default function CatalogDetailPage({ params, searchParams }) {
             <Link href={`/guides/buying/${guide}`} className="timing-link mt-5 inline-block">Read the related buying guide</Link>
           </div>
         </div>
+        <StyleComparison group={guide} code={item.id}/>
       </div>
     </div>
   )

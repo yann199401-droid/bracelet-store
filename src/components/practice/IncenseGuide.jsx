@@ -19,8 +19,8 @@ const copy = {
     ],
   },
   en: {
-    title: 'How to choose an incense holder by stick size',
-    description: 'Compare trays, round holders and lidded burners by stick diameter, length and where ash will fall.',
+    title: 'Best incense holder materials for stick incense',
+    description: 'Choose a brass insert for upright sticks, a walnut holder for angled sticks or a stainless steel tray to catch ash. Check the fit before you buy.',
     sections: [
       ['Measure the end that goes into the holder', 'For bamboo-core incense, measure the exposed core. For coreless incense, measure the stick itself. Include this measurement in your inquiry so the hole diameter and depth can be checked.'],
       ['Check where the ash will fall', 'Set an unlit stick in the intended position and check whether the burning section sits above the tray. With a round multi-hole holder, check fit in each hole and whether a separate ash tray is needed.'],
@@ -71,6 +71,16 @@ export default function IncenseGuide({ lang }) {
           <p className="my-3 leading-8">{lang === 'en'
             ? 'For an upright stick, a brass insert pairs with a separate stainless steel ash tray. Our drop-shaped insert has a hole of about 2.2 mm. For angled sticks, the walnut holder has a long channel for ash. Check the projected length of the stick against the channel before choosing.'
             : '直立插香可以選黃銅香插，另配不鏽鋼香盤接灰。水滴款孔徑約 2.2 毫米，選購前請先量香腳。若習慣斜插，可比較胡桃木長形香座，確認香灰會落在凹槽內。'}</p>
+          {lang === 'en' && <dl className="my-5 divide-y divide-stone-200">
+            {[
+              ['brass-holder','Brass insert','Measure the base of the stick. A 3 mm stem is too wide for the drop-shaped insert’s 2.2 mm opening.'],
+              ['walnut-holder','Walnut holder','The gift-box model is about 22.5 cm long overall. Check the usable channel length against the horizontal reach of your unlit stick.'],
+              ['lotus-tray','Stainless steel tray','A 17 cm tray gives you 8.5 cm from the centre to the edge. A tip projecting 9 cm from a centred insert extends 5 mm beyond the tray.'],
+            ].map(([id,name,tip])=><div key={id} className="grid gap-2 py-4 sm:grid-cols-[10rem_1fr]">
+              <dt><Link className="timing-link" href={'/en/collections/incense-holders/'+id+'?from=%2Fen%2Fguides%2Fincense-holders'}>{name}</Link></dt>
+              <dd className="leading-7">{tip}</dd>
+            </div>)}
+          </dl>}
           <Link className="timing-link" href={storefrontPath('/collections/incense-holders', lang)+'#brass-holder'}>{lang==='en'?'Compare holder dimensions':'比較香插與香盤尺寸'}</Link>
         </section>}
         <div className="mt-8 space-y-4">

@@ -1,3 +1,4 @@
+import StyleComparison from '@/components/StyleComparison'
 import { itemLanguages } from '@/lib/storefront-paths'
 import { productData } from '@/lib/product-reference'
 import { lanternInquirySource, lanternSourceLink } from '@/lib/lantern-inquiry-source'
@@ -106,6 +107,7 @@ export default function LanternPage({ params, searchParams }) {
             </div>
           </div>
         </div>
+        {en && <StyleComparison group="restaurant-lanterns" code={item.slug}/>}
       </div>
     </div>
   )

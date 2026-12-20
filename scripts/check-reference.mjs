@@ -10,6 +10,9 @@ async function read(path) {
 }
 async function graph(path) {
   const html = await read(path)
+  return parseGraph(html)
+}
+function parseGraph(html) {
   const blocks = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
   return blocks.map(match => JSON.parse(match[1]))
 }
@@ -27,7 +30,11 @@ assert.deepEqual(list.map(x => x.url).sort(), products.sort())
 for (let i = 0; i < list.length; i += 3) {
   await Promise.all(list.slice(i,i+3).map(async ({name,url}) => {
     assert.equal(new URL(url).origin, origin)
-    const blocks = await graph(url.slice(origin.length))
+    const html = await read(url.slice(origin.length))
+    const blocks = parseGraph(html)
+    const compare = html.split('id="compare-styles"')[1]?.split('</section>')[0] || ''
+    const related = [...compare.matchAll(/href="([^"]+)"/g)].map(m=>origin+m[1]).filter(u=>products.includes(u))
+    assert(related.length===2 && new Set(related).size===2 && !related.includes(url),url)
     assert(!blocks.some(x => x['@type'] === 'Product'), url)
     const product = blocks.find(x => x['@type'] === 'WebPage')
     assert.equal(product?.url, url)
@@ -45,3 +52,17 @@ for (const url of published.filter(u => u.includes('/blog/topics/'))) {
 const guides = published.filter(u => u.includes('/guides/buying/'))
 for (const url of guides) assert((await graph(url.slice(origin.length))).some(x => x['@type'] === 'Article' && x.mainEntityOfPage === url))
 console.log({products:list.length, questions:questions.length, notes, guides:guides.length})
+
+const tradePath = '/wholesale/practice-supplies'
+assert(published.includes(origin+tradePath))
+const trade = await read(tradePath)
+assert(parseGraph(trade).some(x=>x['@type']==='Article' && x.mainEntityOfPage===origin+tradePath))
+const quotes = [...trade.matchAll(/href="([^"]+)"[^>]*>Request a quote for this style/g)].map(m=>new URL(m[1].replaceAll('&amp;', '&'),origin))
+assert.equal(quotes.length,3)
+for(const [i,u] of quotes.entries()){
+  assert.equal(u.origin,origin)
+  assert.equal(u.searchParams.get('item') || u.hash.slice(1),['red-sandalwood-bracelet-10mm','brass-holder','buddha-tone-bowl'][i])
+  const page = await read(u.pathname+u.search)
+  assert(page.includes('id="'+u.hash.slice(1)+'"'),u.href)
+}
+console.log('Checked 30 comparisons and 3 wholesale inquiry links')

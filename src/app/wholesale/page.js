@@ -18,10 +18,11 @@ export default function Wholesale() {
       <section className="grid items-center gap-8 md:grid-cols-2">
         <div>
           <p className="timing-kicker">Wholesale · Restaurants and retailers</p>
-          <h1 className="my-5 text-4xl md:text-5xl">Plan a lantern display</h1>
+          <h1 className="my-5 text-4xl md:text-5xl">Wholesale lanterns for restaurants and shops</h1>
           <p className="text-lg">{LANTERN_MINIMUM_QUANTITY} pieces minimum · {LANTERN_LEAD_TIME} days lead time</p>
           <p className="my-5 leading-7">Choose a design below, then enter your quantity and destination. Include any artwork or packaging requirements for review. We’ll confirm availability, shipping options and pricing by email.</p>
-          <a className="timing-button" href="#design">Request a wholesale quote</a>
+          <a className="timing-button" href="#design">Request a lantern quote</a>
+          <Link className="timing-link mt-5 block" href="/wholesale/practice-supplies">Buying beads, incense holders or singing bowls?</Link>
           <Link className="timing-link mt-4 block" href="/products/lanterns/bulk-order-sheet">Share the order sheet with your team</Link>
         </div>
         <div className="relative aspect-[5/4] rounded-xl bg-white">

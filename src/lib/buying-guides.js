@@ -58,13 +58,15 @@ export const buyingGuides = [
   {
     slug: 'restaurant-lanterns',
     topic: 'Restaurant lanterns',
-    title: 'Round or long lanterns: a bulk-order checklist',
-    summary: 'Plan the hanging space, shortlist designs and prepare the details needed for a quote.',
+    title: 'How to choose a lantern for a restaurant',
+    summary: 'Compare round and long lanterns for your storefront. See how four 25 cm lanterns fit a 160 cm space and what to check before a bulk order.',
     collection: '/products/lanterns',
     existing: [['Japanese and Korean restaurant lanterns: designs and sizes', '/guides/restaurant-lanterns']],
     sections: [
       ['Measure the space before choosing a shape', 'For storefronts and narrow bays, compare the hanging height and diameter of long lanterns. For clusters, check the available width and sightlines before choosing round lanterns. Ask for the dimensions of your selected round style.'],
       ['Plan a row of Japanese restaurant lanterns', 'Four long lanterns, each 25 cm wide and 45 cm high, take up 100 cm across. Allow three 10 cm gaps and 15 cm at each end for a total width of 160 cm. Check the full hanging height with fittings and tassels before approving the layout.'],
+      ['Which size fits a narrower window?', 'For a 140 cm opening, keep the same three 10 cm gaps and two 15 cm margins. That leaves 80 cm for four lanterns, or 20 cm each. The 20 × 35 cm long model fits that width on paper. Check the height separately, including the hanging hardware.'],
+      ['Which fabric should I request?', 'The listed options are Qingyingfang, waterproof PVC fabric and Youzhi. For a covered entrance, tell us how much rain and wind reach the display. Ask about the frame, seams and fittings as well as the fabric before deciding whether a design suits the location.'],
       ['List the style codes, quantities and destination', 'Include the design code, size, quantity and destination country. Minimum order is 200 pieces and the stated lead time is 15–20 days. Confirm the dispatch schedule and transit time for your destination when you request a quote.'],
       ['Tell us if you need electrical accessories', 'If the lantern will be illuminated, share the destination country and your installation requirements. Confirm suitable accessories and local electrical requirements before ordering.'],
     ],

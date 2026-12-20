@@ -16,7 +16,7 @@ import { databaseProductsPublished } from '@/lib/catalog-visibility'
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap() {
-  const paths = [...fieldNotes.map(n => notePath(n.slug)), ...Object.values(homePaths), ...Object.values(storefrontAlternates('/about')), ...Object.values(practicePaths), ...Object.values(incenseGuidePaths), '/products', '/product-reference', '/wholesale', '/blog', '/forum', '/about', ...Object.values(storefrontAlternates(timingPath)), '/archive', '/guide', ...Object.values(storefrontAlternates('/products/lanterns')), lanternGuidePath, lanternOrderSheetPath,
+  const paths = [...fieldNotes.map(n => notePath(n.slug)), ...Object.values(homePaths), ...Object.values(storefrontAlternates('/about')), ...Object.values(practicePaths), ...Object.values(incenseGuidePaths), '/products', '/product-reference', '/wholesale', '/wholesale/practice-supplies', '/blog', '/forum', '/about', ...Object.values(storefrontAlternates(timingPath)), '/archive', '/guide', ...Object.values(storefrontAlternates('/products/lanterns')), lanternGuidePath, lanternOrderSheetPath,
     ...['th','ja','ko'].flatMap(lang => [
       ...regionalItems(lang).map(i => '/' + lang + '/items/' + i.key),
       ...sections.map(([group]) => '/' + lang + '/guides/' + group),

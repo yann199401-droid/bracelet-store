@@ -1,3 +1,4 @@
+import StyleComparison from '@/components/StyleComparison'
 import { itemLanguages } from '@/lib/storefront-paths'
 import StructuredData from '@/components/ui/StructuredData'
 import { productData } from '@/lib/product-reference'
@@ -94,6 +95,7 @@ export default async function ArchivePage({ searchParams }) {
           </article>
         )}
 
+        {en && design && <StyleComparison group="beads" code={design.id}/>}
         {product && (
           <article className="timing-card p-6">
             <h2 className="text-2xl">{product.name}</h2>
