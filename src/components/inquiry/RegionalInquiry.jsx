@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { searchChannel } from '@/lib/search-visit'
+import { searchChannel, visitCounted } from '@/lib/search-visit'
 
 export default function RegionalInquiry({ language, item, minimum }) {
   const th = language === 'th'
@@ -15,7 +15,7 @@ export default function RegionalInquiry({ language, item, minimum }) {
     setState('sending')
     try {
       const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...fields, locale: language, kind: 'regional', item, channel: searchChannel() }) })
+        body: JSON.stringify({ ...fields, locale: language, kind: 'regional', item, channel: searchChannel(), counted: visitCounted() }) })
       if (!res.ok) throw new Error()
       setReference((await res.json()).reference)
       setState('sent')

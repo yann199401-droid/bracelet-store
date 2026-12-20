@@ -28,7 +28,7 @@ export default function TimingCollectionPage({ searchParams }) {
   const locale = getLocale()
   const english = locale === 'en'
   const collectionPath = storefrontPath(path, language)
-  const source = ['/wholesale', '/blog/topics/beads'].includes(searchParams?.from) ? searchParams.from : undefined
+  const source = ['/wholesale', '/wholesale/temples', '/wholesale/meditation-centers', '/wholesale/yoga-studios', '/wholesale/restaurants', '/blog/topics/beads'].includes(searchParams?.from) ? searchParams.from : undefined
   const from = source ? 'from=' + encodeURIComponent(source) : ''
   const selected = series.find(({ id }) => id === searchParams?.series)
   const items = selected ? catalog.filter(({ id }) => selected.designs.includes(id)) : catalog

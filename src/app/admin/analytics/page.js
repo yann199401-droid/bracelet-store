@@ -82,6 +82,15 @@ export default function AdminAnalytics() {
         <a className="mr-5 underline" href="/admin/inquiries">查看询价</a>
         <a className="underline" href="https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Amyzenbeads.com">Google 排名和搜索词</a>
       </section>
+      <section className="mb-6 overflow-x-auto rounded-lg bg-white p-5 text-gray-800 shadow">
+        <h2 className="mb-4 font-semibold">引荐访问与有效询盘 · 近 {days} 天</h2>
+        {data?.funnel ? <table className="w-full text-left text-sm">
+          <thead><tr>{['渠道','访问','收到','人工确认有效','每百次访问有效询盘'].map(h=><th className="p-2" key={h}>{h}</th>)}</tr></thead>
+          <tbody>{data.funnel.map(r=><tr key={r.channel} className="border-t">
+            {[r.channel,r.visits,r.inquiries,r.valid,r.visits?(100*r.valid/r.visits).toFixed(2):'—'].map((v,i)=><td key={i} className="p-2">{v}</td>)}
+          </tr>)}</tbody></table> : <p>暂无渠道数据。</p>}
+        <p className="mt-4 text-xs leading-6">按 UTC 自然日统计上线后成功计数的引荐，同一标签页同渠道 30 分钟内计一次。询盘按收到日期统计，可重复提交。请在询盘管理中核实采购意向后标为有效。此处为每百次访问的询盘数，不代表独立客户转化率。</p>
+      </section>
       {/* Tab switcher */}
       <div className="flex gap-4 mb-6 border-b">
         <button onClick={() => setActiveTab('ga4')}

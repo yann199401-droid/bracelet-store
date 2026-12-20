@@ -1,3 +1,4 @@
+import { leadStats } from '@/lib/lead-stats'
 import prisma from '@/lib/prisma'
 import { NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/admin-auth'
@@ -14,6 +15,7 @@ export async function GET(request) {
   const requested = Number(searchParams.get('days'))
   const days = [7,28,90].includes(requested) ? requested : 28
   const since = new Date(Date.now() - days * 86400000)
+  const funnel = await leadStats(days).catch(()=>null)
   const count = extra => prisma.contactMessage.count({where:{createdAt:{gte:since},...extra}})
   const inquiries = await Promise.all([
     count({}), count({isRead:false}), count({repliedAt:{not:null}}),
@@ -32,7 +34,7 @@ export async function GET(request) {
     ].map(result => result.catch(() => null)))
 
     return NextResponse.json({
-      configured: true, inquiries,
+      configured: true, inquiries, funnel,
       days,
       ga4: {
         overview: ga4Overview,
@@ -48,7 +50,7 @@ export async function GET(request) {
   } catch (err) {
     console.error('Analytics API error:', err.message)
     return NextResponse.json({
-      configured: true, inquiries,
+      configured: true, inquiries, funnel,
       error: 'Google 数据暂不可用',
       ga4: null,
       searchConsole: null,

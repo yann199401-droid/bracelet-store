@@ -1,3 +1,4 @@
+import { buyers } from '@/lib/buyer-pages'
 import Image from 'next/image'
 import Link from 'next/link'
 import lanterns from '../products/lanterns/catalog.json'
@@ -15,6 +16,9 @@ export const metadata = {
 export default function Wholesale() {
   return <div className="timing-page">
     <div className="timing-shell py-12">
+      <nav aria-label="Wholesale by setting" className="mb-9 grid gap-3 sm:grid-cols-2">
+        {Object.entries(buyers).map(([key,b])=><Link key={key} className="timing-card p-4 hover:underline" href={'/wholesale/'+key}>{b.title} →</Link>)}
+      </nav>
       <section className="grid items-center gap-8 md:grid-cols-2">
         <div>
           <p className="timing-kicker">Wholesale · Restaurants and retailers</p>

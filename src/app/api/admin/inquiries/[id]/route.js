@@ -41,6 +41,12 @@ export async function PATCH(request, { params }) {
     }
 
     const body = await request.json()
+    if (typeof body.qualified === 'boolean') {
+      const key = 'qualified:'+existing.id
+      if (body.qualified) await prisma.siteSetting.upsert({where:{key},create:{key,value:'yes'},update:{value:'yes'}})
+      else await prisma.siteSetting.deleteMany({where:{key}})
+      return NextResponse.json({qualified:body.qualified})
+    }
     const data = {}
 
     if (body.isRead !== undefined) data.isRead = !!body.isRead

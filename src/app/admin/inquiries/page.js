@@ -11,6 +11,16 @@ export default function AdminInquiries() {
   const [page, setPage] = useState(1)
   const [readFilter, setReadFilter] = useState('') // '' = all, 'false' = unread, 'true' = read
 
+  async function toggleQualified(inquiry) {
+    try {
+      const result = await fetch('/api/admin/inquiries/'+inquiry.id,{
+        method:'PATCH', headers:{'Content-Type':'application/json'},body:JSON.stringify({qualified:!inquiry.qualified})
+      })
+      if (!result.ok) throw Error()
+      loadInquiries()
+    } catch { alert('未能保存标记，请稍后重试。') }
+  }
+
   const loadInquiries = () => {
     setLoading(true)
     const params = new URLSearchParams({ page, search })
@@ -75,7 +85,7 @@ export default function AdminInquiries() {
         </div>
       ) : (
         <>
-          <div className="bg-white rounded-lg shadow overflow-hidden">
+          <div className="bg-white rounded-lg shadow overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="bg-gray-50 border-b text-left">
@@ -117,6 +127,9 @@ export default function AdminInquiries() {
                       )}
                     </td>
                     <td className="px-4 py-3">
+                      <button aria-pressed={inquiry.qualified} className="mr-3 whitespace-nowrap text-xs underline" onClick={()=>toggleQualified(inquiry)}>
+                        {inquiry.qualified ? '有效 ✓ 撤销' : '标为有效'}
+                      </button>
                       <button
                         onClick={() => router.push(`/admin/inquiries/${inquiry.id}`)}
                         className="text-chinese-red hover:text-red-700 text-xs font-medium"

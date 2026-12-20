@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { qualification } from '@/lib/lead-stats'
 import prisma from '@/lib/prisma'
 import { requireAdmin } from '@/lib/admin-auth'
 
@@ -39,8 +40,9 @@ export async function GET(request) {
     prisma.contactMessage.count({ where }),
   ])
 
+  const flags = await qualification(inquiries.map(i=>i.id))
   return NextResponse.json({
-    inquiries,
+    inquiries: inquiries.map(i=>({...i,qualified:flags.has(i.id)})),
     total,
     page,
     pageSize,

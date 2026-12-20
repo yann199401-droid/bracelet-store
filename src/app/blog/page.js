@@ -1,3 +1,4 @@
+import { studies } from '@/lib/buyer-pages'
 import { fieldNotes, notePath } from '@/lib/field-notes'
 import Link from 'next/link'
 import prisma from '@/lib/prisma'
@@ -43,6 +44,9 @@ export default async function BlogPage({ searchParams }) {
     <div className="timing-page">
       <div className="timing-shell py-12">
       <h1 className="timing-heading">Buying Guides and Journal</h1>
+      <section className="my-8"><h2 className="text-2xl">Measurement guides</h2>
+        {Object.entries(studies).map(([key,s])=><Link key={key} className="timing-link mt-4 block" href={'/blog/measurements/'+key}>{s.title}</Link>)}
+      </section>
       <p className="mb-6 max-w-2xl text-stone-700">Compare sizes, materials and uses before choosing a style or requesting a quote.</p>
       <nav className="mb-8 flex flex-wrap gap-4 text-sm" aria-label="Buying guide topics">
         {buyingGuides.map(({ slug, topic }) => <Link key={slug} href={`/blog/topics/${slug}`} className="timing-link">{topic}</Link>)}

@@ -46,6 +46,7 @@ function productInquiry(body) {
       `国家 / Country: ${country}`,
       `邮编 / Postal code: ${field(body.postalCode, 30) || '—'}`,
       bracelet && body.source === '/blog/topics/beads' && 'Source: Bead topic',
+      bracelet && ['/wholesale/temples','/wholesale/meditation-centers'].includes(body.source) && 'Source page: '+body.source,
       bracelet && body.source === '/wholesale' && 'Source: Wholesale landing page',
       !bracelet && `Source / 來源: ${lanternInquirySourceLabel(body.source)}`,
       field(body.message, 1500),
@@ -116,11 +117,12 @@ export async function POST(request) {
     }
 
     const { receipt, ...message } = fields
+    if (body.counted === true && ['google-referral','chatgpt.com'].includes(body.channel)) message.message = 'Visit counted\n' + message.message
     if (body.channel === 'google-referral') message.message = 'Tagged visit: google-referral\n' + message.message
     if (body.channel === 'chatgpt.com') message.message = 'Tagged visit: chatgpt.com\n' + message.message
     const record = await prisma.contactMessage.create({ data: { name, email, ...message }, select: { id: true } })
     if (['bracelet', 'lantern', 'catalog'].includes(body.kind)) {
-      const source = ['/wholesale', '/blog/topics/beads', '/blog/topics/incense', '/blog/topics/singing-bowls', '/blog/topics/restaurant-lanterns'].includes(body.source) ? body.source : 'other'
+      const source = ['/wholesale', '/wholesale/temples', '/wholesale/meditation-centers', '/wholesale/yoga-studios', '/wholesale/restaurants', '/blog/topics/beads', '/blog/topics/incense', '/blog/topics/singing-bowls', '/blog/topics/restaurant-lanterns'].includes(body.source) ? body.source : 'other'
       console.info('inquiry_saved', { kind: body.kind, source })
     }
     const [notification, confirmation] = await Promise.all([
