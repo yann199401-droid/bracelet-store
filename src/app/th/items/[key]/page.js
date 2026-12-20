@@ -1,3 +1,5 @@
+import RelatedStyles from '@/components/RelatedStyles'
+import BreadcrumbData from '@/components/ui/BreadcrumbData'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
@@ -24,6 +26,7 @@ export default function ThaiItem({params}) {
   const sizes = i.shape === 'long' ? LONG_LANTERN_SIZES.map(s=>[s.model,s.diameter,s.height])
     : catalogDetails.find(d=>d.item.id===i.key)?.item.sizes?.map(([d,h],j)=>[j+1,d,h])
   return <div className="timing-page"><div className="timing-shell py-10">
+    <BreadcrumbData trail={[[g.title, g.path], [i.name, url]]}/>
     <StructuredData data={{'@context':'https://schema.org','@type':'WebPage','@id':url+'#webpage',url,name:i.name,description:i.note,image:i.images.map(siteUrl),identifier:i.sku}}/>
     <Link className="timing-link" href={g.path}>← {g.title}</Link>
     <div className="mt-6 grid items-start gap-8 md:grid-cols-2">
@@ -47,5 +50,6 @@ export default function ThaiItem({params}) {
       <h2 className="mb-4 text-xl">สอบถามราคา · {i.name}</h2>
       <RegionalInquiry key={i.key} language="th" item={i.key} minimum={i.sku?LANTERN_MINIMUM_QUANTITY:1}/>
     </section>
+    <RelatedStyles lang="th" current={i} items={thaiProducts}/>
   </div></div>
 }

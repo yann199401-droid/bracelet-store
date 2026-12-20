@@ -1,3 +1,5 @@
+import RelatedStyles from '@/components/RelatedStyles'
+import BreadcrumbData from '@/components/ui/BreadcrumbData'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -59,10 +61,11 @@ function SizeTable({ ja, lantern }) {
   </table>
 }
 
-function RegionalDetail({ detail, category, guide, ja, root, go, title, description, path }) {
+function RegionalDetail({ list, lang, detail, category, guide, ja, root, go, title, description, path }) {
   const url = siteUrl(root + path)
   const round = detail?.shape === 'round'
   return <>
+    <BreadcrumbData trail={[[category.name, root+category.url], [title, url]]}/>
     <Link className="timing-link mb-6 inline-block" href={root+category.url}>← {category.name}</Link>
     {detail ? <div className="grid items-start gap-8 md:grid-cols-2">
       <StructuredData data={{ '@context':'https://schema.org', '@type':'WebPage', '@id':url+'#webpage',
@@ -92,6 +95,7 @@ function RegionalDetail({ detail, category, guide, ja, root, go, title, descript
       </section>)}
       <Link className="timing-button" href={root+category.url}>{ja?'商品一覧を見る':'상품 목록 보기'}</Link>
     </article>}
+    {detail && <RelatedStyles lang={lang} current={detail} items={list}/>}
   </>
 }
 

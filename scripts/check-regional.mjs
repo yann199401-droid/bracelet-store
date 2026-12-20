@@ -22,6 +22,12 @@ for(let i=0;i<paths.length;i+=4) {
     assert(data,path)
     if(product){
       assert(!blocks.some(x => x['@type'] === 'Product'),path)
+      const trail = blocks.find(x=>x['@type']==='BreadcrumbList')?.itemListElement
+      assert(trail?.length===2 && trail[1].item===site+path && trail[1].name===data.name,path)
+      assert(xml.includes('<loc>'+trail[0].item+'</loc>') && html.includes('href="'+trail[0].item.slice(site.length)+'"'),path)
+      const related = html.split('<section aria-labelledby="related-styles"')[1]?.split('</section>')[0] || ''
+      const links = [...related.matchAll(/href="([^"]+)"/g)].map(m=>m[1])
+      assert(links.length && new Set(links).size===links.length && links.every(p=>p!==path && p.startsWith('/'+lang+'/items/') && paths.includes(p)),path)
       assert(data.image.length && data.description && data.url===site+path,path)
       assert(lang==='th' ? html.includes('id="quote"') : html.includes('href="/'+lang+'/about?item='+path.split('/').pop()+'"'),path)
     } else assert(data.articleBody && data.mainEntityOfPage===site+path,path)
