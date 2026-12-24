@@ -1,3 +1,4 @@
+import { whatsapp } from '@/lib/sample-styles'
 import { storefrontAlternates, storefrontPath } from '@/lib/storefront-paths'
 import { traditional } from '@/lib/traditional'
 import { beadUses } from '@/lib/practice'
@@ -43,7 +44,7 @@ export default function TimingCollectionPage({ searchParams }) {
           <h1 className="mt-5 text-4xl sm:text-5xl">{english ? 'Time in Detail' : traditional('时间有迹', language)}</h1>
           <p className="mt-4 text-lg">{english ? 'Keep a moment close.' : traditional('把重要的时光，留在腕间。', language)}</p>
           <p className="mt-2 text-sm text-stone-700">
-            {english ? 'Preview ten new designs. Prices will be announced before ordering opens.' : traditional('首批十款新品已开放浏览，售价公布后开放购买。', language)}
+            {english ? 'Explore ten designs. Choose a style to ask about pricing, wrist sizing and availability.' : traditional('浏览十款新品，选款后可咨询价格、手围和供货情况。', language)}
           </p>
         </div>
       </header>
@@ -83,6 +84,7 @@ export default function TimingCollectionPage({ searchParams }) {
                   </p>
                 )}
                 <p className="text-sm text-stone-700">{english ? `Stock: ${item.stock} pcs` : (language === 'zh-Hant' ? `庫存 ${item.stock} 件` : `库存 ${item.stock} 件`)}</p>
+            {english && <a className="timing-link my-3 block text-sm" href={whatsapp('Hello MyZenBeads, could you confirm pricing and lead time for '+item.name.en+' ('+item.id+')'+'?')} target="_blank" rel="noopener noreferrer">Ask on WhatsApp ↗</a>}
                 <ProductInquiry source={source} kind="bracelet" code={item.id} english={english} language={language} />
                 <Link href={`/archive?code=${encodeURIComponent(item.id)}${from ? '&'+from : ''}`} className="timing-link inline-block text-sm">
                   {english ? 'View style record' : traditional('查阅款式档案', language)}

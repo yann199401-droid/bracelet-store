@@ -1,3 +1,4 @@
+import { sampleFields } from '@/lib/sample-styles'
 import { regionalInquiry } from '@/lib/regional-catalog'
 import { traditional } from '@/lib/traditional'
 import { lanternInquirySourceLabel } from '@/lib/lantern-inquiry-source'
@@ -104,7 +105,7 @@ export async function POST(request) {
     if (!name || !/^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email)) {
       return NextResponse.json({ error: '请填写有效的询价信息' }, { status: 400 })
     }
-    const fields = body.kind === 'regional' ? regionalInquiry(body)
+    const fields = body.kind === 'incense' ? sampleFields(body) : body.kind === 'regional' ? regionalInquiry(body)
       : body.kind === 'shipping'
       ? await shippingInquiry(body)
       : body.kind === 'catalog'

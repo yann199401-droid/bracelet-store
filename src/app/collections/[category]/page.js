@@ -48,6 +48,7 @@ export default function NewCollectionPage({ params, searchParams }) {
             <Link href={thai || language === 'en' || language === 'zh-Hant' ? storefrontPath('/', language) : '/products'} className="timing-link text-sm">{label('全部品类', 'All categories', 'การปฏิบัติประจำวัน')}</Link>
             <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">{thai?.name ?? traditional(name[locale], language)}</h1>
             <p className="mt-4 max-w-xl leading-relaxed text-stone-700">{thai?.description ?? traditional(description[locale], language)}</p>
+            {language==='en' && id==='incense-holders' && <div><Link href="/samples" className="timing-button mt-5">Samples &amp; wholesale quotes</Link></div>}
             <Link href={catalogQuotePath({ language, collection: id, source })} className="timing-button mt-6">
               {label('咨询此品类', 'Inquire about this category', 'สอบถามสินค้ากลุ่มนี้')}
             </Link>

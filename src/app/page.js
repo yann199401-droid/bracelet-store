@@ -48,10 +48,11 @@ export default async function HomePage() {
             {en ? 'Make time for a quiet moment.' : traditional('把一段安静，留给日常。', language)}
           </h1>
           <p className="mt-5 max-w-lg text-base leading-relaxed text-stone-100">
-            {en ? 'Objects for daily practice, quiet sitting and thoughtful gifts.' : traditional('为日常修习、静坐与赠礼，挑选用得上的器物。', language)}
+            {en ? 'Explore incense holders for your shop or daily practice, alongside bracelets and singing bowls.' : traditional('为日常修习、静坐与赠礼，挑选用得上的器物。', language)}
           </p>
           <div className="mt-7 flex flex-wrap gap-3">
-            <Link href={practice} className="timing-button">{en ? 'Explore daily practice' : traditional('浏览日常修习用品', language)}</Link>
+             {en && <Link href="/samples" className="timing-button">Incense samples &amp; wholesale</Link>}
+            <Link href={practice} className={en?'inline-flex items-center rounded-md border border-white/60 px-5 py-3 text-sm text-white':'timing-button'}>{en ? 'Explore daily practice' : traditional('浏览日常修习用品', language)}</Link>
             <Link href="/wholesale" className="inline-flex items-center rounded-md border border-white/60 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10">
               {en ? 'Bulk lantern inquiries' : '燈籠批量詢價（英文）'}
             </Link>

@@ -1,3 +1,4 @@
+import { whatsapp } from '@/lib/sample-styles'
 import StyleComparison from '@/components/StyleComparison'
 import { itemLanguages } from '@/lib/storefront-paths'
 import { productData } from '@/lib/product-reference'
@@ -101,6 +102,7 @@ export default function LanternPage({ params, searchParams }) {
               </div>
             </dl>
             <Link className="timing-link mt-4 block" href="/guides/buying/restaurant-lanterns">Compare shapes and prepare your order</Link>
+            {en && <a className="timing-link my-3 block text-sm" href={whatsapp('Hello MyZenBeads, could you confirm pricing and lead time for '+item.name.en+' ('+item.code+')'+'?')} target="_blank" rel="noopener noreferrer">Ask on WhatsApp ↗</a>}
             <a className="timing-button mobile-quote" href="#bulk-inquiry">Wholesale quote</a>
             <div id="bulk-inquiry" className="mt-6 scroll-mt-24">
               <ProductInquiry kind="lantern" code={item.code} shape={item.shape} english={en} source={source} />

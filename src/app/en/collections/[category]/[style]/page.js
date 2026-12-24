@@ -1,3 +1,4 @@
+import { styles, whatsapp } from '@/lib/sample-styles'
 import StyleComparison from '@/components/StyleComparison'
 import { itemLanguages } from '@/lib/storefront-paths'
 import StructuredData from '@/components/ui/StructuredData'
@@ -29,9 +30,14 @@ export default function CatalogDetailPage({ params, searchParams }) {
     language: 'en', collection: collection.id, item: item.id, source: getInquirySource(searchParams?.from) || href,
   })
 
+  const sample = styles.some(([key])=>key===item.id) ? '/samples?style='+item.id : ''
+  const chat = whatsapp('Hello MyZenBeads, could you confirm pricing, sample availability and minimum quantities for '+title+' ('+item.id+')?')
   return (
     <div className="timing-page pb-20 md:pb-0">
-      <Link href={quoteUrl} className="timing-button mobile-quote">Ask about this item</Link>
+      <div className="mobile-quote gap-2">
+        <Link href={sample ? sample+'&intent=wholesale#request' : quoteUrl} className="flex-1 rounded-md bg-[#414936] px-2 py-3 text-center text-sm text-white">Get a quote</Link>
+        <a href={chat} target="_blank" rel="noopener noreferrer" className="flex-1 rounded-md border border-stone-400 bg-white px-1 py-3 text-center text-sm">WhatsApp</a>
+      </div>
       <StructuredData data={productData(guide, item.id)} />
       <BreadcrumbData trail={[
         ['Product catalog', '/products'],
@@ -63,7 +69,12 @@ export default function CatalogDetailPage({ params, searchParams }) {
           <div>
             <h1 className="text-4xl leading-tight">{title}</h1>
             <p className="mt-4 leading-relaxed text-stone-700">{intro}</p>
-            <Link href={quoteUrl} className="timing-button mt-5">Ask about this item</Link>
+            <div className="mt-5 flex flex-wrap items-center gap-4">
+              <Link href={quoteUrl} className="timing-button">Get a price</Link>
+              {sample && <Link href={sample+'#request'} className="timing-link">Request a sample</Link>}
+              <a className="timing-link" href={chat} target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            </div>
+            {sample && <Link className="timing-link mt-4 block text-sm" href={sample+'&intent=wholesale#request'}>Compare wholesale prices for multiple styles</Link>}
             <section className="mt-7">
               <h2 className="text-2xl">Specifications</h2>
               <dl className="mt-2 divide-y divide-stone-200">
