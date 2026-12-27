@@ -288,6 +288,8 @@ export function sendInquiryNotification(reference) {
 }
 
 const inquiryReceiptCopy = {
+  de: ['Ihre Anfrage ist eingegangen', 'Vielen Dank für Ihre Anfrage. Wir haben folgende Angaben erhalten.', 'Artikel', 'Stückzahl', 'Lieferland', 'Wir prüfen Ihre Anfrage und melden uns per E-Mail. Mit dieser Anfrage haben Sie keine Bestellung aufgegeben.'],
+  fr: ['Nous avons bien reçu votre demande', 'Merci pour votre demande. Voici le récapitulatif des informations transmises.', 'Modèle', 'Quantité', 'Pays de livraison', 'Nous vous répondrons par e-mail après étude de votre demande. Cette demande ne vous engage à aucun achat.'],
   ja: ['お問い合わせを受け付けました', 'MyZenBeadsにお問い合わせいただき、ありがとうございます。内容を確認のうえ、メールでご連絡いたします。', '商品名', '数量', 'お届け先の国・地域', 'このメールにお心当たりがない場合は、お手数ですが破棄してください。'],
   ko: ['문의가 접수되었습니다', 'MyZenBeads에 문의해 주셔서 감사합니다. 내용을 확인한 후 이메일로 답변드리겠습니다.', '상품명', '수량', '배송 국가 또는 지역', '직접 문의하신 내용이 아니라면 이 메일을 삭제해 주세요.'],
   en: ['Inquiry received', 'Thank you for contacting MyZenBeads. We’ll review your request and reply by email.', 'Style or item', 'Quantity', 'Delivery country or region', 'If you did not submit this request, you can ignore this email.'],
@@ -298,8 +300,9 @@ const inquiryReceiptCopy = {
 export function sendInquiryReceipt({ reference, email, locale, items = [], destination }) {
   const lang = locale === 'zh' ? 'zh-Hant' : locale
   const [title, intro, style, quantity, country, footer] = inquiryReceiptCopy[lang] || inquiryReceiptCopy.en
-  const lines = items.map(({ name, count }) => `<li>${escapeHtml(style)}: ${escapeHtml(name)} · ${escapeHtml(quantity)}: ${escapeHtml(count)}</li>`)
-  if (destination) lines.push(`<li>${escapeHtml(country)}: ${escapeHtml(destination)}</li>`)
+  const separator = lang === 'fr' ? ' : ' : ': '
+  const lines = items.map(({ name, count }) => `<li>${escapeHtml(style)}${separator}${escapeHtml(name)} · ${escapeHtml(quantity)}${separator}${escapeHtml(count)}</li>`)
+  if (destination) lines.push(`<li>${escapeHtml(country)}${separator}${escapeHtml(destination)}</li>`)
   return sendViaSMTP({
     to: { address: email, name: '' },
     subject: `MyZenBeads | ${title} #${reference}`,

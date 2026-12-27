@@ -41,7 +41,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   const locale = getLocale()
-  const regional = ['ja', 'ko'].includes(getPageLanguage())
+  const regional = ['ja', 'ko', 'de', 'fr'].includes(getPageLanguage())
 
   return (
     <html lang={getPageLanguage() || 'en'}>

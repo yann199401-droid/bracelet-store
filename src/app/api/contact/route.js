@@ -1,4 +1,5 @@
-import { sampleFields } from '@/lib/sample-styles'
+import { tradeCopy, tradePaths } from '@/lib/trade-locales'
+import { sampleFields, styles } from '@/lib/sample-styles'
 import { regionalInquiry } from '@/lib/regional-catalog'
 import { traditional } from '@/lib/traditional'
 import { lanternInquirySourceLabel } from '@/lib/lantern-inquiry-source'
@@ -117,6 +118,15 @@ export async function POST(request) {
       return NextResponse.json({ error: '请填写有效的询价信息' }, { status: 400 })
     }
 
+    if (body.kind === 'incense' && ['de','fr'].includes(body.locale) && body.source === tradePaths[body.locale]) {
+      const copy = tradeCopy[body.locale]
+      const postal = field(body.postalCode,20).replace(/[\r\n]/g, ' ')
+      fields.message = fields.message.replace('Source page: /samples', 'Source page: ' + tradePaths[body.locale] +
+        (postal ? '\nPostal code: ' + postal : ''))
+      fields.receipt.items = body.items.map(({id,count}) => ({
+        name: copy.models[styles.findIndex(style => style[0] === id)][0], count,
+      }))
+    }
     const { receipt, ...message } = fields
     if (body.counted === true && ['google-referral','chatgpt.com'].includes(body.channel)) message.message = 'Visit counted\n' + message.message
     if (body.channel === 'google-referral') message.message = 'Tagged visit: google-referral\n' + message.message

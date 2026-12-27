@@ -1,3 +1,5 @@
+import { TradeNav } from '@/components/TradePage'
+import { tradePaths } from '@/lib/trade-locales'
 import Image from 'next/image'
 import Link from 'next/link'
 import Request from '../../samples/Request'
@@ -15,13 +17,14 @@ const range = styles.map(([id,name,detail]) => ({
 }))
 const images = [range[1].item.images[0]]
 export const metadata = {
-  title, description, alternates: { canonical: path },
+  title, description, alternates: { canonical: path, languages: tradePaths },
   openGraph: { title, description, url: path, images },
   twitter: { card: 'summary_large_image', title, description, images }
 }
 
 export default function TradePage() {
   return <div className="timing-page"><div className="timing-shell py-12">
+    <TradeNav lang="en"/>
     <BreadcrumbData trail={[['Wholesale','/wholesale'],[title,path]]}/>
     <StructuredData data={{ '@context':'https://schema.org', '@type':'ItemList', name:title,
       itemListElement:range.map((d,i)=>({ '@type':'ListItem', position:i+1, name:d.name, url:siteUrl(d.href) })) }}/>
