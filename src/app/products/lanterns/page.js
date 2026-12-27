@@ -19,7 +19,7 @@ export function generateMetadata() {
   return {
     openGraph: { images: [lanterns[0].image] },
     title: en ? 'Wholesale Japanese Lanterns & Korean Designs' : '日韩灯笼',
-    description: en ? 'Compare round and long Japanese lanterns, restaurant lettering and Korean designs. Wholesale orders start at 200 pieces. Lead time 15–20 days.' : '浏览适合餐饮门店和室内陈列的日韩风格灯笼，包含圆形、长形和文字印花款。',
+    description: en ? 'Compare round and long Japanese lanterns, restaurant lettering and Korean designs. Standard designs from 10 pieces. LN series from 200 pieces.' : '浏览适合餐饮门店和室内陈列的日韩风格灯笼，包含圆形、长形和文字印花款。',
     alternates: { canonical: path, languages: storefrontAlternates(path) },
   }
 }
@@ -48,12 +48,13 @@ export default function LanternsPage({ searchParams }) {
       <header className="border-b border-stone-200 bg-[#eee5d7]">
         <div className="timing-shell py-11">
           <Link href="/products" className="timing-link text-sm">{en ? 'All categories' : '全部品类'}</Link>
+          <Link className="timing-link" href="/products/lanterns/standard">Standard lanterns from 10 pieces · Buddha’s Birthday, vintage prints and family crests →</Link>
           <h1 className="mt-4 text-4xl">{en ? 'Japanese & Korean Lanterns' : '日韩灯笼'}</h1>
           <p className="mt-3 max-w-xl text-stone-700">{en
             ? 'Choose Japanese lanterns for a restaurant entrance or shop window, from plum blossom prints to ramen designs. The collection also includes Korean lettering.'
             : '从竹影、梅枝到日文餐饮和韩文门店字样，选择适合门店悬挂或室内陈列的灯笼。' }</p>
           <p className="mt-3 text-sm font-medium text-stone-700">
-            {en ? `MOQ ${LANTERN_MINIMUM_QUANTITY} pcs · Lead time ${LANTERN_LEAD_TIME} days` : `${LANTERN_MINIMUM_QUANTITY} 个起订 · 交期 ${LANTERN_LEAD_TIME} 天`}
+            {en ? `LN series · MOQ ${LANTERN_MINIMUM_QUANTITY} pcs · Lead time ${LANTERN_LEAD_TIME} days` : `${LANTERN_MINIMUM_QUANTITY} 个起订 · 交期 ${LANTERN_LEAD_TIME} 天`}
           </p>
         </div>
       </header>

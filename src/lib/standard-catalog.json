@@ -1,0 +1,1152 @@
+[
+  {
+    "slug": "pvc-round-buddha-birthday-lantern",
+    "code": "LPB",
+    "material": "PVC",
+    "shape": "Round",
+    "variants": [
+      {
+        "sku": "LPB-0820",
+        "size": "8 in · Ø20 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 220,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LPB-1025",
+        "size": "10 in · Ø25 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LPB-1230",
+        "size": "12 in · Ø30 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LPB-1435",
+        "size": "14 in · Ø35 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LPB-1640",
+        "size": "16 in · Ø40 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      }
+    ],
+    "stockColors": [
+      "5-Color Mix",
+      "Pink",
+      "Yellow",
+      "Green",
+      "Blue",
+      "Red"
+    ],
+    "image": "/images/standard-lanterns/buddha-birthday-pvc/product-5colors.webp",
+    "patternOptions": [],
+    "detail": "/images/standard-lanterns/buddha-birthday-pvc/product-green-lotus.webp"
+  },
+  {
+    "slug": "pvc-oval-japanese-vintage-printed-lantern",
+    "code": "LPV",
+    "material": "PVC",
+    "shape": "Oval",
+    "variants": [
+      {
+        "sku": "LPV-2550",
+        "size": "Ø25 × H50 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 190,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      }
+    ],
+    "stockColors": [
+      "Beige"
+    ],
+    "image": "/images/standard-lanterns/pvc-printed/vintage/001.webp",
+    "patternOptions": [
+      {
+        "code": "JPV-001",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/001.webp"
+      },
+      {
+        "code": "JPV-002",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/002.webp"
+      },
+      {
+        "code": "JPV-003",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/003.webp"
+      },
+      {
+        "code": "JPV-004",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/004.webp"
+      },
+      {
+        "code": "JPV-005",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/005.webp"
+      },
+      {
+        "code": "JPV-006",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/006.webp"
+      },
+      {
+        "code": "JPV-007",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/007.webp"
+      },
+      {
+        "code": "JPV-008",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/008.webp"
+      },
+      {
+        "code": "JPV-009",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/009.webp"
+      },
+      {
+        "code": "JPV-010",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/010.webp"
+      },
+      {
+        "code": "JPV-011",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/011.webp"
+      },
+      {
+        "code": "JPV-012",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/012.webp"
+      },
+      {
+        "code": "JPV-013",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/013.webp"
+      },
+      {
+        "code": "JPV-014",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/014.webp"
+      },
+      {
+        "code": "JPV-015",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/015.webp"
+      },
+      {
+        "code": "JPV-016",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/016.webp"
+      },
+      {
+        "code": "JPV-017",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/017.webp"
+      },
+      {
+        "code": "JPV-018",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/018.webp"
+      },
+      {
+        "code": "JPV-019",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/019.webp"
+      },
+      {
+        "code": "JPV-020",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/020.webp"
+      },
+      {
+        "code": "JPV-021",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/021.webp"
+      },
+      {
+        "code": "JPV-022",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/022.webp"
+      },
+      {
+        "code": "JPV-023",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/023.webp"
+      },
+      {
+        "code": "JPV-024",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/024.webp"
+      },
+      {
+        "code": "JPV-025",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/025.webp"
+      },
+      {
+        "code": "JPV-026",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/026.webp"
+      },
+      {
+        "code": "JPV-027",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/027.webp"
+      },
+      {
+        "code": "JPV-028",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/028.webp"
+      },
+      {
+        "code": "JPV-029",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/029.webp"
+      },
+      {
+        "code": "JPV-030",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/030.webp"
+      },
+      {
+        "code": "JPV-031",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/031.webp"
+      },
+      {
+        "code": "JPV-032",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/032.webp"
+      },
+      {
+        "code": "JPV-033",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/033.webp"
+      },
+      {
+        "code": "JPV-034",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/034.webp"
+      },
+      {
+        "code": "JPV-035",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/035.webp"
+      },
+      {
+        "code": "JPV-036",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/036.webp"
+      },
+      {
+        "code": "JPV-037",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/037.webp"
+      },
+      {
+        "code": "JPV-038",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/038.webp"
+      },
+      {
+        "code": "JPV-039",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/039.webp"
+      },
+      {
+        "code": "JPV-040",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/040.webp"
+      },
+      {
+        "code": "JPV-041",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/041.webp"
+      },
+      {
+        "code": "JPV-042",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/042.webp"
+      },
+      {
+        "code": "JPV-043",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/043.webp"
+      },
+      {
+        "code": "JPV-044",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/044.webp"
+      },
+      {
+        "code": "JPV-045",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/045.webp"
+      },
+      {
+        "code": "JPV-046",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/046.webp"
+      },
+      {
+        "code": "JPV-047",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/047.webp"
+      },
+      {
+        "code": "JPV-048",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/048.webp"
+      },
+      {
+        "code": "JPV-049",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/049.webp"
+      },
+      {
+        "code": "JPV-050",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/050.webp"
+      },
+      {
+        "code": "JPV-051",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/051.webp"
+      },
+      {
+        "code": "JPV-052",
+        "image": "/images/standard-lanterns/pvc-printed/vintage/052.webp"
+      }
+    ]
+  },
+  {
+    "slug": "pvc-oval-japanese-crest-printed-lantern",
+    "code": "LPC",
+    "material": "PVC",
+    "shape": "Oval",
+    "variants": [
+      {
+        "sku": "LPC-2550",
+        "size": "Ø25 × H50 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 190,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      }
+    ],
+    "stockColors": [
+      "Beige"
+    ],
+    "image": "/images/standard-lanterns/pvc-printed/crest/001.webp",
+    "patternOptions": [
+      {
+        "code": "JPC-001",
+        "image": "/images/standard-lanterns/pvc-printed/crest/001.webp"
+      },
+      {
+        "code": "JPC-002",
+        "image": "/images/standard-lanterns/pvc-printed/crest/002.webp"
+      },
+      {
+        "code": "JPC-003",
+        "image": "/images/standard-lanterns/pvc-printed/crest/003.webp"
+      },
+      {
+        "code": "JPC-004",
+        "image": "/images/standard-lanterns/pvc-printed/crest/004.webp"
+      },
+      {
+        "code": "JPC-005",
+        "image": "/images/standard-lanterns/pvc-printed/crest/005.webp"
+      },
+      {
+        "code": "JPC-006",
+        "image": "/images/standard-lanterns/pvc-printed/crest/006.webp"
+      },
+      {
+        "code": "JPC-007",
+        "image": "/images/standard-lanterns/pvc-printed/crest/007.webp"
+      },
+      {
+        "code": "JPC-008",
+        "image": "/images/standard-lanterns/pvc-printed/crest/008.webp"
+      },
+      {
+        "code": "JPC-009",
+        "image": "/images/standard-lanterns/pvc-printed/crest/009.webp"
+      },
+      {
+        "code": "JPC-010",
+        "image": "/images/standard-lanterns/pvc-printed/crest/010.webp"
+      },
+      {
+        "code": "JPC-011",
+        "image": "/images/standard-lanterns/pvc-printed/crest/011.webp"
+      },
+      {
+        "code": "JPC-012",
+        "image": "/images/standard-lanterns/pvc-printed/crest/012.webp"
+      },
+      {
+        "code": "JPC-013",
+        "image": "/images/standard-lanterns/pvc-printed/crest/013.webp"
+      },
+      {
+        "code": "JPC-014",
+        "image": "/images/standard-lanterns/pvc-printed/crest/014.webp"
+      },
+      {
+        "code": "JPC-015",
+        "image": "/images/standard-lanterns/pvc-printed/crest/015.webp"
+      },
+      {
+        "code": "JPC-016",
+        "image": "/images/standard-lanterns/pvc-printed/crest/016.webp"
+      },
+      {
+        "code": "JPC-017",
+        "image": "/images/standard-lanterns/pvc-printed/crest/017.webp"
+      },
+      {
+        "code": "JPC-018",
+        "image": "/images/standard-lanterns/pvc-printed/crest/018.webp"
+      },
+      {
+        "code": "JPC-019",
+        "image": "/images/standard-lanterns/pvc-printed/crest/019.webp"
+      },
+      {
+        "code": "JPC-020",
+        "image": "/images/standard-lanterns/pvc-printed/crest/020.webp"
+      },
+      {
+        "code": "JPC-021",
+        "image": "/images/standard-lanterns/pvc-printed/crest/021.webp"
+      },
+      {
+        "code": "JPC-022",
+        "image": "/images/standard-lanterns/pvc-printed/crest/022.webp"
+      },
+      {
+        "code": "JPC-023",
+        "image": "/images/standard-lanterns/pvc-printed/crest/023.webp"
+      },
+      {
+        "code": "JPC-024",
+        "image": "/images/standard-lanterns/pvc-printed/crest/024.webp"
+      },
+      {
+        "code": "JPC-025",
+        "image": "/images/standard-lanterns/pvc-printed/crest/025.webp"
+      },
+      {
+        "code": "JPC-026",
+        "image": "/images/standard-lanterns/pvc-printed/crest/026.webp"
+      },
+      {
+        "code": "JPC-027",
+        "image": "/images/standard-lanterns/pvc-printed/crest/027.webp"
+      },
+      {
+        "code": "JPC-028",
+        "image": "/images/standard-lanterns/pvc-printed/crest/028.webp"
+      },
+      {
+        "code": "JPC-029",
+        "image": "/images/standard-lanterns/pvc-printed/crest/029.webp"
+      },
+      {
+        "code": "JPC-030",
+        "image": "/images/standard-lanterns/pvc-printed/crest/030.webp"
+      },
+      {
+        "code": "JPC-031",
+        "image": "/images/standard-lanterns/pvc-printed/crest/031.webp"
+      },
+      {
+        "code": "JPC-032",
+        "image": "/images/standard-lanterns/pvc-printed/crest/032.webp"
+      },
+      {
+        "code": "JPC-033",
+        "image": "/images/standard-lanterns/pvc-printed/crest/033.webp"
+      },
+      {
+        "code": "JPC-034",
+        "image": "/images/standard-lanterns/pvc-printed/crest/034.webp"
+      },
+      {
+        "code": "JPC-035",
+        "image": "/images/standard-lanterns/pvc-printed/crest/035.webp"
+      },
+      {
+        "code": "JPC-036",
+        "image": "/images/standard-lanterns/pvc-printed/crest/036.webp"
+      },
+      {
+        "code": "JPC-037",
+        "image": "/images/standard-lanterns/pvc-printed/crest/037.webp"
+      },
+      {
+        "code": "JPC-038",
+        "image": "/images/standard-lanterns/pvc-printed/crest/038.webp"
+      },
+      {
+        "code": "JPC-039",
+        "image": "/images/standard-lanterns/pvc-printed/crest/039.webp"
+      },
+      {
+        "code": "JPC-040",
+        "image": "/images/standard-lanterns/pvc-printed/crest/040.webp"
+      },
+      {
+        "code": "JPC-041",
+        "image": "/images/standard-lanterns/pvc-printed/crest/041.webp"
+      },
+      {
+        "code": "JPC-042",
+        "image": "/images/standard-lanterns/pvc-printed/crest/042.webp"
+      },
+      {
+        "code": "JPC-043",
+        "image": "/images/standard-lanterns/pvc-printed/crest/043.webp"
+      },
+      {
+        "code": "JPC-044",
+        "image": "/images/standard-lanterns/pvc-printed/crest/044.webp"
+      },
+      {
+        "code": "JPC-045",
+        "image": "/images/standard-lanterns/pvc-printed/crest/045.webp"
+      },
+      {
+        "code": "JPC-046",
+        "image": "/images/standard-lanterns/pvc-printed/crest/046.webp"
+      },
+      {
+        "code": "JPC-047",
+        "image": "/images/standard-lanterns/pvc-printed/crest/047.webp"
+      },
+      {
+        "code": "JPC-048",
+        "image": "/images/standard-lanterns/pvc-printed/crest/048.webp"
+      },
+      {
+        "code": "JPC-049",
+        "image": "/images/standard-lanterns/pvc-printed/crest/049.webp"
+      },
+      {
+        "code": "JPC-050",
+        "image": "/images/standard-lanterns/pvc-printed/crest/050.webp"
+      }
+    ]
+  },
+  {
+    "slug": "pvc-round-japanese-vintage-printed-lantern",
+    "code": "LPRV",
+    "material": "PVC",
+    "shape": "Round",
+    "variants": [
+      {
+        "sku": "LPRV-2525",
+        "size": "Ø25 × H25 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      }
+    ],
+    "stockColors": [
+      "Beige"
+    ],
+    "image": "/images/standard-lanterns/pvc-printed/round-vintage/001.webp",
+    "patternOptions": [
+      {
+        "code": "JPR-001",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/001.webp"
+      },
+      {
+        "code": "JPR-002",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/002.webp"
+      },
+      {
+        "code": "JPR-003",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/003.webp"
+      },
+      {
+        "code": "JPR-004",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/004.webp"
+      },
+      {
+        "code": "JPR-005",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/005.webp"
+      },
+      {
+        "code": "JPR-006",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/006.webp"
+      },
+      {
+        "code": "JPR-007",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/007.webp"
+      },
+      {
+        "code": "JPR-008",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/008.webp"
+      },
+      {
+        "code": "JPR-009",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/009.webp"
+      },
+      {
+        "code": "JPR-010",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/010.webp"
+      },
+      {
+        "code": "JPR-011",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/011.webp"
+      },
+      {
+        "code": "JPR-012",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/012.webp"
+      },
+      {
+        "code": "JPR-013",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/013.webp"
+      },
+      {
+        "code": "JPR-014",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/014.webp"
+      },
+      {
+        "code": "JPR-015",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/015.webp"
+      },
+      {
+        "code": "JPR-016",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/016.webp"
+      },
+      {
+        "code": "JPR-017",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/017.webp"
+      },
+      {
+        "code": "JPR-018",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/018.webp"
+      },
+      {
+        "code": "JPR-019",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/019.webp"
+      },
+      {
+        "code": "JPR-020",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/020.webp"
+      },
+      {
+        "code": "JPR-021",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/021.webp"
+      },
+      {
+        "code": "JPR-022",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/022.webp"
+      },
+      {
+        "code": "JPR-023",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/023.webp"
+      },
+      {
+        "code": "JPR-024",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/024.webp"
+      },
+      {
+        "code": "JPR-025",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/025.webp"
+      },
+      {
+        "code": "JPR-026",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/026.webp"
+      },
+      {
+        "code": "JPR-027",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/027.webp"
+      },
+      {
+        "code": "JPR-028",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/028.webp"
+      },
+      {
+        "code": "JPR-029",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/029.webp"
+      },
+      {
+        "code": "JPR-030",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/030.webp"
+      },
+      {
+        "code": "JPR-031",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/031.webp"
+      },
+      {
+        "code": "JPR-032",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/032.webp"
+      },
+      {
+        "code": "JPR-033",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/033.webp"
+      },
+      {
+        "code": "JPR-034",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/034.webp"
+      },
+      {
+        "code": "JPR-035",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/035.webp"
+      },
+      {
+        "code": "JPR-036",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/036.webp"
+      },
+      {
+        "code": "JPR-037",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/037.webp"
+      },
+      {
+        "code": "JPR-038",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/038.webp"
+      },
+      {
+        "code": "JPR-039",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/039.webp"
+      },
+      {
+        "code": "JPR-040",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/040.webp"
+      },
+      {
+        "code": "JPR-041",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/041.webp"
+      },
+      {
+        "code": "JPR-042",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/042.webp"
+      },
+      {
+        "code": "JPR-043",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/043.webp"
+      },
+      {
+        "code": "JPR-044",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/044.webp"
+      },
+      {
+        "code": "JPR-045",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/045.webp"
+      },
+      {
+        "code": "JPR-046",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/046.webp"
+      },
+      {
+        "code": "JPR-047",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/047.webp"
+      },
+      {
+        "code": "JPR-048",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/048.webp"
+      },
+      {
+        "code": "JPR-049",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/049.webp"
+      },
+      {
+        "code": "JPR-050",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/050.webp"
+      },
+      {
+        "code": "JPR-051",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/051.webp"
+      },
+      {
+        "code": "JPR-052",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/052.webp"
+      },
+      {
+        "code": "JPR-053",
+        "image": "/images/standard-lanterns/pvc-printed/round-vintage/053.webp"
+      }
+    ]
+  },
+  {
+    "slug": "fabric-oval-lantern",
+    "code": "LFO",
+    "material": "Fabric",
+    "shape": "Oval",
+    "variants": [
+      {
+        "sku": "LFO-061525",
+        "size": "6 in · Ø15 × H25 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 220,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LFO-082035",
+        "size": "8 in · Ø20 × H35 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LFO-102545",
+        "size": "10 in · Ø25 × H45 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LFO-123055",
+        "size": "12 in · Ø30 × H55 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LFO-143565",
+        "size": "14 in · Ø35 × H65 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LFO-164075",
+        "size": "16 in · Ø40 × H75 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      }
+    ],
+    "image": "/images/standard-lanterns/fabric-oval.webp",
+    "patternOptions": []
+  },
+  {
+    "slug": "fabric-round-lantern",
+    "code": "LFR",
+    "material": "Fabric",
+    "shape": "Round",
+    "variants": [
+      {
+        "sku": "LFR-0820",
+        "size": "8 in · Ø20 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 220,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LFR-1025",
+        "size": "10 in · Ø25 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LFR-1230",
+        "size": "12 in · Ø30 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LFR-1435",
+        "size": "14 in · Ø35 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LFR-1640",
+        "size": "16 in · Ø40 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      }
+    ],
+    "image": "/images/standard-lanterns/fabric-round.webp",
+    "patternOptions": []
+  },
+  {
+    "slug": "paper-oval-lantern",
+    "code": "LPO",
+    "material": "Paper",
+    "shape": "Oval",
+    "variants": [
+      {
+        "sku": "LPO-061525",
+        "size": "6 in · Ø15 × H25 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 220,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LPO-082035",
+        "size": "8 in · Ø20 × H35 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LPO-102545",
+        "size": "10 in · Ø25 × H45 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LPO-123055",
+        "size": "12 in · Ø30 × H55 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LPO-143565",
+        "size": "14 in · Ø35 × H65 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LPO-164075",
+        "size": "16 in · Ø40 × H75 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      }
+    ],
+    "image": "/images/standard-lanterns/scene-paper-oval.webp",
+    "patternOptions": []
+  },
+  {
+    "slug": "paper-round-lantern",
+    "code": "LPR",
+    "material": "Paper",
+    "shape": "Round",
+    "variants": [
+      {
+        "sku": "LPR-0820",
+        "size": "8 in · Ø20 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 220,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LPR-1025",
+        "size": "10 in · Ø25 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LPR-1230",
+        "size": "12 in · Ø30 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LPR-1435",
+        "size": "14 in · Ø35 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LPR-1640",
+        "size": "16 in · Ø40 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      }
+    ],
+    "image": "/images/standard-lanterns/paper-round.webp",
+    "patternOptions": []
+  },
+  {
+    "slug": "pvc-oval-lantern",
+    "code": "LVO",
+    "material": "PVC",
+    "shape": "Oval",
+    "variants": [
+      {
+        "sku": "LVO-061525",
+        "size": "6 in · Ø15 × H25 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 220,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LVO-082035",
+        "size": "8 in · Ø20 × H35 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LVO-102545",
+        "size": "10 in · Ø25 × H45 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LVO-123055",
+        "size": "12 in · Ø30 × H55 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LVO-143565",
+        "size": "14 in · Ø35 × H65 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LVO-164075",
+        "size": "16 in · Ø40 × H75 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      }
+    ],
+    "image": "/images/standard-lanterns/pvc-oval.webp",
+    "patternOptions": []
+  },
+  {
+    "slug": "pvc-round-lantern",
+    "code": "LVR",
+    "material": "PVC",
+    "shape": "Round",
+    "variants": [
+      {
+        "sku": "LVR-0820",
+        "size": "8 in · Ø20 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 220,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LVR-1025",
+        "size": "10 in · Ø25 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LVR-1230",
+        "size": "12 in · Ø30 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LVR-1435",
+        "size": "14 in · Ø35 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      },
+      {
+        "sku": "LVR-1640",
+        "size": "16 in · Ø40 cm",
+        "minimumQuantity": 10,
+        "innerPackQuantity": 2,
+        "masterPackQuantity": 120,
+        "referenceUnitWeightG": 50,
+        "maxMasterPackGrossKg": 35,
+        "stockStatus": "confirmation-required"
+      }
+    ],
+    "image": "/images/standard-lanterns/pvc-round.webp",
+    "patternOptions": []
+  }
+]

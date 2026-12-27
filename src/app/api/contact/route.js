@@ -1,3 +1,5 @@
+import standardCatalog from '@/lib/standard-catalog.json'
+import { standardInquiry } from '@/lib/standard-inquiry.mjs'
 import { tradeCopy, tradePaths } from '@/lib/trade-locales'
 import { sampleFields, styles } from '@/lib/sample-styles'
 import { regionalInquiry } from '@/lib/regional-catalog'
@@ -106,7 +108,8 @@ export async function POST(request) {
     if (!name || !/^[A-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(email)) {
       return NextResponse.json({ error: '请填写有效的询价信息' }, { status: 400 })
     }
-    const fields = body.kind === 'incense' ? sampleFields(body) : body.kind === 'regional' ? regionalInquiry(body)
+    const fields = body.kind === 'standard-lantern' ? standardInquiry(standardCatalog, body)
+      : body.kind === 'incense' ? sampleFields(body) : body.kind === 'regional' ? regionalInquiry(body)
       : body.kind === 'shipping'
       ? await shippingInquiry(body)
       : body.kind === 'catalog'
@@ -132,6 +135,9 @@ export async function POST(request) {
     if (body.channel === 'google-referral') message.message = 'Tagged visit: google-referral\n' + message.message
     if (body.channel === 'chatgpt.com') message.message = 'Tagged visit: chatgpt.com\n' + message.message
     const record = await prisma.contactMessage.create({ data: { name, email, ...message }, select: { id: true } })
+    if (body.kind === 'standard-lantern') {
+      console.info('inquiry_saved', {kind:body.kind, locale:body.locale, sku:body.sku})
+    }
     if (['bracelet', 'lantern', 'catalog'].includes(body.kind)) {
       const source = ['/guides/japanese-flower-lanterns', '/wholesale', '/wholesale/temples', '/wholesale/meditation-centers', '/wholesale/yoga-studios', '/wholesale/restaurants', '/blog/topics/beads', '/blog/topics/incense', '/blog/topics/singing-bowls', '/blog/topics/restaurant-lanterns'].includes(body.source) ? body.source : 'other'
       console.info('inquiry_saved', { kind: body.kind, source })

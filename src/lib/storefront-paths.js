@@ -28,6 +28,7 @@ const localizedNavigationPaths = [
 
 export function storefrontLanguageLinks(pathname) {
   const basePath = pathname.replace(/^\/(en|zh-hant|th|ja|ko)(?=\/|$)/, '') || '/'
+  if (basePath.startsWith('/products/lanterns/standard')) return {...homePaths,en:basePath,ja:'/ja'+basePath,ko:'/ko'+basePath,th:'/th/products/lanterns'}
   const thaiItem = pathname.match(/^\/th\/items\/([a-z0-9-]+)$/)
   if (thaiItem) {
     const key = thaiItem[1]
