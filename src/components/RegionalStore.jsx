@@ -1,3 +1,4 @@
+import { GuideLinks } from '@/components/LanternGuide'
 import RelatedStyles from '@/components/RelatedStyles'
 import BreadcrumbData from '@/components/ui/BreadcrumbData'
 import { notFound } from 'next/navigation'
@@ -180,6 +181,7 @@ export default function RegionalStore({ params, searchParams }) {
         <Link className="timing-link mb-6 inline-block" href={root+'/guides/'+category.group}>{guide[0]} →</Link>
         {category.group==='restaurant-lanterns' && <>
           <Link className="timing-link mb-6 block" href={root+'/products/lanterns/standard'}>{ja?'定番提灯は10個から｜レトロ柄・家紋柄・韓国の燃灯を見る →':'기본형 등은 10개부터 주문 가능｜부처님오신날 연등과 일본 전통 문양 등 보기 →'}</Link>
+          <GuideLinks lang={lang}/>
           <h2 className="text-xl">{ja?'LNシリーズ':'LN 시리즈'}</h2>
           <SizeTable ja={ja} lantern/>
           <p className="mb-6 max-w-2xl">{ja ? '丸提灯の寸法、素材の種類、配送可能な地域については、品番を添えてお問い合わせください。' : '원형 장식등의 치수와 소재 종류, 배송 가능 지역은 품번과 함께 문의해 주세요.'}</p>

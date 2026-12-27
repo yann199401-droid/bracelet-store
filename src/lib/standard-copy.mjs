@@ -65,6 +65,7 @@ const rows={
  dimensions:['Available dimensions','サイズ一覧','규격표'],
  size:['Size','サイズ','크기'],material:['Material','素材','소재'],units:['Units per carton','外箱入数','한 상자당 수량'],
  pattern:['Design reference','柄番号','도안 번호'],search:['Search by code','番号で検索','번호 검색'],
+ pick:['Select a matching design or clear your search.','検索結果から柄を選ぶか、検索欄を空にしてください。','검색 결과에서 도안을 선택하거나 검색어를 지워 주세요.'],
  none:['No match. Clear your search to see all designs.','該当なし。検索欄を空にすると全件表示されます。','일치하는 번호가 없습니다. 검색어를 지우면 전체 도안이 표시됩니다.'],
  ref:['Some photos show several options. Specify the exact motif in the notes. Artwork and lettering require confirmation.','複数の柄が写っている場合は、写真内の位置を備考欄にご記入ください。柄と文字は個別に確認します。','한 사진에 여러 무늬가 있다면 원하는 위치를 요청 사항에 적어 주세요. 도안과 문구는 별도로 확인합니다.'],
  zoom:['View full image','画像を拡大','사진 크게 보기'],color:['Colour','色','색상'],

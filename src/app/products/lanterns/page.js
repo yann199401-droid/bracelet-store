@@ -1,3 +1,4 @@
+import { GuideLinks } from '@/components/LanternGuide'
 import { storefrontAlternates } from '@/lib/storefront-paths'
 import { lanternInquirySource, lanternSourceLink } from '@/lib/lantern-inquiry-source'
 import Link from 'next/link'
@@ -73,6 +74,7 @@ export default function LanternsPage({ searchParams }) {
         <p className="mt-2 max-w-3xl leading-7">Prefer a round silhouette? Ask for the diameter and hanging height of the <Link className="timing-link" href={lanternSourceLink(path+'/red-floral-round',source)}>round floral crest lantern</Link> before planning the spacing. Round models have their own dimensions.</p>
       </section>}
       <div className="timing-shell py-8">
+        {en && <GuideLinks lang="en"/>}
         <nav aria-label={en ? 'Lantern shapes' : '按灯笼形状筛选'} className="mb-6 flex flex-wrap gap-2">
           {shapes.map((item) => (
             <Link key={item.id} href={lanternSourceLink(item.id ? `${path}?shape=${item.id}` : path, source)}

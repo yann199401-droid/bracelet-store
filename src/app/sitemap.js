@@ -1,3 +1,4 @@
+import { topics, topicPath } from '@/lib/lantern-topics.mjs'
 import standard from '@/lib/standard-catalog.json'
 import { langs, standardPath } from '@/lib/standard-copy.mjs'
 import { tradePaths } from '@/lib/trade-locales'
@@ -20,7 +21,7 @@ import { databaseProductsPublished } from '@/lib/catalog-visibility'
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap() {
-  const paths = [...langs.flatMap(lang=>[standardPath(lang), ...standard.map(p=>standardPath(lang,p.slug))]), flowerGuidePath,...Object.values(tradePaths),'/samples','/ordering',...Object.keys(buyers).map(k=>'/wholesale/'+k), ...Object.keys(studies).map(k=>'/blog/measurements/'+k), ...fieldNotes.map(n => notePath(n.slug)), ...Object.values(homePaths), ...Object.values(storefrontAlternates('/about')), ...Object.values(practicePaths), ...Object.values(incenseGuidePaths), '/products', '/product-reference', '/wholesale', '/wholesale/practice-supplies', '/blog', '/forum', '/about', ...Object.values(storefrontAlternates(timingPath)), '/archive', '/guide', ...Object.values(storefrontAlternates('/products/lanterns')), lanternGuidePath, lanternOrderSheetPath,
+  const paths = [...langs.flatMap(lang=>[standardPath(lang), ...topics.map(t=>standardPath(lang,topicPath(t))), ...standard.map(p=>standardPath(lang,p.slug))]), flowerGuidePath,...Object.values(tradePaths),'/samples','/ordering',...Object.keys(buyers).map(k=>'/wholesale/'+k), ...Object.keys(studies).map(k=>'/blog/measurements/'+k), ...fieldNotes.map(n => notePath(n.slug)), ...Object.values(homePaths), ...Object.values(storefrontAlternates('/about')), ...Object.values(practicePaths), ...Object.values(incenseGuidePaths), '/products', '/product-reference', '/wholesale', '/wholesale/practice-supplies', '/blog', '/forum', '/about', ...Object.values(storefrontAlternates(timingPath)), '/archive', '/guide', ...Object.values(storefrontAlternates('/products/lanterns')), lanternGuidePath, lanternOrderSheetPath,
     ...['th','ja','ko'].flatMap(lang => [
       ...regionalItems(lang).map(i => '/' + lang + '/items/' + i.key),
       ...sections.map(([group]) => '/' + lang + '/guides/' + group),

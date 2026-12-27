@@ -1,3 +1,6 @@
+import LanternGuide, { GuideLinks, quoteProduct } from './LanternGuide'
+import { topics, topicPath } from '@/lib/lantern-topics.mjs'
+import { copy } from '@/lib/lantern-topic-copy.mjs'
 import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
@@ -13,6 +16,14 @@ function page(params) {
   const lang=getPageLanguage()||'en'
   const c=localize(lang)
   const slug=params?.parts?.[0]
+  if(slug==='guides' && params.parts.length===2){
+    const topic=topics.find(t=>t.slug===params.parts[1])
+    if(!topic)notFound()
+    const items=topic.codes.map(code=>products.find(p=>p.code===code))
+    const links=alternatives(topicPath(topic))
+    const {title,description}=copy[topic.id][lang]
+    return {topic,items,lang,c,title,description,links,path:links[lang]}
+  }
   const p=products.find(o=>o.slug===slug)
   if(params?.parts?.length>1 || (slug&&!p))notFound()
   const [title,description]=p?productCopy(p.code,lang):[c.title,c.intro]
@@ -21,15 +32,15 @@ function page(params) {
   return {p,lang,c,title,description,links,path}
 }
 export function generateMetadata({params}) {
-  const {p,lang,title,description,links,path}=page(params)
-  const images=[(p||products[lang==='ja'?1:0]).image]
+  const {topic,items,p,lang,title,description,links,path}=page(params)
+  const images=[topic?.image||items?.[0].image||(p||products[lang==='ja'?1:0]).image]
   return {title,description,alternates:{canonical:path,languages:links},
     openGraph:{title,description,url:path,images,locale:{en:'en_US',ko:'ko_KR',ja:'ja_JP'}[lang]},
     twitter:{card:'summary_large_image',title,description,images}}
 }
 
 export default function StandardLanterns({params}) {
-  const {p,lang,c,title,description,links,path}=page(params)
+  const {topic,items,p,lang,c,title,description,links,path}=page(params)
   const root=lang==='en'?'':'/'+lang
   const catalog=standardPath(lang)
   const range=lang==='ja'?[...products.slice(1,4),products[0],...products.slice(4)]:products
@@ -43,7 +54,10 @@ export default function StandardLanterns({params}) {
       </div>
     </header>}
     <div className="timing-shell py-9">
-      <BreadcrumbData trail={[[ 'MyZenBeads',root||'/en'],[c.title,catalog],...(p?[[title,path]]:[])]}/>
+      <BreadcrumbData trail={[[ 'MyZenBeads',root||'/en'],[c.title,catalog],...(p||topic?[[title,path]]:[])]}/>
+      {topic?<><Link className="timing-link text-sm" href={catalog}>← {c.title}</Link>
+        <LanternGuide {...{topic,items,lang,c,path}}/>
+      </>:<>
       <StructuredData data={{'@context':'https://schema.org','@type':p?'WebPage':'CollectionPage',
         name:title,url:siteUrl(path),inLanguage:lang,description,
         ...(p?{identifier:p.code,image:[siteUrl(p.image)],about:{'@type':'Thing',name:title,description}}:
@@ -58,8 +72,9 @@ export default function StandardLanterns({params}) {
         <p className="mt-4 font-medium text-[#45594a]">{c.terms}</p>
         <p className="mt-1 text-sm">{c.stock}</p>
       </header>
+      <GuideLinks lang={lang} code={p?.code}/>
       {p && <>
-        <StandardQuote key={p.code+lang} product={{...p,variants:p.variants.map(({sku,size})=>({sku,size}))}} c={c} colors={colorNames(lang)} lang={lang} name={title}/>
+        <StandardQuote key={p.code+lang} product={quoteProduct(p)} c={c} colors={colorNames(lang)} lang={lang} name={title}/>
         <section className="my-10 max-w-3xl">
           <h2 className="timing-heading">{c.dimensions}</h2>
           <table className="w-full text-left text-sm">
@@ -83,6 +98,7 @@ export default function StandardLanterns({params}) {
           </Link>
         })}
       </div>
+      </>}
       <nav className="mt-9 flex flex-wrap gap-6 border-t border-stone-300 py-5">
         <Link className="timing-link" href={root+'/products/lanterns'}>{c.other}</Link>
         <Link className="timing-link" href={root+'/guides/restaurant-lanterns'}>{c.guide}</Link>
