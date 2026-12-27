@@ -63,7 +63,7 @@ export default function AboutPage({ searchParams }) {
             <p className="mt-2 text-sm leading-relaxed text-stone-700">{en
               ? 'Stillness, New Paths and Connections are three ways to choose a bracelet by the occasion you have in mind.'
               : traditional('山序、行迹、相赠，对应日常、出发与赠礼。按你想记下的时刻选一串。', language)}</p>
-            <Link href={timingPath} className="timing-link mt-3 inline-block text-sm">{en ? 'Explore the collection' : traditional('浏览系列', language)}</Link>
+            <Link href={'/en' + timingPath} className="timing-link mt-3 inline-block text-sm">{en ? 'Explore the collection' : traditional('浏览系列', language)}</Link>
           </div>
           <div className="timing-card p-5">
             <h2 className="text-xl">{en ? 'How we describe materials' : traditional('我们如何介绍材质', language)}</h2>

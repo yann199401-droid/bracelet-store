@@ -24,7 +24,10 @@ export function generateMetadata({ params }) {
     (g.slug === 'beads' ? beads[0] : lanterns[0]).image
   return {
     title: ({ incense: 'Incense tray size calculator and holder guide', 'restaurant-lanterns': 'Restaurant lantern spacing calculator and layout guide' })[g.slug] || g.topic + ' | Practical guides',
-    description: 'Eight practical notes on ' + g.topic.toLowerCase() + '. ' + g.summary,
+    description: ({
+      'singing-bowls': 'Compare singing bowl diameters, mallets and cushions. Learn what to measure and how to request a recording before choosing a bowl.',
+      'restaurant-lanterns': 'Plan lantern spacing for a restaurant entrance. Estimate quantities, compare sizes and prepare a bulk inquiry for 200 or more lanterns.',
+    })[g.slug] || 'Eight practical notes on ' + g.topic.toLowerCase() + '. ' + g.summary,
     openGraph: { images: [image] },
     alternates: { canonical: topicPath(g.slug) },
   }

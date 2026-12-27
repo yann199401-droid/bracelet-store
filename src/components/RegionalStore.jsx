@@ -45,7 +45,10 @@ function pageInfo(params) {
 export function generateMetadata({ params }) {
   const { languages, detail, lang, title, description, list } = pageInfo(params)
   return {
-    title, description, alternates: { canonical: languages[lang], languages },
+    title, description,
+    twitter: { card: 'summary_large_image', title, description,
+      images: [detail?.images[0] || list[0]?.images[0] || '/images/banners/hero-bracelet.jpg'] },
+    alternates: { canonical: languages[lang], languages },
     openGraph: { title, description, url: languages[lang], locale: lang === 'ja' ? 'ja_JP' : 'ko_KR',
       images: [detail?.images[0] || list[0]?.images[0] || '/images/banners/hero-bracelet.jpg'] },
   }
@@ -81,6 +84,15 @@ function RegionalDetail({ list, lang, detail, category, guide, ja, root, go, tit
         <h1 className="timing-heading mt-3">{title}</h1>
         <p className="mb-5">{description}</p>
         <Link className="timing-button" href={root+'/about?item='+detail.key}>{go}</Link>
+        {detail.key === 'full-moon-bowl' && <section className="mt-7 border-t border-stone-300 pt-5">
+          <h2 className="text-xl">{ja ? '口径と音色の確認方法' : '싱잉볼 크기와 소리 확인하기'}</h2>
+          <p className="mt-3 leading-7">{ja
+            ? '今お使いのボウルに近いサイズをお探しなら、上から見て中心を通るように、縁の外側から反対側の外側までを測ってください。内径で測った場合は、その旨をお知らせください。'
+            : '사용 중인 싱잉볼과 비슷한 크기를 찾으시나요? 위에서 봤을 때 중심을 지나도록 한쪽 테두리 바깥쪽에서 반대쪽 바깥쪽까지 재어 주세요. 안쪽 지름을 재셨다면 문의할 때 알려 주세요.'}</p>
+          <p className="mt-3 leading-7">{ja
+            ? '同じ口径でも音色には個体差があります。ご希望の寸法と数量、お届け先の国と郵便番号をお知らせください。候補のボウルの録音をご用意できるか、送料とあわせて確認します。'
+            : '지름이 같아도 소리는 조금씩 다릅니다. 원하는 크기와 수량, 배송 국가와 우편번호를 알려 주세요. 배송비와 함께 해당 제품의 소리를 녹음해 드릴 수 있는지 확인해 드립니다.'}</p>
+        </section>}
         {detail.sku && !round && <SizeTable ja={ja} lantern/>}
         {detail.key==='buddha-tone-bowl' && <SizeTable ja={ja}/>}
         {!detail.sku && <p className="mt-6">{category.text}</p>}
@@ -93,6 +105,13 @@ function RegionalDetail({ list, lang, detail, category, guide, ja, root, go, tit
       {guide.slice(1).map(([heading,body]) => <section className="border-t border-stone-300 py-6" key={heading}>
         <h2 className="mb-3 text-2xl">{heading}</h2><p className="leading-8">{body}</p>
       </section>)}
+      {['incense','singing-bowls'].includes(category.group) && <section className="mb-8">
+        <h2 className="mb-3 text-2xl">{ja ? '商品ごとの仕様を確認する' : '제품별 사양 비교하기'}</h2>
+        <ul>{list.map(item => <li key={item.key} className="border-t border-stone-300 py-3">
+          <Link className="timing-link" href={root+'/items/'+item.key}>{item.name}</Link>
+          <p className="mt-1 leading-7">{item.note}</p>
+        </li>)}</ul>
+      </section>}
       <Link className="timing-button" href={root+category.url}>{ja?'商品一覧を見る':'상품 목록 보기'}</Link>
     </article>}
     {detail && <RelatedStyles lang={lang} current={detail} items={list}/>}

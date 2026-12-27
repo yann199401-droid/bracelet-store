@@ -17,7 +17,7 @@ function lookup(key) {
 export function generateMetadata({params}) {
   const i = lookup(params.key)
   const languages = itemLanguages(i.href,i.key)
-  return { title:i.name, description:i.name+' · '+i.note, alternates:{canonical:languages.th,languages}, openGraph:{images:i.images} }
+  return { title:i.name, description:i.name+' · '+i.note, alternates:{canonical:languages.th,languages}, twitter:{card:'summary_large_image',title:i.name,description:i.note,images:[i.images[0]]}, openGraph:{title:i.name,description:i.note,url:languages.th,images:i.images} }
 }
 export default function ThaiItem({params}) {
   const i = lookup(params.key)

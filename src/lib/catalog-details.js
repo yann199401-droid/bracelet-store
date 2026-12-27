@@ -35,7 +35,7 @@ const copy = {
   },
   'full-moon-bowl': {
     title: 'Full Moon singing bowl',
-    intro: 'A singing bowl with a hammered finish. The gallery shows the rim, interior and side profile so you can compare the finish and shape before requesting a quote.',
+    intro: 'Compare the hammered finish, rim and profile of the Full Moon singing bowl. Ask about diameter, weight, accessories and a recording of the individual bowl.',
     specs: [
       ['Finish', 'Hammered'],
       ['Rim diameter and weight', 'Confirm by inquiry'],

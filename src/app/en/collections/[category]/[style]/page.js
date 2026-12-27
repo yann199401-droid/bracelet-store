@@ -20,6 +20,7 @@ export function generateMetadata({ params }) {
     title,
     description: intro,
     alternates: { canonical: href, languages: itemLanguages(href, item.id) },
+    twitter: { card: 'summary_large_image', title, description: intro, images: [item.images[0]] },
     openGraph: { title, description: intro, url: href, images: [item.images[0]] },
   }
 }
@@ -105,7 +106,10 @@ export default function CatalogDetailPage({ params, searchParams }) {
               <p className="mt-2 leading-relaxed text-stone-700">{note}</p>
               <p className="mt-2 text-sm text-stone-700">Include your preferred size, quantity and delivery destination so we can confirm price, availability and lead time.</p>
             </section>
-            <Link href={`/guides/buying/${guide}`} className="timing-link mt-5 inline-block">Read the related buying guide</Link>
+            <Link href={`/guides/buying/${guide}`} className="timing-link mt-5 inline-block">Read the {guide === 'incense' ? 'incense holder' : 'singing bowl'} buying guide</Link>
+            <Link href={'/blog/topics/'+guide} className="timing-link mt-4 block">
+              {guide === 'incense' ? 'Calculate the tray size for your incense sticks' : 'Compare bowl sizes, mallets and cushions'}
+            </Link>
           </div>
         </div>
         <StyleComparison group={guide} code={item.id}/>
