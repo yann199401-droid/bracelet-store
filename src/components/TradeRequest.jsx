@@ -38,8 +38,8 @@ export default function TradeRequest({lang,c,path}) {
       </label>)}</div>
       <p className="mb-4 text-sm">{c.hint}</p>
       {styles.map(([id],i)=><label className="flex items-center justify-between gap-3 border-t py-2" key={id}>
-        {c.models[i][0]}<input aria-label={c.quantity+' · '+c.models[i][0]} type="number" min="1" max="100000" inputMode="numeric"
-          value={counts[id]||''} className="w-24 shrink-0 rounded border border-stone-400 p-2" onChange={e=>setCounts({...counts,[id]:e.target.value})}/>
+        {c.models[i][0]}<input id={'qty-'+id} aria-label={c.quantity+' · '+c.models[i][0]} type="number" min="1" max="100000" inputMode="numeric"
+          value={counts[id]||''} className="w-24 scroll-mt-44 shrink-0 rounded border border-stone-400 p-2" onChange={e=>setCounts({...counts,[id]:e.target.value})}/>
       </label>)}
       <div className="my-5 grid gap-4 sm:grid-cols-2">
         <label>{c.country}<input required name="country" autoComplete="country-name" maxLength={100} className={input} value={country} onChange={e=>setCountry(e.target.value)}/></label>

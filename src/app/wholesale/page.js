@@ -21,6 +21,10 @@ export default function Wholesale() {
         <Link className="timing-link" href="/samples">Request incense holder samples</Link>
         <Link className="timing-link" href="/ordering">How ordering works</Link>
       </div>
+      <nav aria-label="Incense wholesale by language" className="mb-7 flex flex-wrap gap-x-6 gap-y-3">
+        <Link className="timing-link" lang="de" hrefLang="de" href="/de/grosshandel/raeucherstaebchenhalter">Räucherstäbchenhalter im Großhandel</Link>
+        <Link className="timing-link" lang="fr" hrefLang="fr" href="/fr/grossiste/porte-encens">Porte-encens en gros pour les boutiques</Link>
+      </nav>
       <nav aria-label="Wholesale by setting" className="mb-9 grid gap-3 sm:grid-cols-2">
         {Object.entries(buyers).map(([key,b])=><Link key={key} className="timing-card p-4 hover:underline" href={'/wholesale/'+key}>{b.title} →</Link>)}
       </nav>

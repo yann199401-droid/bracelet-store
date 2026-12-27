@@ -11,9 +11,12 @@ export const tradeCopy = {
     heading: 'Räucherstäbchenhalter für den Fachhandel',
     label: 'Großhandel · MyZenBeads',
     intro: 'Sie möchten Ihr Sortiment um passendes Zubehör ergänzen? Vergleichen Sie drei Modelle und fragen Sie Preise, Lieferzeiten und Versandkosten für Ihre gewünschten Stückzahlen an.',
+    choice: 'Räucherzubehör für Wiederverkäufer – welcher Halter passt?',
+    answer: 'Für ein Set mit separater Ascheschale bietet sich der kleine Messinghalter an. Wenn Sie Ihren Kunden eine einteilige Lösung anbieten möchten, wählen Sie den Räucherstäbchenhalter aus Walnussholz mit eingelassener Ascherinne. Testen Sie die Passform mit einem unangezündeten Stäbchen aus Ihrem Sortiment.',
+    quoteModel: 'Stückzahl angeben',
     cta: 'Angebot oder Muster anfragen',
     models: [
-      ['Halter aus Messing', 'Beim tropfenförmigen Modell hat die Öffnung einen Durchmesser von ca. 2,2 mm. Messen Sie zum Vergleich das untere Ende des Räucherstäbchens. Eine passende Ascheschale können Sie separat anfragen.'],
+      ['Räucherstäbchenhalter aus Messing', 'Beim tropfenförmigen Modell hat die Öffnung einen Durchmesser von ca. 2,2 mm. Messen Sie zum Vergleich das untere Ende des Räucherstäbchens. Eine passende Ascheschale können Sie separat anfragen.'],
       ['Räucherstäbchenhalter aus Walnussholz', 'Die Variante in der Geschenkbox misst ca. 22,5 × 4,5 × 0,9 cm. Prüfen Sie bei schräg eingesetzten Stäbchen, ob die Spitze über den Rand hinausragt.'],
       ['Ascheschale mit Lotusmotiv', 'Goldfarbener Edelstahl, wahlweise mit 12, 14 oder 17 cm Durchmesser. Geben Sie bei der Anfrage an, ob Sie nur die Schale oder auch einen Halter benötigen.'],
     ],
@@ -39,10 +42,13 @@ export const tradeCopy = {
     heading: 'Porte-encens en gros pour votre boutique',
     label: 'Vente en gros · MyZenBeads',
     intro: 'Vous cherchez un support adapté aux bâtonnets que vous vendez en boutique ? Comparez les trois modèles et indiquez les quantités souhaitées pour recevoir un devis détaillé.',
+    choice: 'Quel porte-encens choisir pour les bâtonnets de votre boutique ?',
+    answer: 'Le modèle en bois de noyer fait à la fois office de support et de ramasse-cendres. Pour composer un ensemble en boutique, associez plutôt un support en laiton à une coupelle. Vous pouvez demander un prix pour chaque pièce afin de les vendre ensemble ou séparément.',
+    quoteModel: 'Indiquer la quantité',
     cta: 'Demander un devis ou des échantillons',
     models: [
       ['Porte-encens en laiton', 'Sur le modèle en forme de goutte, le trou mesure environ 2,2 mm de diamètre. Vérifiez le diamètre de la tige à sa base. Si vous souhaitez aussi une coupelle, précisez-le dans votre demande.'],
-      ['Porte-encens en noyer', 'Le modèle présenté en coffret mesure environ 22,5 × 4,5 × 0,9 cm. Pour vérifier que les cendres tomberont sur le support, insérez un bâtonnet éteint et regardez si sa pointe dépasse du bord.'],
+      ['Porte-encens en bois de noyer', 'Le modèle présenté en coffret mesure environ 22,5 × 4,5 × 0,9 cm. Pour vérifier que les cendres tomberont sur le support, insérez un bâtonnet éteint et regardez si sa pointe dépasse du bord.'],
       ['Coupelle à cendres motif lotus', 'Cette coupelle en inox doré est proposée en trois diamètres : 12, 14 et 17 cm. Indiquez le diamètre souhaité et précisez si vous avez également besoin d’un porte-encens.'],
     ],
     info: [

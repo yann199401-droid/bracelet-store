@@ -47,8 +47,15 @@ export default function TradePage({lang}) {
             sizes="(max-width:767px) 88vw, 31vw" className="aspect-square w-full object-contain"/></a>
           <h2 className="my-4 font-serif text-2xl">{name}</h2>
           <p className="leading-7">{text}</p>
+          <a className="timing-link mt-3 inline-flex min-h-11 items-center" href={'#qty-'+styles[i][0]}>
+            {c.quoteModel}<span className="sr-only"> · {name}</span> ↓
+          </a>
         </article>)}
       </div>
+      <section className="mt-8 max-w-3xl">
+        <h2 className="mb-3 font-serif text-2xl">{c.choice}</h2>
+        <p className="leading-7">{c.answer}</p>
+      </section>
       <div id={lang==='fr'?'devis':'anfrage'} className="grid items-start gap-8 py-12 md:grid-cols-[2fr_3fr]">
         <div className="space-y-6">{c.info.map(([q,a])=><section key={q}>
           <h2 className="mb-2 font-serif text-2xl">{q}</h2><p className="leading-7">{a}</p>
