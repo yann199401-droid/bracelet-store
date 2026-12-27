@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "node apply-inquiry-batch.cjs && next build",
+    "build": "next build",
     "start": "next start",
     "postinstall": "prisma generate",
     "seed": "node prisma/seed.js"
