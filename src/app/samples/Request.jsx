@@ -4,7 +4,7 @@ import { styles, whatsapp } from '@/lib/sample-styles'
 import { searchChannel, visitCounted } from '@/lib/search-visit'
 
 const input='block mt-2 w-full rounded border border-stone-400 bg-white p-3 text-base'
-export default function Request({initial, wholesale}) {
+export default function Request({initial, wholesale, source = '/samples'}) {
   const [intent,setIntent]=useState(wholesale?'wholesale':'sample')
   const [counts,setCounts]=useState({[initial]:'1'})
   const [state,setState]=useState('')
@@ -20,7 +20,7 @@ export default function Request({initial, wholesale}) {
     setState('sending')
     try {
       const res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({...fields,intent,items,kind:'incense',locale:'en',channel:searchChannel(),counted:visitCounted()})})
+        body:JSON.stringify({...fields,source,intent,items,kind:'incense',locale:'en',channel:searchChannel(),counted:visitCounted()})})
       const result=await res.json()
       if(!res.ok || !result.success) throw Error()
       setState('Received · #'+result.reference)

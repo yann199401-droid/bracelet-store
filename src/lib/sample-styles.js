@@ -20,7 +20,7 @@ export function sampleFields(body) {
   return {
     receipt:{items,destination:country},
     subject:sample?'Incense accessories · sample request':'Incense accessories · wholesale quote',
-    message:['Source page: /samples','Destination: '+country,...items.map(i=>i.name+' × '+i.count),
+    message:['Source page: '+(body.source==='/wholesale/incense-holders' ? body.source : '/samples'),'Destination: '+country,...items.map(i=>i.name+' × '+i.count),
       typeof body.message==='string' ? body.message.trim().slice(0,1500) : ''].filter(Boolean).join('\n'),
   }
 }

@@ -76,10 +76,18 @@ export function regionalInquiry(body) {
   const destination = typeof body.country === 'string' ? body.country.replace(/[\r\n]/g, ' ').trim().slice(0,100) : ''
   const minimum = item.group === 'restaurant-lanterns' ? LANTERN_MINIMUM_QUANTITY : 1
   if (!destination || !Number.isInteger(count) || count < minimum || count > 100000) return null
+  const line = (v, limit) => typeof v === 'string' ? v.replace(/[\r\n]/g, ' ').trim().slice(0,limit) : ''
+  const diameter = line(body.diameter,60)
+  const postal = line(body.postalCode,20)
+  const preferences = body.locale === 'ko' && item.key === 'full-moon-bowl' ? [
+    diameter && 'Requested diameter: ' + diameter,
+    postal && 'Postal code: ' + postal,
+    body.recording === 'yes' && 'Audio recording requested',
+  ] : []
   const source = '/' + body.locale + '/items/' + item.key
   return {
     subject: ['Product inquiry', body.locale, item.sku || item.key, item.name].join(' · '),
-    message: ['Source: ' + source, 'Quantity: ' + count, 'Delivery: ' + destination, note].filter(Boolean).join('\n'),
+    message: ['Source: ' + source, 'Quantity: ' + count, 'Delivery: ' + destination, ...preferences, note].filter(Boolean).join('\n'),
     receipt: { items: [{ name: item.name, count }], destination },
   }
 }

@@ -39,11 +39,14 @@ function pageInfo(params) {
     : (ja ? '静かに座る時間に、日々の装いに。手首に合うブレスレットや、お香を楽しむための道具をお選びください。' : '가만히 앉아 마음을 가다듬는 시간, 손목에 팔찌를 두르는 아침. 일상에 어울리는 물건을 골라 보세요.'))
   const list = items.filter(i => i.group === category?.group)
   const languages = detail ? itemLanguages(detail.href,detail.key) : topic ? guideLanguages(topic.group) : storefrontAlternates(path)
-  return { detail, topic, guide, languages, lang, ja, root, path, category, categories, contact, title, quote, description, items, list }
+  const fullMoon = lang === 'ko' && detail?.key === 'full-moon-bowl'
+  return { detail, topic, guide, languages, lang, ja, root, path, category, categories, contact, title, quote, items, list,
+    description: fullMoon ? '망치 자국이 돋보이는 풀문 싱잉볼입니다. 원하는 지름과 수량을 알려 주시면 가격과 배송비를 안내해 드립니다. 제품별 무게와 소리, 말렛과 받침 포함 여부도 문의해 주세요.' : description }
 }
 
 export function generateMetadata({ params }) {
-  const { languages, detail, lang, title, description, list } = pageInfo(params)
+  const { languages, detail, lang, title: name, description, list } = pageInfo(params)
+  const title = lang === 'ko' && detail?.key === 'full-moon-bowl' ? '풀문 싱잉볼 가격 문의 | 크기와 소리 비교' : name
   return {
     title, description,
     twitter: { card: 'summary_large_image', title, description,
@@ -83,7 +86,7 @@ function RegionalDetail({ list, lang, detail, category, guide, ja, root, go, tit
         <p className="timing-kicker">{detail.sku || category.name}</p>
         <h1 className="timing-heading mt-3">{title}</h1>
         <p className="mb-5">{description}</p>
-        <Link className="timing-button" href={root+'/about?item='+detail.key}>{go}</Link>
+        <Link className="timing-button" href={root+'/about?item='+detail.key}>{!ja && detail.key === 'full-moon-bowl' ? '가격과 배송비 문의하기' : go}</Link>
         {detail.key === 'full-moon-bowl' && <section className="mt-7 border-t border-stone-300 pt-5">
           <h2 className="text-xl">{ja ? '口径と音色の確認方法' : '싱잉볼 크기와 소리 확인하기'}</h2>
           <p className="mt-3 leading-7">{ja
@@ -92,6 +95,11 @@ function RegionalDetail({ list, lang, detail, category, guide, ja, root, go, tit
           <p className="mt-3 leading-7">{ja
             ? '同じ口径でも音色には個体差があります。ご希望の寸法と数量、お届け先の国と郵便番号をお知らせください。候補のボウルの録音をご用意できるか、送料とあわせて確認します。'
             : '지름이 같아도 소리는 조금씩 다릅니다. 원하는 크기와 수량, 배송 국가와 우편번호를 알려 주세요. 배송비와 함께 해당 제품의 소리를 녹음해 드릴 수 있는지 확인해 드립니다.'}</p>
+          {!ja && <>
+            <h3 className="mt-5 text-lg">16~18cm 크기를 찾고 계신가요?</h3>
+            <p className="mt-2 leading-7">7인치는 약 17.8cm입니다. 18cm가 넘으면 선반에 놓기 어렵다면 ‘바깥지름 18cm 이하’라고 적어 주세요. 해당 크기의 재고와 무게를 확인해 드립니다.</p>
+            <Link className="timing-link mt-4 inline-block" href="/ko/about?item=full-moon-bowl">원하는 크기로 견적 요청하기</Link>
+          </>}
         </section>}
         {detail.sku && !round && <SizeTable ja={ja} lantern/>}
         {detail.key==='buddha-tone-bowl' && <SizeTable ja={ja}/>}

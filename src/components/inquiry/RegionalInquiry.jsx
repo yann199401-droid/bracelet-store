@@ -29,6 +29,11 @@ export default function RegionalInquiry({ language, item, minimum }) {
     {item && <>
       <label>{th ? 'จำนวน' : ja ? 'ご希望の数量' : '희망 수량'}<input name="quantity" type="number" required min={minimum} defaultValue={minimum} max={100000} className={input}/></label>
       <label>{th ? 'ประเทศหรือพื้นที่จัดส่ง' : ja ? 'お届け先の国・地域' : '배송 국가 또는 지역'}<input name="country" autoComplete="country-name" required maxLength={100} className={input}/></label>
+      {language === 'ko' && item === 'full-moon-bowl' && <>
+        <label>원하는 지름 (선택)<input name="diameter" maxLength={60} className={input} placeholder="예: 바깥지름 16~18cm"/></label>
+        <label>배송지 우편번호 (선택)<input name="postalCode" autoComplete="postal-code" maxLength={20} className={input}/></label>
+        <label className="sm:col-span-2"><input type="checkbox" name="recording" value="yes"/> 구매 전에 실제 제품의 소리를 들어 보고 싶어요.</label>
+      </>}
     </>}
     <label className="sm:col-span-2">{item ? (th ? 'ขนาดหรือรายละเอียดเพิ่มเติม (ไม่บังคับ)' : ja ? 'サイズなどのご要望（任意）' : '크기 등 요청 사항 (선택)') : (th ? 'ข้อความ' : ja ? 'お問い合わせ内容' : '문의 내용')}
       <textarea name="message" required={!item} maxLength={2000} rows={4} className={input}/>

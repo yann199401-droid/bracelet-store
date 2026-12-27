@@ -28,7 +28,7 @@ export default function Footer({ language }) {
     ['/th/guides/incense-holders', 'วิธีเลือกที่ปักธูป'],
     ['/th/about#contact', 'ติดต่อเรา'],
   ] : [
-    ...(en ? [['/blog', 'Buying guides'], ['/samples', 'Request incense holder samples']] : []),
+    ...(en ? [['/blog', 'Buying guides'], ['/wholesale/incense-holders', 'Wholesale incense holders'], ['/samples', 'Request incense holder samples']] : []),
     ['/archive', en ? 'Product archive' : traditional('产品档案', language)],
     ['/guide', en ? 'Fit and care' : traditional('手围与保养', language)],
     [storefrontPath('/about#contact', language), en ? 'Contact us' : traditional('联系客服', language)],

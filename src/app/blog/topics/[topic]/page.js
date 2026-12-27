@@ -72,7 +72,8 @@ export default function Topic({ params }) {
         </article>
       })}
       <Link href={visit(g.collection)} className="timing-button">Browse {g.topic.toLowerCase()}</Link>
-      {g.slug === 'restaurant-lanterns' && <Link href="/wholesale" className="timing-link mt-5 block">Request a wholesale quote</Link>}
+      {g.slug === 'incense' && <Link href="/wholesale/incense-holders" className="timing-link mt-5 block">Compare incense holders for your shop</Link>}
+      {g.slug === 'restaurant-lanterns'  && <Link href="/wholesale" className="timing-link mt-5 block">Request a wholesale quote</Link>}
     </div>
   </div>
 }

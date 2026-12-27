@@ -17,7 +17,8 @@ export default function Wholesale() {
   return <div className="timing-page">
     <div className="timing-shell py-12">
       <div className="timing-card mb-6 flex flex-wrap items-center justify-between gap-4 p-5">
-        <Link className="timing-button" href="/samples?intent=wholesale">Incense samples &amp; wholesale quotes</Link>
+        <Link className="timing-button" href="/wholesale/incense-holders">Wholesale incense holders &amp; ash catchers</Link>
+        <Link className="timing-link" href="/samples">Request incense holder samples</Link>
         <Link className="timing-link" href="/ordering">How ordering works</Link>
       </div>
       <nav aria-label="Wholesale by setting" className="mb-9 grid gap-3 sm:grid-cols-2">

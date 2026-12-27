@@ -5,7 +5,7 @@ import { styles } from '@/lib/sample-styles'
 import { catalogDetails } from '@/lib/catalog-details'
 
 export const metadata={
-  title:'Incense holder samples and wholesale quotes',
+  title:'Incense Holder Samples for Retailers',
   description:'Compare a brass insert, walnut stick holder and lotus ash tray. Ask about sample costs, quantities and delivery for your shop in one request.',
   alternates:{canonical:'/samples'},
   openGraph:{images:[catalogDetails.find(d=>d.item.id==='walnut-holder').item.images[0]]}
@@ -15,8 +15,9 @@ export default function Samples({searchParams}) {
   const wholesale=searchParams?.intent==='wholesale'
   return <div className="timing-page"><div className="timing-shell py-12">
     <Link href="/en/collections/incense-holders" className="timing-link">Incense holders &amp; trays</Link>
-    <h1 className="my-5 max-w-3xl text-4xl leading-tight md:text-5xl">Incense samples for your shop</h1>
+    <h1 className="my-5 max-w-3xl text-4xl leading-tight md:text-5xl">Incense holder samples for your shop</h1>
     <p className="max-w-2xl leading-7">Check the fit with the sticks you sell. Choose one or more styles below. We’ll confirm availability, sample costs or wholesale pricing, minimums, freight and lead time before you decide.</p>
+    <Link className="timing-link mt-5 block" href="/wholesale/incense-holders">Buying in bulk? Compare wholesale incense holders</Link>
     <a href="#request" className="timing-button mt-5">Choose styles and quantities</a>
     <div className="my-9 grid gap-5 sm:grid-cols-3">
       {styles.map(([key,name,detail])=>{
