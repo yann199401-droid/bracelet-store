@@ -1,3 +1,4 @@
+import { withLeadSettings } from '@/lib/lead-stats'
 import { getSenderAddress } from '@/lib/email'
 import { NextResponse } from 'next/server'
 import prisma from '@/lib/prisma'
@@ -43,8 +44,9 @@ export async function PATCH(request, { params }) {
     const body = await request.json()
     if (typeof body.qualified === 'boolean') {
       const key = 'qualified:'+existing.id
-      if (body.qualified) await prisma.siteSetting.upsert({where:{key},create:{key,value:'yes'},update:{value:'yes'}})
-      else await prisma.siteSetting.deleteMany({where:{key}})
+      await withLeadSettings(() => body.qualified
+        ? prisma.siteSetting.upsert({ where: { key }, create: { key, value: 'yes' }, update: { value: 'yes' } })
+        : prisma.siteSetting.deleteMany({ where: { key } }))
       return NextResponse.json({qualified:body.qualified})
     }
     const data = {}

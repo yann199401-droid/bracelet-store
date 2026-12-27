@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { qualification } from '@/lib/lead-stats'
+import { qualification, withLeadSettings } from '@/lib/lead-stats'
 import prisma from '@/lib/prisma'
 import { requireAdmin } from '@/lib/admin-auth'
 
@@ -43,7 +43,11 @@ export async function GET(request) {
     prisma.contactMessage.count({ where }),
   ])
 
-  const flags = await qualification(inquiries.map(i=>i.id)).catch(() => null)
+  const flags = await withLeadSettings(() => qualification(inquiries.map(i => i.id)))
+    .catch(error => {
+      console.error('Inquiry qualification unavailable', error.code || error.name)
+      return null
+    })
   return NextResponse.json({
     inquiries: inquiries.map(i=>({...i,qualified:flags?.has(i.id) ?? null})),
     total,

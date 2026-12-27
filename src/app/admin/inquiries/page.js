@@ -129,10 +129,14 @@ export default function AdminInquiries() {
                       <p className="font-medium">{inquiry.name}</p>
                       <p className="text-xs text-gray-400">{inquiry.email}</p>
                     </td>
-                    <td className="px-4 py-3 max-w-xs truncate">
+                    <td className="px-4 py-3 max-w-xs break-words">
                       <span className={!inquiry.isRead ? 'font-medium' : ''}>
                         #{inquiry.id} · {inquiry.subject}
                       </span>
+                      <details className="mt-1 text-xs">
+                        <summary className="cursor-pointer text-gray-600">预览留言（保留阅读状态）</summary>
+                        <p className="mt-2 whitespace-pre-wrap break-words leading-relaxed">{inquiry.message}</p>
+                      </details>
                     </td>
                     <td className="px-4 py-3 text-xs text-gray-500 whitespace-nowrap">
                       {new Date(inquiry.createdAt).toLocaleDateString('zh-CN')}

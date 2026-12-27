@@ -1,5 +1,18 @@
 import prisma from '@/lib/prisma'
 
+// Only run for authenticated admin operations on installations missing SiteSetting.
+export async function withLeadSettings(operation) {
+  try {
+    return await operation()
+  } catch (error) {
+    if (error.code !== 'P2021') throw error
+    await prisma.$executeRaw`CREATE TABLE IF NOT EXISTS "SiteSetting" (
+      "id" SERIAL PRIMARY KEY, "key" TEXT NOT NULL UNIQUE, "value" TEXT NOT NULL
+    )`
+    return operation()
+  }
+}
+
 export async function qualification(ids) {
   const rows = await prisma.siteSetting.findMany({
     where:{key:{in:ids.map(id=>'qualified:'+id)},value:'yes'},select:{key:true}
