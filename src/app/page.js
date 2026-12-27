@@ -152,6 +152,7 @@ export default async function HomePage() {
       {en && <nav className="timing-shell flex flex-wrap gap-5 pt-10" aria-label="Collection guides">
         <Link href="/guides/buying/beads" className="timing-link">Bead size and wrist fit</Link>
         <Link href="/guides/buying/restaurant-lanterns" className="timing-link">Restaurant lantern checklist</Link>
+        <Link href="/wholesale/restaurants" className="timing-link">Japanese restaurant lanterns in bulk</Link>
         <Link href="/products/lanterns" className="timing-link">All lantern designs</Link>
       </nav>}
       <section className="timing-shell grid gap-4 py-12 sm:grid-cols-3">

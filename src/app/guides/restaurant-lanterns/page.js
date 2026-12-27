@@ -36,6 +36,7 @@ export default function RestaurantLanternGuide() {
       <div className="timing-shell max-w-4xl py-12">
         <Link href={lanternSourceLink(lanternCatalogPath, lanternGuidePath)} className="timing-link text-sm">Lantern catalog</Link>
         <Link href={lanternOrderSheetPath} className="timing-link ml-4 text-sm">Bulk order sheet</Link>
+        <Link href="/wholesale/restaurants" className="timing-link mt-4 block text-sm">Wholesale Japanese restaurant lanterns</Link>
         <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">Japanese and Korean restaurant lanterns</h1>
         <p className="mt-5 max-w-3xl leading-relaxed text-stone-700">
           MyZenBeads lists round and long decorative lanterns with botanical motifs, Japanese restaurant lettering

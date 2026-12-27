@@ -19,7 +19,7 @@ export function generateMetadata() {
   return {
     openGraph: { images: [lanterns[0].image] },
     title: en ? 'Wholesale Japanese Lanterns & Korean Designs' : '日韩灯笼',
-    description: en ? 'Compare Japanese flower lanterns, restaurant lettering and Korean designs in round and long shapes. Wholesale orders start at 200 pieces. Lead time 15–20 days.' : '浏览适合餐饮门店和室内陈列的日韩风格灯笼，包含圆形、长形和文字印花款。',
+    description: en ? 'Compare round and long Japanese lanterns, restaurant lettering and Korean designs. Wholesale orders start at 200 pieces. Lead time 15–20 days.' : '浏览适合餐饮门店和室内陈列的日韩风格灯笼，包含圆形、长形和文字印花款。',
     alternates: { canonical: path, languages: storefrontAlternates(path) },
   }
 }
@@ -58,7 +58,7 @@ export default function LanternsPage({ searchParams }) {
         </div>
       </header>
       <div className="timing-shell pt-5">
-        <Link href="/wholesale" className="timing-button mb-5">Plan a wholesale order</Link>
+        <Link href="/wholesale/restaurants" className="timing-button mb-5">Wholesale Japanese restaurant lanterns</Link>
         <Link href={lanternOrderSheetPath} className="timing-link mb-2 block text-sm font-semibold">View the shareable bulk order sheet</Link>
         <Link href={lanternGuidePath} className="timing-link text-sm">
           {en ? 'Restaurant lantern size and bulk-order guide' : '餐厅灯笼尺寸与批量采购指南（英文）'}
@@ -66,7 +66,8 @@ export default function LanternsPage({ searchParams }) {
         {en && <Link href="/guides/buying/restaurant-lanterns" className="timing-link mt-2 block">Round vs. long lanterns and bulk-order checklist</Link>}
       </div>
       {en && !shape && <section id="flowers" className="timing-shell scroll-mt-24 pt-8">
-        <h2 className="text-2xl">Japanese flower lanterns for restaurants and shops</h2>
+        <h2 className="text-2xl">Floral designs for windows and entrances</h2>
+        <Link className="timing-link mt-3 inline-block" href="/guides/japanese-flower-lanterns">Compare Japanese flower lanterns and sizes →</Link>
         <p className="mt-3 max-w-3xl leading-7">For a tall window, compare the branching pattern on the <Link className="timing-link" href={lanternSourceLink(path+'/plum-blossom',source)}>plum blossom lantern</Link> with the single emblem on the <Link className="timing-link" href={lanternSourceLink(path+'/red-plum-crest',source)}>red plum crest lantern</Link>. Both long designs come in six listed sizes, from 26 to 80 cm high.</p>
         <p className="mt-2 max-w-3xl leading-7">Prefer a round silhouette? Ask for the diameter and hanging height of the <Link className="timing-link" href={lanternSourceLink(path+'/red-floral-round',source)}>round floral crest lantern</Link> before planning the spacing. Round models have their own dimensions.</p>
       </section>}

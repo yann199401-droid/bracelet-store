@@ -57,6 +57,7 @@ export default async function BlogPage({ searchParams }) {
             <h2 className="text-2xl"><Link href={`/blog/topics/${slug}`}>{topic} →</Link></h2>
             <Link href={buyingGuidePath(slug)} className="timing-link mt-3 inline-block font-medium">{title}</Link>
             <p className="mt-2 text-sm leading-relaxed text-stone-700">{summary}</p>
+            {slug === 'restaurant-lanterns' && <Link className="timing-link mt-3 block" href="/guides/japanese-flower-lanterns">Japanese flower lanterns · Compare plum blossoms and crests</Link>}
             <Link className="timing-link mt-3 block" href={notePath(slug)}>{fieldNotes.find(n => n.slug === slug)?.title}</Link>
             {existing?.map(([label, href]) => <Link key={href} href={href} className="timing-link mt-3 block text-sm">{label}</Link>)}
             <Link href={collection} className="timing-link mt-4 inline-block text-sm">View products</Link>

@@ -1,6 +1,7 @@
-import { lanternCatalogPath, lanternGuidePath, lanternOrderSheetPath } from './seo'
+import { flowerGuidePath, lanternCatalogPath, lanternGuidePath, lanternOrderSheetPath } from './seo'
 
 const sourceLabels = {
+  [flowerGuidePath]: 'Japanese flower lantern guide',
   '/wholesale/restaurants': 'Restaurant buyer page',
   '/blog/topics/restaurant-lanterns': 'Restaurant lantern topic',
   '/wholesale': 'Wholesale landing page',

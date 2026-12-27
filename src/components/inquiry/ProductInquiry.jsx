@@ -6,6 +6,7 @@ import { traditional } from '@/lib/traditional'
 
 import { useEffect, useState } from 'react'
 import WristSize from '@/app/collections/timing/WristSize'
+import { flowerGuidePath } from '@/lib/seo'
 import { LANTERN_MINIMUM_QUANTITY, LONG_LANTERN_SIZES, lanternSizeLabel } from '@/lib/lantern-specs'
 
 const input = 'mt-1 block w-full rounded border border-stone-300 bg-white px-3 py-2'
@@ -56,7 +57,7 @@ export default function ProductInquiry({ kind, code, english, shape, language, s
   return (
     <form onSubmit={submit} className="space-y-3">
       {bracelet && <WristSize english={english} language={language} />}
-      <details open={(source === '/wholesale' || source === 'outreach' || source === '/products/lanterns/bulk-order-sheet') || undefined} className="rounded-lg border border-stone-200 bg-stone-50 p-3">
+      <details open={(source === '/wholesale' || source === '/wholesale/restaurants' || source === flowerGuidePath || source === 'outreach' || source === '/products/lanterns/bulk-order-sheet') || undefined} className="rounded-lg border border-stone-200 bg-stone-50 p-3">
         <summary className="cursor-pointer font-medium text-[#414936]">
           {english ? 'Request a quote' : traditional('咨询此款', language)}
         </summary>

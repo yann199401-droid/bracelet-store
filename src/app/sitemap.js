@@ -9,7 +9,7 @@ import prisma from '@/lib/prisma'
 import { incenseGuidePaths } from '@/components/practice/IncenseGuide'
 import { practicePaths } from '@/lib/practice'
 import { newCollections } from '@/lib/new-collections'
-import { lanternGuidePath, lanternOrderSheetPath, siteOrigin as baseUrl } from '@/lib/seo'
+import { flowerGuidePath, lanternGuidePath, lanternOrderSheetPath, siteOrigin as baseUrl } from '@/lib/seo'
 import { timingPath } from '@/lib/timing'
 import lanterns from './products/lanterns/catalog.json'
 import bracelets from './collections/timing/catalog.json'
@@ -18,7 +18,7 @@ import { databaseProductsPublished } from '@/lib/catalog-visibility'
 export const dynamic = 'force-dynamic'
 
 export default async function sitemap() {
-  const paths = [...Object.values(tradePaths),'/samples','/ordering',...Object.keys(buyers).map(k=>'/wholesale/'+k), ...Object.keys(studies).map(k=>'/blog/measurements/'+k), ...fieldNotes.map(n => notePath(n.slug)), ...Object.values(homePaths), ...Object.values(storefrontAlternates('/about')), ...Object.values(practicePaths), ...Object.values(incenseGuidePaths), '/products', '/product-reference', '/wholesale', '/wholesale/practice-supplies', '/blog', '/forum', '/about', ...Object.values(storefrontAlternates(timingPath)), '/archive', '/guide', ...Object.values(storefrontAlternates('/products/lanterns')), lanternGuidePath, lanternOrderSheetPath,
+  const paths = [flowerGuidePath,...Object.values(tradePaths),'/samples','/ordering',...Object.keys(buyers).map(k=>'/wholesale/'+k), ...Object.keys(studies).map(k=>'/blog/measurements/'+k), ...fieldNotes.map(n => notePath(n.slug)), ...Object.values(homePaths), ...Object.values(storefrontAlternates('/about')), ...Object.values(practicePaths), ...Object.values(incenseGuidePaths), '/products', '/product-reference', '/wholesale', '/wholesale/practice-supplies', '/blog', '/forum', '/about', ...Object.values(storefrontAlternates(timingPath)), '/archive', '/guide', ...Object.values(storefrontAlternates('/products/lanterns')), lanternGuidePath, lanternOrderSheetPath,
     ...['th','ja','ko'].flatMap(lang => [
       ...regionalItems(lang).map(i => '/' + lang + '/items/' + i.key),
       ...sections.map(([group]) => '/' + lang + '/guides/' + group),

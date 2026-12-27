@@ -133,7 +133,7 @@ export async function POST(request) {
     if (body.channel === 'chatgpt.com') message.message = 'Tagged visit: chatgpt.com\n' + message.message
     const record = await prisma.contactMessage.create({ data: { name, email, ...message }, select: { id: true } })
     if (['bracelet', 'lantern', 'catalog'].includes(body.kind)) {
-      const source = ['/wholesale', '/wholesale/temples', '/wholesale/meditation-centers', '/wholesale/yoga-studios', '/wholesale/restaurants', '/blog/topics/beads', '/blog/topics/incense', '/blog/topics/singing-bowls', '/blog/topics/restaurant-lanterns'].includes(body.source) ? body.source : 'other'
+      const source = ['/guides/japanese-flower-lanterns', '/wholesale', '/wholesale/temples', '/wholesale/meditation-centers', '/wholesale/yoga-studios', '/wholesale/restaurants', '/blog/topics/beads', '/blog/topics/incense', '/blog/topics/singing-bowls', '/blog/topics/restaurant-lanterns'].includes(body.source) ? body.source : 'other'
       console.info('inquiry_saved', { kind: body.kind, source })
     }
     const [notification, confirmation] = await Promise.all([
