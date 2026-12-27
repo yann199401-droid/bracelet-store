@@ -11,18 +11,21 @@ export default function AdminLayout({ children }) {
   const router = useRouter()
 
   useEffect(() => {
-    fetch('/api/auth/me')
+    const loginPath = /^\/admin\/inquiries(?:\/\d+)?$/.test(pathname)
+      ? '/auth/login?next=' + encodeURIComponent(pathname)
+      : '/auth/login'
+    fetch('/api/auth/me', { cache: 'no-store' })
       .then(r => r.json())
       .then(data => {
         if (data.role === 'ADMIN') {
           setUser(data)
         } else {
-          router.push('/auth/login')
+          router.replace(loginPath)
         }
       })
-      .catch(() => router.push('/auth/login'))
+      .catch(() => router.replace(loginPath))
       .finally(() => setLoading(false))
-  }, [router])
+  }, [router, pathname])
 
   if (loading) {
     return (

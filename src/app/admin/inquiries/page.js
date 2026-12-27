@@ -21,31 +21,45 @@ export default function AdminInquiries() {
     } catch { alert('未能保存标记，请稍后重试。') }
   }
 
-  const loadInquiries = () => {
+  const [revision, setRevision] = useState(0)
+  const [error, setError] = useState('')
+  function loadInquiries() { setRevision(n => n + 1) }
+
+  useEffect(() => {
+    window.addEventListener('focus', loadInquiries)
+    return () => window.removeEventListener('focus', loadInquiries)
+  }, [])
+
+  useEffect(() => {
+    const controller = new AbortController()
+    const { signal } = controller
     setLoading(true)
+    setError('')
     const params = new URLSearchParams({ page, search })
     if (readFilter) params.set('isRead', readFilter)
-
-    fetch(`/api/admin/inquiries?${params}`)
-      .then(r => r.json())
-      .then(data => {
-        if (data.inquiries) setData(data)
+    fetch(`/api/admin/inquiries?${params}`, { signal, cache: 'no-store' })
+      .then(async r => {
+        if (!r.ok) throw new Error(String(r.status))
+        const result = await r.json()
+        if (!Array.isArray(result.inquiries)) throw new Error()
+        if (!signal.aborted) setData(result)
       })
-      .catch(() => {})
-      .finally(() => setLoading(false))
-  }
-
-  useEffect(loadInquiries, [page, search, readFilter])
+      .catch(e => {
+        if (!signal.aborted) setError(e.message === '401' ? '请重新登录管理员账号' : '询盘加载失败，请重试')
+      })
+      .finally(() => { if (!signal.aborted) setLoading(false) })
+    return () => controller.abort()
+  }, [page, search, readFilter, revision])
 
   return (
     <div>
       <h1 className="text-2xl font-bold text-gray-800 mb-6">询盘管理</h1>
 
       {/* Search + Filter */}
-      <div className="flex items-center gap-3 mb-4">
+      <div className="flex flex-wrap items-center gap-3 mb-4">
         <input
           type="text"
-          placeholder="搜索名称、邮箱或主题..."
+          placeholder="编号（如 #5）、名称、邮箱或主题"
           value={search}
           onChange={e => { setSearch(e.target.value); setPage(1) }}
           className="flex-1 max-w-sm border rounded px-3 py-2 text-sm focus:outline-none
@@ -67,7 +81,7 @@ export default function AdminInquiries() {
               }`}
             >
               {opt.label}
-              {opt.value === 'false' && data.total !== undefined && readFilter === '' && (
+              {opt.value === 'false' && !loading && !error && data.totalPages <= 1 && !search && readFilter === '' && (
                 <span className="ml-1 text-xs opacity-70">
                   ({data.inquiries.filter(i => !i.isRead).length})
                 </span>
@@ -75,10 +89,14 @@ export default function AdminInquiries() {
             </button>
           ))}
         </div>
+        <button className="text-sm underline" onClick={loadInquiries}>刷新</button>
+        <button className="text-sm underline" onClick={() => { setSearch(''); setReadFilter(''); setPage(1); loadInquiries() }}>清除筛选</button>
       </div>
 
       {loading ? (
         <p className="text-gray-500">加载中...</p>
+      ) : error ? (
+        <p role="alert">{error} <button className="underline" onClick={() => window.location.reload()}>重新加载</button></p>
       ) : data.inquiries.length === 0 ? (
         <div className="bg-white rounded-lg shadow p-8 text-center text-gray-400">
           {search || readFilter ? '未找到匹配的询盘' : '暂无询盘'}
@@ -113,7 +131,7 @@ export default function AdminInquiries() {
                     </td>
                     <td className="px-4 py-3 max-w-xs truncate">
                       <span className={!inquiry.isRead ? 'font-medium' : ''}>
-                        {inquiry.subject}
+                        #{inquiry.id} · {inquiry.subject}
                       </span>
                     </td>
                     <td className="px-4 py-3 text-xs text-gray-500 whitespace-nowrap">
@@ -127,8 +145,8 @@ export default function AdminInquiries() {
                       )}
                     </td>
                     <td className="px-4 py-3">
-                      <button aria-pressed={inquiry.qualified} className="mr-3 whitespace-nowrap text-xs underline" onClick={()=>toggleQualified(inquiry)}>
-                        {inquiry.qualified ? '有效 ✓ 撤销' : '标为有效'}
+                      <button disabled={inquiry.qualified == null} aria-pressed={inquiry.qualified} className="mr-3 whitespace-nowrap text-xs underline" onClick={()=>toggleQualified(inquiry)}>
+                        {inquiry.qualified == null ? '标记暂不可用' : inquiry.qualified ? '有效 ✓ 撤销' : '标为有效'}
                       </button>
                       <button
                         onClick={() => router.push(`/admin/inquiries/${inquiry.id}`)}

@@ -29,7 +29,7 @@ export function AuthProvider({ children }) {
       setUser(data)
       router.refresh()
     }
-    return { ok: res.ok, error: data.error }
+    return { ok: res.ok, role: data.role, error: data.error }
   }, [router])
 
   const register = useCallback(async (name, email, password, ref) => {

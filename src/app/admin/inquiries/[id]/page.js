@@ -14,11 +14,12 @@ export default function AdminInquiryDetail() {
   const [reply, setReply] = useState('')
   const [message, setMessage] = useState('')
 
+  const [loadError, setLoadError] = useState('')
   const load = () => {
     setLoading(true)
-    fetch(`/api/admin/inquiries/${id}`)
+    fetch(`/api/admin/inquiries/${id}`, { cache: "no-store" })
       .then(r => {
-        if (!r.ok) throw new Error('询盘不存在')
+        if (!r.ok) throw new Error(String(r.status))
         return r.json()
       })
       .then(data => {
@@ -33,7 +34,10 @@ export default function AdminInquiryDetail() {
           }).catch(() => {})
         }
       })
-      .catch(() => setInquiry(null))
+      .catch(e => {
+        setInquiry(null)
+        setLoadError(e.message === '404' ? '未找到这条询盘' : e.message === '401' ? '请重新登录管理员账号' : '询盘加载失败，请重试')
+      })
       .finally(() => setLoading(false))
   }
 
@@ -87,7 +91,8 @@ export default function AdminInquiryDetail() {
   if (!inquiry) {
     return (
       <div className="text-center py-12">
-        <p className="text-gray-500 mb-4">询盘不存在</p>
+        <p className="text-gray-500 mb-4">#{id} · {loadError}</p>
+        <button className="mr-4 underline" onClick={() => window.location.reload()}>重新加载</button>
         <Link href="/admin/inquiries" className="text-chinese-red hover:underline text-sm">
           ← 返回询盘列表
         </Link>
@@ -102,7 +107,7 @@ export default function AdminInquiryDetail() {
       </Link>
 
       <div className="flex items-center justify-between mb-6">
-        <h1 className="text-2xl font-bold text-gray-800">询盘详情</h1>
+        <h1 className="text-2xl font-bold text-gray-800">询盘详情 #{id}</h1>
         <div className="flex items-center gap-2">
           <span className={`text-xs px-2 py-0.5 rounded-full ${
             inquiry.isRead ? 'bg-gray-100 text-gray-500' : 'bg-amber-100 text-amber-700'
