@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { qualification, withLeadSettings } from '@/lib/lead-stats'
+import { archivedIds, qualification, withLeadSettings } from '@/lib/lead-stats'
 import prisma from '@/lib/prisma'
 import { requireAdmin } from '@/lib/admin-auth'
 
@@ -17,7 +17,9 @@ export async function GET(request) {
   const page = parseInt(searchParams.get('page') || '1')
   const pageSize = 20
 
-  const where = {}
+  const archived = searchParams.get('archived') === 'true'
+  const ids = await withLeadSettings(archivedIds)
+  const where = { AND: [{ id: archived ? { in: ids } : { notIn: ids } }] }
 
   const reference = /^(?:MyZenBeads\s*新询价\s*)?#?(\d{1,10})$/i.exec(search)
   if (reference && Number(reference[1]) <= 2147483647) {
@@ -49,7 +51,7 @@ export async function GET(request) {
       return null
     })
   return NextResponse.json({
-    inquiries: inquiries.map(i=>({...i,qualified:flags?.has(i.id) ?? null})),
+    inquiries: inquiries.map(i=>({...i,archived,qualified:flags?.has(i.id) ?? null})),
     total,
     page,
     pageSize,

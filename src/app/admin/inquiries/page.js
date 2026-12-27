@@ -11,13 +11,16 @@ export default function AdminInquiries() {
   const [page, setPage] = useState(1)
   const [readFilter, setReadFilter] = useState('') // '' = all, 'false' = unread, 'true' = read
 
-  async function toggleQualified(inquiry) {
+  const [archived, setArchived] = useState(false)
+
+  async function toggleFlag(inquiry, field) {
     try {
       const result = await fetch('/api/admin/inquiries/'+inquiry.id,{
-        method:'PATCH', headers:{'Content-Type':'application/json'},body:JSON.stringify({qualified:!inquiry.qualified})
+        method:'PATCH', headers:{'Content-Type':'application/json'},body:JSON.stringify({[field]:!inquiry[field]})
       })
       if (!result.ok) throw Error()
-      loadInquiries()
+      if (field === 'archived' && data.inquiries.length === 1 && page > 1) setPage(page - 1)
+      else loadInquiries()
     } catch { alert('未能保存标记，请稍后重试。') }
   }
 
@@ -35,7 +38,7 @@ export default function AdminInquiries() {
     const { signal } = controller
     setLoading(true)
     setError('')
-    const params = new URLSearchParams({ page, search })
+    const params = new URLSearchParams({ page, search, archived })
     if (readFilter) params.set('isRead', readFilter)
     fetch(`/api/admin/inquiries?${params}`, { signal, cache: 'no-store' })
       .then(async r => {
@@ -49,12 +52,21 @@ export default function AdminInquiries() {
       })
       .finally(() => { if (!signal.aborted) setLoading(false) })
     return () => controller.abort()
-  }, [page, search, readFilter, revision])
+  }, [page, search, readFilter, revision, archived])
 
   return (
     <div>
       <h1 className="text-2xl font-bold text-gray-800 mb-6">询盘管理</h1>
 
+      <div className="flex gap-3 mb-4">
+        {[false, true].map(value => (
+          <button key={String(value)} aria-pressed={archived === value}
+            className={archived === value ? 'font-semibold border-b-2 border-current' : 'text-gray-500'}
+            onClick={() => { setArchived(value); setPage(1); setSearch(''); setReadFilter('') }}>
+            {value ? '已归档' : '收件箱'}
+          </button>
+        ))}
+      </div>
       {/* Search + Filter */}
       <div className="flex flex-wrap items-center gap-3 mb-4">
         <input
@@ -149,7 +161,10 @@ export default function AdminInquiries() {
                       )}
                     </td>
                     <td className="px-4 py-3">
-                      <button disabled={inquiry.qualified == null} aria-pressed={inquiry.qualified} className="mr-3 whitespace-nowrap text-xs underline" onClick={()=>toggleQualified(inquiry)}>
+                      <button className="mr-3 whitespace-nowrap text-xs underline" onClick={() => toggleFlag(inquiry, 'archived')}>
+                        {inquiry.archived ? '移回收件箱' : '归档'}
+                      </button>
+                      <button disabled={inquiry.qualified == null} aria-pressed={inquiry.qualified} className="mr-3 whitespace-nowrap text-xs underline" onClick={()=>toggleFlag(inquiry, 'qualified')}>
                         {inquiry.qualified == null ? '标记暂不可用' : inquiry.qualified ? '有效 ✓ 撤销' : '标为有效'}
                       </button>
                       <button

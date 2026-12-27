@@ -42,12 +42,13 @@ export async function PATCH(request, { params }) {
     }
 
     const body = await request.json()
-    if (typeof body.qualified === 'boolean') {
-      const key = 'qualified:'+existing.id
-      await withLeadSettings(() => body.qualified
+    if (typeof body.qualified === 'boolean' || typeof body.archived === 'boolean') {
+      const field = typeof body.archived === 'boolean' ? 'archived' : 'qualified'
+      const key = field + ':' + existing.id
+      await withLeadSettings(() => body[field]
         ? prisma.siteSetting.upsert({ where: { key }, create: { key, value: 'yes' }, update: { value: 'yes' } })
         : prisma.siteSetting.deleteMany({ where: { key } }))
-      return NextResponse.json({qualified:body.qualified})
+      return NextResponse.json({[field]:body[field]})
     }
     const data = {}
 

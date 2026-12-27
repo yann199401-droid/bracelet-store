@@ -1,4 +1,4 @@
-import { leadStats } from '@/lib/lead-stats'
+import { leadStats, archivedIds } from '@/lib/lead-stats'
 import prisma from '@/lib/prisma'
 import { NextResponse } from 'next/server'
 import { requireAdmin } from '@/lib/admin-auth'
@@ -15,9 +15,10 @@ export async function GET(request) {
   const requested = Number(searchParams.get('days'))
   const days = [7,28,90].includes(requested) ? requested : 28
   const since = new Date(Date.now() - days * 86400000)
-  const funnel = await leadStats(days).catch(()=>null)
-  const count = extra => prisma.contactMessage.count({where:{createdAt:{gte:since},...extra}})
-  const inquiries = await Promise.all([
+  const archived = await archivedIds().catch(() => null)
+  const funnel = archived && await leadStats(days, archived).catch(()=>null)
+  const count = extra => prisma.contactMessage.count({where:{id:{notIn:archived},createdAt:{gte:since},...extra}})
+  const inquiries = archived && await Promise.all([
     count({}), count({isRead:false}), count({repliedAt:{not:null}}),
     count({message:{startsWith:'Tagged visit: chatgpt.com\n'}}),
     count({message:{startsWith:'Tagged visit: google-referral\n'}}),
