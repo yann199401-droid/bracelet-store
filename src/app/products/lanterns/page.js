@@ -18,8 +18,8 @@ export function generateMetadata() {
   const en = getLocale() === 'en'
   return {
     openGraph: { images: [lanterns[0].image] },
-    title: en ? 'Wholesale Japanese & Korean Lanterns' : '日韩灯笼',
-    description: en ? 'Compare round and long lanterns for restaurants and shops. Minimum order 200 pieces. Lead time 15–20 days.' : '浏览适合餐饮门店和室内陈列的日韩风格灯笼，包含圆形、长形和文字印花款。',
+    title: en ? 'Wholesale Japanese Lanterns & Korean Designs' : '日韩灯笼',
+    description: en ? 'Compare Japanese flower lanterns, restaurant lettering and Korean designs in round and long shapes. Wholesale orders start at 200 pieces. Lead time 15–20 days.' : '浏览适合餐饮门店和室内陈列的日韩风格灯笼，包含圆形、长形和文字印花款。',
     alternates: { canonical: path, languages: storefrontAlternates(path) },
   }
 }
@@ -50,7 +50,7 @@ export default function LanternsPage({ searchParams }) {
           <Link href="/products" className="timing-link text-sm">{en ? 'All categories' : '全部品类'}</Link>
           <h1 className="mt-4 text-4xl">{en ? 'Japanese & Korean Lanterns' : '日韩灯笼'}</h1>
           <p className="mt-3 max-w-xl text-stone-700">{en
-            ? 'Explore lanterns for shopfronts and interiors, from quiet botanical prints to restaurant lettering.'
+            ? 'Choose Japanese lanterns for a restaurant entrance or shop window, from plum blossom prints to ramen designs. The collection also includes Korean lettering.'
             : '从竹影、梅枝到日文餐饮和韩文门店字样，选择适合门店悬挂或室内陈列的灯笼。' }</p>
           <p className="mt-3 text-sm font-medium text-stone-700">
             {en ? `MOQ ${LANTERN_MINIMUM_QUANTITY} pcs · Lead time ${LANTERN_LEAD_TIME} days` : `${LANTERN_MINIMUM_QUANTITY} 个起订 · 交期 ${LANTERN_LEAD_TIME} 天`}
@@ -65,6 +65,11 @@ export default function LanternsPage({ searchParams }) {
         </Link>
         {en && <Link href="/guides/buying/restaurant-lanterns" className="timing-link mt-2 block">Round vs. long lanterns and bulk-order checklist</Link>}
       </div>
+      {en && !shape && <section id="flowers" className="timing-shell scroll-mt-24 pt-8">
+        <h2 className="text-2xl">Japanese flower lanterns for restaurants and shops</h2>
+        <p className="mt-3 max-w-3xl leading-7">For a tall window, compare the branching pattern on the <Link className="timing-link" href={lanternSourceLink(path+'/plum-blossom',source)}>plum blossom lantern</Link> with the single emblem on the <Link className="timing-link" href={lanternSourceLink(path+'/red-plum-crest',source)}>red plum crest lantern</Link>. Both long designs come in six listed sizes, from 26 to 80 cm high.</p>
+        <p className="mt-2 max-w-3xl leading-7">Prefer a round silhouette? Ask for the diameter and hanging height of the <Link className="timing-link" href={lanternSourceLink(path+'/red-floral-round',source)}>round floral crest lantern</Link> before planning the spacing. Round models have their own dimensions.</p>
+      </section>}
       <div className="timing-shell py-8">
         <nav aria-label={en ? 'Lantern shapes' : '按灯笼形状筛选'} className="mb-6 flex flex-wrap gap-2">
           {shapes.map((item) => (

@@ -90,6 +90,7 @@ export default async function ArchivePage({ searchParams }) {
               ? 'Record scope: style. Details are based on the accompanying images. No independent test report or batch record is available here.'
               : '档案范围为款式。当前资料来自配图，暂无可公开的独立检测报告或批次记录。'}</p>
             <Link className="timing-button mobile-quote" href={`/en/collections/timing${origin}#${design.id}`}>Ask about this item</Link>
+            {en && <Link className="timing-link mt-4 block" href="/guide#bead-diameter">How to measure beads with a ruler or calipers</Link>}
             <Link className="timing-link mt-4 block" href="/guides/buying/beads">Compare bead sizes and fit</Link>
             <Link href={`/en/collections/timing${origin}#${design.id}`} className="timing-link mt-4 inline-block">{en ? 'See the design' : '查看款式'}</Link>
           </article>

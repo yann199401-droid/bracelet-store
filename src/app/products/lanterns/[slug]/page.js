@@ -57,6 +57,8 @@ export default function LanternPage({ params, searchParams }) {
             <p className="timing-kicker">{item.code}</p>
             <h1 className="mt-2 text-3xl">{item.name[locale]}</h1>
             <p className="mt-4 leading-relaxed text-stone-700">{item.description[locale]}</p>
+            {en && ['plum-blossom','red-plum-crest','red-floral-round'].includes(item.slug) &&
+              <Link className="timing-link mt-4 inline-block" href="/products/lanterns#flowers">Compare Japanese flower lanterns by shape and motif</Link>}
             <dl className="mt-5 grid grid-cols-2 gap-4 rounded bg-stone-100 p-4 text-sm">
               <div><dt>{en ? 'Minimum order' : '起订量'}</dt><dd className="font-medium">{LANTERN_MINIMUM_QUANTITY} {en ? 'pcs' : '个'}</dd></div>
               <div><dt>{en ? 'Lead time' : '交期'}</dt><dd className="font-medium">{LANTERN_LEAD_TIME} {en ? 'days' : '天'}</dd></div>
