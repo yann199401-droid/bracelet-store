@@ -1,155 +1,59 @@
+import { IdentityPoolClient } from 'google-auth-library'
+import { getVercelOidcToken } from '@vercel/oidc'
 import { propertyNumber } from './analytics-config.mjs'
-import { BetaAnalyticsDataClient } from '@google-analytics/data'
+import { reportRequests,formatReports } from './ga-report.mjs'
 
-function getClient() {
-  const credentials = {
-    client_email: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
-    private_key: process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, '\n'),
-  }
-
-  if (!credentials.client_email || !credentials.private_key) {
-    return null
-  }
-
-  return new BetaAnalyticsDataClient({
-    credentials,
+// Public workload identifiers only. The provider and the service-account binding
+// both restrict access to the production subject of this particular project.
+const audience='//iam.googleapis.com/projects/187732286209/locations/global/workloadIdentityPools/myzenbeads-production/providers/vercel'
+const reader='ga4-reader@myzenbeads-reports.iam.gserviceaccount.com'
+const property='properties/'+propertyNumber
+const cache=new Map()
+let auth
+function getClient(){
+  return auth??=new IdentityPoolClient({
+    type:'external_account',audience,
+    subject_token_type:'urn:ietf:params:oauth:token-type:jwt',
+    token_url:'https://sts.googleapis.com/v1/token',
+    service_account_impersonation_url:'https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/'+reader+':generateAccessToken',
+    subject_token_supplier:{getSubjectToken:()=>getVercelOidcToken()},
+    scopes:['https://www.googleapis.com/auth/analytics.readonly']
   })
 }
-
-const propertyId = () => {
-  const id = (process.env.GA4_PROPERTY_ID||propertyNumber).trim().replace(/^properties\//,'')
-  return id===propertyNumber ? 'properties/'+id : null
-}
-
-export function ga4Status() {
-  if (!propertyId()) return 'missing-property'
-  if (!process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || !process.env.GOOGLE_PRIVATE_KEY) return 'missing-service-account'
-  return 'configured'
-}
-
-export async function getOverview(days = 28) {
-  const client = getClient()
-  if (!client) return null
-
-  const property = propertyId()
-  if (!property) return null
-
-  const today = new Date()
-  const startDate = new Date(today)
-  startDate.setDate(startDate.getDate() - days + 1)
-  const yesterday = new Date(today)
-  yesterday.setDate(yesterday.getDate() - 1)
-
-  const fmt = (d) => d.toISOString().split('T')[0]
-
-  const [response] = await client.runReport({
-    property,
-    dateRanges: [{ startDate: fmt(startDate), endDate: fmt(today) }],
-    metrics: [
-      { name: 'activeUsers' },
-      { name: 'screenPageViews' },
-      { name: 'sessions' },
-      { name: 'bounceRate' },
-      { name: 'averageSessionDuration' },
-      { name: 'newUsers' },
-    ],
-    dimensions: [{ name: 'date' }],
-    orderBy: [{ dimension: { dimensionName: 'date' }, desc: false }],
-    limit: days,
-  })
-
-  const rows = response.rows || []
-  const totals = { activeUsers: 0, screenPageViews: 0, sessions: 0, newUsers: 0 }
-  const dateSeries = []
-
-  for (const row of rows) {
-    const date = row.dimensionValues[0].value
-    const users = parseInt(row.metricValues[0].value) || 0
-    const pageViews = parseInt(row.metricValues[1].value) || 0
-    const sessions = parseInt(row.metricValues[2].value) || 0
-    const bounceRate = parseFloat(row.metricValues[3].value) || 0
-    const avgDuration = parseFloat(row.metricValues[4].value) || 0
-    const newUsers = parseInt(row.metricValues[5].value) || 0
-
-    totals.activeUsers += users
-    totals.screenPageViews += pageViews
-    totals.sessions += sessions
-    totals.newUsers += newUsers
-
-    dateSeries.push({ date, users, pageViews, sessions, bounceRate, avgDuration })
-  }
-
-  return {
-    totals: {
-      activeUsers: totals.activeUsers,
-      screenPageViews: totals.screenPageViews,
-      sessions: totals.sessions,
-      newUsers: totals.newUsers,
-      avgDuration: dateSeries.length > 0
-        ? Math.round(dateSeries.reduce((s, d) => s + d.avgDuration, 0) / dateSeries.length)
-        : 0,
-      bounceRate: dateSeries.length > 0
-        ? parseFloat((dateSeries.reduce((s, d) => s + d.bounceRate, 0) / dateSeries.length).toFixed(1))
-        : 0,
-    },
-    dateSeries,
+async function query(days){
+  let stage='identity'
+  try{
+    const client=getClient()
+    await client.getAccessToken()
+    stage='report'
+    const result=await client.request({
+      url:'https://analyticsdata.googleapis.com/v1beta/'+property+':batchRunReports',
+      method:'POST',data:{requests:reportRequests(days,property)},timeout:8500,retry:false
+    })
+    const ga4=formatReports(result.data.reports)
+    return {analyticsStatus:'connected',ga4:{...ga4,asOf:new Date().toISOString()}}
+  }catch(error){
+    // Never serialize OAuth responses, headers or Google client errors.
+    const status=error.response?.status
+    return {analyticsStatus:stage==='identity'?'identity-error':status===403?'permission-denied':
+      status===429?'quota':status===400?'invalid-report':'unavailable',ga4:null}
   }
 }
-
-export async function getTrafficSources(days = 28) {
-  const client = getClient()
-  if (!client) return null
-
-  const property = propertyId()
-  if (!property) return null
-
-  const today = new Date()
-  const startDate = new Date(today)
-  startDate.setDate(startDate.getDate() - days + 1)
-
-  const fmt = (d) => d.toISOString().split('T')[0]
-
-  const [response] = await client.runReport({
-    property,
-    dateRanges: [{ startDate: fmt(startDate), endDate: fmt(today) }],
-    metrics: [{ name: 'activeUsers' }, { name: 'screenPageViews' }],
-    dimensions: [{ name: 'sessionSource' }],
-    orderBy: [{ metric: { metricName: 'activeUsers' }, desc: true }],
-    limit: 10,
+export async function getAnalytics(days){
+  if((process.env.GA4_PROPERTY_ID||propertyNumber).trim().replace(/^properties\//,'')!==propertyNumber)
+    return {analyticsStatus:'missing-property',ga4:null}
+  if(process.env.VERCEL_ENV!=='production')return {analyticsStatus:'production-only',ga4:null}
+  const previous=cache.get(days)
+  if(previous?.expires>Date.now())return previous.pending
+  const entry={expires:Date.now()+180000}
+  let timer
+  entry.pending=Promise.race([query(days),new Promise(resolve=>{
+    timer=setTimeout(()=>resolve({analyticsStatus:'timeout',ga4:null}),12500)
+  })]).then(result=>{
+    clearTimeout(timer)
+    if(!result.ga4)entry.expires=0
+    return result
   })
-
-  return (response.rows || []).map(row => ({
-    source: row.dimensionValues[0].value,
-    users: parseInt(row.metricValues[0].value) || 0,
-    pageViews: parseInt(row.metricValues[1].value) || 0,
-  }))
-}
-
-export async function getTopPages(days = 28) {
-  const client = getClient()
-  if (!client) return null
-
-  const property = propertyId()
-  if (!property) return null
-
-  const today = new Date()
-  const startDate = new Date(today)
-  startDate.setDate(startDate.getDate() - days + 1)
-
-  const fmt = (d) => d.toISOString().split('T')[0]
-
-  const [response] = await client.runReport({
-    property,
-    dateRanges: [{ startDate: fmt(startDate), endDate: fmt(today) }],
-    metrics: [{ name: 'screenPageViews' }, { name: 'activeUsers' }],
-    dimensions: [{ name: 'pagePath' }],
-    orderBy: [{ metric: { metricName: 'screenPageViews' }, desc: true }],
-    limit: 15,
-  })
-
-  return (response.rows || []).map(row => ({
-    path: row.dimensionValues[0].value,
-    pageViews: parseInt(row.metricValues[0].value) || 0,
-    users: parseInt(row.metricValues[1].value) || 0,
-  }))
+  cache.set(days,entry)
+  return entry.pending
 }

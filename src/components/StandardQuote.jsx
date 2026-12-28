@@ -3,7 +3,7 @@
 import { useState, useRef } from 'react'
 import Image from 'next/image'
 import { trackSavedLead } from '@/lib/web-analytics'
-import { searchChannel, visitCounted } from '@/lib/search-visit'
+import { searchChannel, visitReceipt } from '@/lib/search-visit'
 import { standardDispatch, standardMinimum } from '@/lib/standard-lanterns.mjs'
 import { ownArtwork } from '@/lib/lantern-topics.mjs'
 import { sizeText, productCopy } from '@/lib/standard-copy.mjs'
@@ -46,7 +46,7 @@ export default function StandardQuote({product,second,guide,lang,c,colors,name})
     try {
       const res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},
         body:JSON.stringify({...fields,kind:'standard-lantern',locale:lang,code:p.code,sku,color,topic:guide?.slug,custom,
-          pattern:design?.code||'',quantity:Number(quantity),channel:searchChannel(),counted:visitCounted()})})
+          pattern:design?.code||'',quantity:Number(quantity),channel:searchChannel(),visitReceipt:visitReceipt()})})
       const data=await res.json()
       if(!res.ok||!data.success||!data.reference)throw Error()
       trackSavedLead(data,'standard-lantern')

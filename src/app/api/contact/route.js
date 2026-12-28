@@ -1,3 +1,4 @@
+import { verifiedVisit } from '@/lib/visit-receipt.mjs'
 import { channels } from '@/lib/channels.mjs'
 import standardCatalog from '@/lib/standard-catalog.json'
 import { standardInquiry } from '@/lib/standard-inquiry.mjs'
@@ -132,13 +133,19 @@ export async function POST(request) {
       }))
     }
     const { receipt, ...message } = fields
+    const visit=verifiedVisit(body.visitReceipt,body.channel)
     if (channels.includes(body.channel)) {
-      const counted = body.counted===true ? 'Visit counted\n' : ''
+      const counted = visit ? 'Visit counted\n' : ''
       message.message = 'Tagged visit: '+body.channel+'\n'+counted+message.message
     } else if (message.message.startsWith('Tagged visit:')) {
       message.message = 'Message: '+message.message
     }
     const record = await prisma.contactMessage.create({ data: { name, email, ...message }, select: { id: true } })
+    // Store the anonymous association separately from customer-visible messages.
+    // Failure to persist attribution must not trigger a duplicate submission.
+    if (visit) await prisma.siteSetting.create({
+      data:{key:'leadVisit:'+record.id,value:visit}
+    }).catch(()=>console.warn('lead_visit_unavailable'))
     if (body.kind === 'standard-lantern') {
       console.info('inquiry_saved', {kind:body.kind, locale:body.locale, sku:body.sku})
     }

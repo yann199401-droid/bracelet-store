@@ -19,11 +19,14 @@ export async function rememberSearchVisit(referrer=document.referrer) {
     const time=Date.now()
     sessionStorage.setItem(key,JSON.stringify({channel,time}))
     const result=await fetch('/api/search-visit',{method:'POST',headers:{'X-Visit-Channel':channel},keepalive:true})
+    const receipt=result.ok && result.json ? (await result.json()).receipt : null
     const saved=current()
     if(result.ok && saved?.time===time && saved.channel===channel)
-      sessionStorage.setItem(key,JSON.stringify({channel,time,counted:true}))
+      sessionStorage.setItem(key,JSON.stringify({channel,time,counted:true,receipt}))
   } catch { /* Counting cannot block an inquiry. */ }
 }
 
 export function searchChannel() { return current()?.channel||'' }
 export function visitCounted() { return !!current()?.counted }
+
+export function visitReceipt() { return current()?.receipt || null }

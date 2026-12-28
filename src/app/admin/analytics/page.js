@@ -8,10 +8,14 @@ export default function AdminAnalytics() {
   const [data, setData] = useState(null)
   const [loading, setLoading] = useState(true)
   const [days, setDays] = useState(28)
-  const [activeTab, setActiveTab] = useState('sc')
+  const [activeTab, setActiveTab] = useState('ga4')
+  const [all,setAll]=useState(false)
+  const percent=n=>Number.isFinite(n)?(n*100).toFixed(2)+'%':'—'
+  const gap=data?.funnel?.reduce((n,r)=>n+(r.matchedValid!=null?r.valid-r.matchedValid:0),0)
 
   const loadData = (signal) => {
     setLoading(true)
+    setData(null)
     fetch(`/api/admin/analytics?days=${days}`,{signal})
       .then(r => {
         if (!r.ok) throw new Error()
@@ -30,10 +34,6 @@ export default function AdminAnalytics() {
 
   const maxUsers = data?.ga4?.overview?.dateSeries
     ? Math.max(...data.ga4.overview.dateSeries.map(d => d.users), 1)
-    : 1
-
-  const maxSourceUsers = data?.ga4?.trafficSources
-    ? Math.max(...data.ga4.trafficSources.map(s => s.users), 1)
     : 1
 
   const maxScClicks = data?.searchConsole?.topQueries
@@ -84,18 +84,32 @@ export default function AdminAnalytics() {
           {[['全部','total'],['未读','unread'],['已回复','replied'],['人工确认有效','valid'],['Google 引荐','google'],['ChatGPT 来源','chatgpt']].map(([label,key])=>
             <div key={key}><p className="text-sm text-gray-600">{label}</p><strong className="text-xl">{data.inquiries[key] ?? '—'}</strong></div>)}
         </div> : <p>询价统计暂不可用。</p>}
-        <p className="my-3 text-xs text-gray-600">{data.period && `${data.period.from} 至 ${data.period.through}（UTC，含今天），已排除归档。 `}来源按同一标签页内 30 分钟的引荐或标记统计，无引荐信息的访问归入直接访问或来源未知。旧版无标签的询盘只计入总数。Google 引荐可能包含其他 Google 服务，不能直接换算成自然搜索转化率。</p>
+        <p className="my-3 text-xs text-gray-600">{data.period && `${data.period.from} 至 ${data.period.through}（UTC，含今天），已排除归档。 `}来源按同一标签页内 30 分钟的引荐或标记统计，无引荐信息的访问归入直接访问或来源未知。旧版无标签的询盘归入历史来源缺失。Google 引荐可能包含其他 Google 服务，不能直接换算成自然搜索转化率。</p>
         <a className="mr-5 underline" href="/admin/inquiries">查看询价</a>
         <a className="underline" href="https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Amyzenbeads.com">Google 排名和搜索词</a>
       </section>
-      <section className="mb-6 overflow-x-auto rounded-lg bg-white p-5 text-gray-800 shadow">
-        <h2 className="mb-4 font-semibold">引荐访问与有效询盘 · 近 {days} 天</h2>
-        {data?.funnel ? <table className="w-full text-left text-sm">
-          <thead><tr>{['渠道','访问','收到','人工确认有效','其中有访问计数标记','每百次访问的已匹配有效询盘'].map(h=><th className="p-2" key={h}>{h}</th>)}</tr></thead>
-          <tbody>{data.funnel.map(r=><tr key={r.channel} className="border-t">
-            {[channelLabels[r.channel]||r.channel,r.visits??'—',r.inquiries,r.valid??'—',r.matchedValid??'—',r.visits&&r.matchedValid!=null&&r.valid===r.matchedValid?(100*r.matchedValid/r.visits).toFixed(2):'—'].map((v,i)=><td key={i} className="p-2">{v}</td>)}
-          </tr>)}</tbody></table> : <p>暂无渠道数据。</p>}
-        <p className="mt-4 text-xs leading-6">两张表按相同的 UTC 自然日和询盘收到时间统计。带渠道标签的询盘均计入收到和人工确认有效两列。缺少访问数据或有效询盘未全部匹配时，不计算每百次访问的有效询盘数。同一访问可提交多次，结果不代表独立客户转化率。</p>
+      <section className="mb-6 rounded-lg bg-white p-5 text-gray-800 shadow">
+        <div className="mb-4 flex flex-wrap justify-between gap-2">
+          <h2 className="font-semibold">渠道与有效询盘 · 近 {days} 天</h2>
+          <button className="text-sm underline" onClick={()=>setAll(!all)}>{all?'只看有数据的渠道':'查看所有渠道'}</button>
+        </div>
+        {data.funnel ? <>
+          <div className="overflow-x-auto"><table className="w-full whitespace-nowrap text-right text-sm tabular-nums">
+            <thead className="bg-stone-50"><tr>{['渠道','全部访问','收到询盘','确认有效','询盘有效率','可核对访问','询盘转化率','有效转化访问','有效转化率'].map(h=><th className="p-2 first:text-left" key={h}>{h}</th>)}</tr></thead>
+            <tbody>{data.funnel.filter(r=>all||r.visits||r.inquiries).sort((a,b)=>b.valid-a.valid||b.inquiries-a.inquiries||b.visits-a.visits).map(r=>
+              <tr key={r.channel} className="border-t">
+                <th className="sticky left-0 bg-white p-2 text-left font-medium">{channelLabels[r.channel]||'历史来源缺失'}</th>
+                {[r.visits,r.inquiries,r.valid,percent(r.quality),r.eligible,percent(r.submissionRate),r.qualifiedVisits,percent(r.conversion)].map((v,i)=>
+                  <td key={i} className={i===7||i===2?'p-2 font-semibold text-emerald-800':'p-2'}>{v??'—'}</td>)}
+              </tr>)}</tbody>
+          </table></div>
+          {!data.funnel.some(r=>r.inquiries||r.visits)&&<p className="py-3 text-sm">本期暂无访问或询盘记录。</p>}
+          <div className="mt-4 space-y-1 text-xs leading-5 text-gray-600">
+            <p>询盘有效率 = 人工确认有效的询盘数 ÷ 未归档询盘数。新旧询盘都计入。</p>
+            <p>询盘转化率和有效转化率分别按提交过询盘、产生过有效询盘的访问数 ÷ 本期可核对访问数计算。同一访问只算一次。仅统计新版上线后带凭证且访问与询盘都在本期的记录。</p>
+            <p>“—”表示分母为零或数据不足。{gap>0 && <strong className="text-amber-800">有 {gap} 条有效询盘无法匹配本期访问，已保留在有效数中。</strong>}</p>
+          </div>
+        </> : <p>渠道统计暂不可用。</p>}
       </section>
       <p className="mb-6 text-sm text-gray-700">
         <a className="underline" target="_blank" rel="noopener noreferrer" href={reportUrl}>打开 MyZenBeads GA4 报表 · {propertyNumber} ↗</a>
@@ -119,7 +133,7 @@ export default function AdminAnalytics() {
 
       {activeTab === 'ga4' && ga4?.overview && (
         <>
-          {/* GA4 Metric cards */}
+          <p className="mb-3 text-xs leading-5 text-gray-600">已连接 GA4 · 近 {days} 天（{ga4.timezone}，含今天） · {new Date(ga4.asOf).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})} 读取（北京时间）。GA4 处理可能有延迟，站内统计使用 UTC 且覆盖范围不同。{ga4.limited?'部分数据可能受阈值或汇总限制。':''}</p>
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
             {[
               { label: '活跃用户', value: formatNumber(ga4.overview.totals.activeUsers), color: 'bg-blue-50 text-blue-700 border-blue-200' },
@@ -142,11 +156,10 @@ export default function AdminAnalytics() {
               <h3 className="text-sm font-bold text-gray-700 mb-3">每日活跃用户趋势</h3>
               <div className="flex items-end gap-[2px] h-32 overflow-x-auto">
                 {ga4.overview.dateSeries.map((d, i) => (
-                  <div key={i} className="flex-1 min-w-[8px] flex flex-col items-center group relative">
-                    <div className="w-full bg-chinese-red/20 rounded-t relative"
+                  <div key={i} className="flex-1 min-w-[8px] h-full justify-end flex flex-col items-center group relative">
+                    <div className="w-full bg-chinese-red/70 rounded-t relative" title={d.date+" · "+d.users+" 人 · "+d.sessions+" 次会话 · "+d.pageViews+" 次浏览"}
                       style={{ height: `${(d.users / maxUsers) * 100}%`, minHeight: d.users > 0 ? '4px' : '0' }}>
-                      <div className="w-full bg-chinese-red/60 rounded-t"
-                        style={{ height: `${Math.min(100, (d.users / maxUsers) * 100)}%` }} />
+
                     </div>
                     {/* Tooltip */}
                     <div className="absolute bottom-full mb-1 hidden group-hover:block bg-gray-900 text-white text-[10px]
@@ -159,37 +172,28 @@ export default function AdminAnalytics() {
             </div>
           )}
 
-          {/* Traffic sources + Top pages */}
+          <section className="mb-6 rounded-lg bg-white p-4 shadow">
+            <h3 className="font-semibold">GA4 来源、媒介与推广活动</h3>
+            <p className="my-2 text-xs text-gray-600">按会话量显示前 30 组。互动率为互动会话数占会话数的比例。</p>
+            {ga4.trafficSources.length ? <div className="max-h-80 overflow-auto"><table className="w-full whitespace-nowrap text-right text-sm">
+              <thead className="sticky top-0 bg-stone-50"><tr>{['来源 / 媒介','推广活动','会话','用户','浏览','互动率'].map(h=><th key={h} className="p-2 first:text-left">{h}</th>)}</tr></thead>
+              <tbody>{ga4.trafficSources.map((s,i)=><tr key={i} className="border-t">
+                {[s.source,s.campaign,s.sessions,s.users,s.pageViews,percent(s.sessions?s.engaged/s.sessions:null)].map((v,j)=><td className="p-2 first:text-left" key={j}>{v}</td>)}
+              </tr>)}</tbody>
+            </table></div> : <p className="py-2 text-sm">本期尚无来源数据。</p>}
+          </section>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
-            {/* Traffic sources */}
-            <div className="bg-white rounded-lg shadow p-4">
-              <h3 className="text-sm font-bold text-gray-700 mb-3">流量来源</h3>
-              {ga4.trafficSources?.length > 0 ? (
-                <div className="space-y-2">
-                  {ga4.trafficSources.map((s, i) => (
-                    <div key={i} className="flex items-center gap-3">
-                      <span className="text-xs text-gray-500 w-3 text-right">{i + 1}</span>
-                      <div className="flex-1">
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-xs text-gray-700 truncate max-w-[140px]">{s.source || '(direct)'}</span>
-                          <span className="text-xs text-gray-400">{formatNumber(s.users)}</span>
-                        </div>
-                        <div className="w-full bg-gray-100 rounded-full h-1.5">
-                          <div className="bg-chinese-red rounded-full h-1.5 transition-all"
-                            style={{ width: `${(s.users / maxSourceUsers) * 100}%` }} />
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <p className="text-gray-400 text-xs py-4 text-center">暂无流量来源数据</p>
-              )}
+            <div className="rounded-lg bg-white p-4 shadow">
+              <h3 className="mb-3 text-sm font-bold">GA4 联系与询盘事件</h3>
+              {ga4.events.length ? <div className="max-h-72 overflow-auto"><table className="w-full whitespace-nowrap text-right text-sm">
+                <thead><tr><th className="text-left">来源 / 媒介</th><th>联系点击</th><th>询盘保存</th></tr></thead>
+                <tbody>{ga4.events.map(r=><tr className="border-t" key={r.source}><td className="py-2 text-left">{r.source}</td><td>{r.clicks}</td><td>{r.leads}</td></tr>)}</tbody>
+              </table></div>:<p className="text-sm text-gray-600">本期尚无 GA4 联系点击或询盘保存事件。</p>}
+              {ga4.eventsLimited&&<p className="text-xs">仅显示事件数最高的 500 组。</p>}
             </div>
-
             {/* GA4 Top pages */}
             <div className="bg-white rounded-lg shadow p-4">
-              <h3 className="text-sm font-bold text-gray-700 mb-3">热门页面</h3>
+              <h3 className="text-sm font-bold text-gray-700 mb-3">热门页面 · 浏览次数</h3>
               {ga4.topPages?.length > 0 ? (
                 <div className="space-y-1 max-h-[300px] overflow-y-auto">
                   {ga4.topPages.map((p, i) => (
@@ -210,8 +214,12 @@ export default function AdminAnalytics() {
       {activeTab === 'ga4' && !ga4?.overview && (
         <div className="bg-white rounded-lg shadow p-8 text-center text-gray-400">
           {data.analyticsStatus==='missing-property' ? '当前报表配置与 MyZenBeads 媒体资源不匹配，已停止读取。' :
-            data.analyticsStatus==='missing-service-account' ? '后台尚未配置 Google 报表服务账号，请通过上方链接查看 GA4 报表。' :
+            data.analyticsStatus==='production-only' ? '仅在正式网站读取 GA4。' :
+            data.analyticsStatus==='identity-error' ? 'Google 短期身份验证失败，请检查生产环境身份池和服务账号绑定。' :
+            data.analyticsStatus==='permission-denied' ? 'GA4 拒绝读取，请检查服务账号在此媒体资源的查看权限及 Data API 是否启用。' :
+            data.analyticsStatus==='quota' ? 'GA4 报表配额暂时用尽，请稍后重试。' :
             '暂时无法读取 GA4 数据，请检查媒体资源和服务账号的查看权限。'}
+          <button className="mx-3 text-gray-700 underline" onClick={()=>loadData()}>重新读取</button>
         </div>
       )}
 

@@ -1,7 +1,7 @@
 'use client'
 
 import { trackSavedLead } from '@/lib/web-analytics'
-import { searchChannel, visitCounted } from '@/lib/search-visit'
+import { searchChannel, visitReceipt } from '@/lib/search-visit'
 
 import { traditional } from '@/lib/traditional'
 
@@ -44,7 +44,7 @@ export default function ProductInquiry({ kind, code, english, shape, language, s
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...values, channel: searchChannel(), counted: visitCounted(), kind, code, locale: language || (english ? 'en' : 'zh-Hant'), source }),
+        body: JSON.stringify({ ...values, channel: searchChannel(), visitReceipt: visitReceipt(), kind, code, locale: language || (english ? 'en' : 'zh-Hant'), source }),
       })
       if (!response.ok) throw new Error('Inquiry not saved')
       const result = await response.json()

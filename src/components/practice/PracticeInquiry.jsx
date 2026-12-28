@@ -1,7 +1,7 @@
 'use client'
 
 import { trackSavedLead } from '@/lib/web-analytics'
-import { searchChannel, visitCounted } from '@/lib/search-visit'
+import { searchChannel, visitReceipt } from '@/lib/search-visit'
 
 import { useState } from 'react'
 
@@ -29,7 +29,7 @@ export default function PracticeInquiry({ locale, subject, catalog, shippingItem
     event.preventDefault()
     if (status === 'sending') return
     setStatus('sending')
-    const fields = { ...Object.fromEntries(new FormData(event.currentTarget)), channel: searchChannel(), counted: visitCounted() }
+    const fields = { ...Object.fromEntries(new FormData(event.currentTarget)), channel: searchChannel(), visitReceipt: visitReceipt() }
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',

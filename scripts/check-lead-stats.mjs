@@ -17,7 +17,7 @@ globalThis.fetch = async (url,opts)=>{
   assert.equal(url,'/api/search-visit')
   assert(!JSON.stringify(opts).includes('private'))
   sent++
-  return {ok:true}
+  return {ok:true,json:async()=>({receipt:"opaque"})}
 }
 const v = await import(visitURL)
 await v.rememberSearchVisit()
@@ -25,6 +25,7 @@ await v.rememberSearchVisit()
 assert.equal(sent,1)
 assert.equal(v.searchChannel(),'google-referral')
 assert(v.visitCounted())
+assert.equal(v.visitReceipt(),"opaque")
 location.search='?gclid=abc'
 await v.rememberSearchVisit()
 assert.equal(v.searchChannel(),'google-ads')
@@ -35,9 +36,12 @@ assert.equal(sent,3)
 const now=Date.now()
 Date.now=()=>now+1800001
 assert(!v.visitCounted())
+assert.equal(v.visitReceipt(),null)
 const nowUtc=new Date('2026-12-28T01:15:00Z')
 globalThis.prisma = {
  siteSetting:{findMany:async q=>{
+   if(q.where.key.in&&!q.where.value)return [{key:'leadVisit:1',value:'2026-12-24:chatgpt.com:abc'},{key:'leadVisit:2',value:'2026-12-24:chatgpt.com:abc'}]
+   if(q.where.key.gte?.startsWith('tracked:'))return [{key:'tracked:2026-12-24:chatgpt.com',value:'4'}]
    if(q.where.value)return [{key:'qualified:2'},{key:'qualified:4'}]
    assert.deepEqual(q.where.key,{gte:'visit:2026-12-22:',lt:'visit:2026-12-29:'})
    return [{key:'visit:2026-12-24:chatgpt.com',value:'5'}]
@@ -55,12 +59,15 @@ globalThis.prisma = {
 const stats=await moduleFrom(readFileSync('src/lib/lead-stats.js','utf8').replace('./channels.mjs',chURL).split('\n').slice(1).join('\n'))
 const result=await stats.leadStats(7,[5],nowUtc)
 assert.deepEqual(result.inquiries,{total:4,unread:1,replied:1,valid:2,chatgpt:2,google:1})
-assert.deepEqual(result.funnel[0],{channel:'google-referral',visits:0,inquiries:1,valid:1,matchedValid:0})
-assert.deepEqual(result.funnel[1],{channel:'chatgpt.com',visits:5,inquiries:2,valid:1,matchedValid:1})
+assert.deepEqual(result.funnel[0],{channel:'google-referral',visits:0,inquiries:1,valid:1,matchedValid:0,eligible:0,converted:0,qualifiedVisits:0,quality:1,conversion:null,submissionRate:null})
+assert.deepEqual(result.funnel[1],{channel:'chatgpt.com',visits:5,inquiries:2,valid:1,matchedValid:1,eligible:4,converted:1,qualifiedVisits:1,quality:0.5,conversion:0.25,submissionRate:0.25})
 assert.deepEqual(result.period,{from:'2026-12-22',through:'2026-12-28'})
 prisma.siteSetting.findMany=async()=>{throw Error('Unavailable')}
+assert.equal(result.funnel.at(-1).channel,"untagged")
+assert.equal(result.funnel.reduce((n,r)=>n+r.inquiries,0),4)
 const missing=await stats.leadStats(7,[5],nowUtc)
 assert.equal(missing.inquiries.valid,null)
+assert.equal(missing.funnel[1].conversion,null)
 assert.equal(missing.funnel[0].visits,null)
 assert.equal(missing.funnel[0].inquiries,1)
 console.log('Passed attribution, expiry, UTC boundaries, missing counts and confirmed lead totals')

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { trackSavedLead } from '@/lib/web-analytics'
-import { searchChannel, visitCounted } from '@/lib/search-visit'
+import { searchChannel, visitReceipt } from '@/lib/search-visit'
 
 export default function RegionalInquiry({ language, item, minimum }) {
   const th = language === 'th'
@@ -16,7 +16,7 @@ export default function RegionalInquiry({ language, item, minimum }) {
     setState('sending')
     try {
       const res = await fetch('/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...fields, locale: language, kind: 'regional', item, channel: searchChannel(), counted: visitCounted() }) })
+        body: JSON.stringify({ ...fields, locale: language, kind: 'regional', item, channel: searchChannel(), visitReceipt: visitReceipt() }) })
       if (!res.ok) throw new Error()
       const result=await res.json()
       trackSavedLead(result,'regional')

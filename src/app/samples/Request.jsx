@@ -2,7 +2,7 @@
 import { useState } from 'react'
 import { styles, whatsapp } from '@/lib/sample-styles'
 import { trackSavedLead } from '@/lib/web-analytics'
-import { searchChannel, visitCounted } from '@/lib/search-visit'
+import { searchChannel, visitReceipt } from '@/lib/search-visit'
 
 const input='block mt-2 w-full rounded border border-stone-400 bg-white p-3 text-base'
 export default function Request({initial, wholesale, source = '/samples'}) {
@@ -21,7 +21,7 @@ export default function Request({initial, wholesale, source = '/samples'}) {
     setState('sending')
     try {
       const res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({...fields,source,intent,items,kind:'incense',locale:'en',channel:searchChannel(),counted:visitCounted()})})
+        body:JSON.stringify({...fields,source,intent,items,kind:'incense',locale:'en',channel:searchChannel(),visitReceipt:visitReceipt()})})
       const result=await res.json()
       if(!res.ok || !result.success) throw Error()
       trackSavedLead(result,'incense_'+intent)

@@ -48,15 +48,38 @@ export async function leadStats(days, archived, now = new Date()) {
       select:{id:true,isRead:true,repliedAt:true,message:true}
     })
   ])
-  const qualified = await qualification(leads.map(l=>l.id)).catch(()=>null)
+  const [qualified,tracked,associations] = await Promise.all([
+    qualification(leads.map(l=>l.id)).catch(()=>null),
+    prisma.siteSetting.findMany({
+      where:{key:{gte:'tracked:'+from+':',lt:'tracked:'+end.toISOString().slice(0,10)+':'}},
+      select:{key:true,value:true}
+    }).catch(()=>null),
+    prisma.siteSetting.findMany({
+      where:{key:{in:leads.map(l=>'leadVisit:'+l.id)}},select:{key:true,value:true}
+    }).catch(()=>null)
+  ])
+  const ids=new Map(associations?.map(r=>[r.key,r.value]))
   const valid = rows => qualified ? rows.filter(l=>qualified.has(l.id)).length : null
-  const funnel = channels.map(channel=>{
-    const visits = counts?.filter(c=>c.key.endsWith(':'+channel)).reduce((n,c)=>n+Number(c.value),0) ?? null
-    const prefix = 'Tagged visit: '+channel+'\n'
-    const tagged = leads.filter(l=>l.message.startsWith(prefix))
-    const counted = tagged.filter(l=>l.message.startsWith(prefix+'Visit counted\n'))
-    return {channel,visits,inquiries:tagged.length,valid:valid(tagged),matchedValid:valid(counted)}
-  })
+  const sum=(rows,channel)=>rows?.filter(c=>c.key.endsWith(':'+channel)).reduce((n,c)=>n+Number(c.value),0) ?? null
+  const ratio=(n,d)=>n!=null&&d>0&&n<=d?n/d:null
+  function metrics(channel,tagged){
+    const visits=sum(counts,channel)
+    const eligible=sum(tracked,channel)
+    const accepted=valid(tagged)
+    const matches=tagged.filter(l=>{
+      const [day,source,id]=ids.get('leadVisit:'+l.id)?.split(':')||[]
+      return id && source===channel && day>=from && day<=through
+    })
+    const unique=rows=>associations?new Set(rows.map(l=>ids.get('leadVisit:'+l.id))).size:null
+    const converted=unique(matches)
+    const qualifiedVisits=qualified?unique(matches.filter(l=>qualified.has(l.id))):null
+    return {channel,visits,inquiries:tagged.length,valid:accepted,eligible,converted,qualifiedVisits,
+      matchedValid:associations?valid(matches):null,quality:ratio(accepted,tagged.length),
+      submissionRate:ratio(converted,eligible),conversion:ratio(qualifiedVisits,eligible)}
+  }
+  const funnel=channels.map(channel=>metrics(channel,leads.filter(l=>l.message.startsWith('Tagged visit: '+channel+'\n'))))
+  const untagged=leads.filter(l=>!channels.some(c=>l.message.startsWith('Tagged visit: '+c+'\n')))
+  if(untagged.length)funnel.push({...metrics('untagged',untagged),visits:null,eligible:null})
   const inquiries = {
     total:leads.length, unread:leads.filter(l=>!l.isRead).length,
     replied:leads.filter(l=>l.repliedAt).length,valid:valid(leads),
