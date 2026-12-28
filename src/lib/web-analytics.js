@@ -113,7 +113,9 @@ export function trackPage(){
       tag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'})
       tag('js',new Date())
       tag('set',info)
-      tag('config',measurementId,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false})
+      // The Google tag owns the initial view. Do not also enqueue a manual
+      // page_view on first load. Context above includes only the cleaned URL.
+      tag('config',measurementId,{send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false})
       const script=document.createElement('script')
       script.async=true
       script.referrerPolicy='origin'
@@ -123,9 +125,9 @@ export function trackPage(){
     }else{
       if(!granted)tag('consent','update',{analytics_storage:'granted'})
       tag('set',info)
+      tag('event','page_view',{...info,send_to:measurementId})
     }
     granted=true
-    tag('event','page_view',{...info,send_to:measurementId})
     previous=info.page_location
     previousTitle=info.page_title
   }catch{ /* Analytics must never interfere with navigation or form submission. */ }
