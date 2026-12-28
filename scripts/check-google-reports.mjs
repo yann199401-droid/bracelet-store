@@ -43,3 +43,6 @@ assert.equal(formatRealtime({metricHeaders,rows:[row([],[1])]}),null)
 assert.equal(formatRealtime(null),null)
 assert.throws(()=>formatReports([{}]))
 console.log('Passed anonymous receipts, channel binding, expiry, period totals, bounce rate, events and empty reports')
+
+assert(verifiedVisit(issueVisit('outreach',new Date(),'de-incense'),'outreach').endsWith(':de-incense'))
+assert(verifiedVisit(issueVisit('outreach',new Date(),'private-data'),'outreach').endsWith(':other'))

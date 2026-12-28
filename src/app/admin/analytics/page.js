@@ -1,6 +1,7 @@
 'use client'
 
 import { reportUrl, propertyNumber } from '@/lib/analytics-config.mjs'
+import FocusChannels from './FocusChannels'
 import { channelLabels } from '@/lib/channels.mjs'
 import { useState, useEffect } from 'react'
 
@@ -88,6 +89,7 @@ export default function AdminAnalytics() {
         <a className="mr-5 underline" href="/admin/inquiries">查看询价</a>
         <a className="underline" href="https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Amyzenbeads.com">Google 排名和搜索词</a>
       </section>
+      <FocusChannels data={data}/>
       <section className="mb-6 rounded-lg bg-white p-5 text-gray-800 shadow">
         <div className="mb-4 flex flex-wrap justify-between gap-2">
           <h2 className="font-semibold">渠道与有效询盘 · 近 {days} 天</h2>

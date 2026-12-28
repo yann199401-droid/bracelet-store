@@ -1,5 +1,5 @@
 import prisma from '@/lib/prisma'
-import { channels } from './channels.mjs'
+import { channels, focusChannels, entryLabels } from './channels.mjs'
 
 // Only run for authenticated admin operations on installations missing SiteSetting.
 export async function withLeadSettings(operation) {
@@ -62,6 +62,7 @@ export async function leadStats(days, archived, now = new Date()) {
   const valid = rows => qualified ? rows.filter(l=>qualified.has(l.id)).length : null
   const sum=(rows,channel)=>rows?.filter(c=>c.key.endsWith(':'+channel)).reduce((n,c)=>n+Number(c.value),0) ?? null
   const ratio=(n,d)=>n!=null&&d>0&&n<=d?n/d:null
+  const entries=[]
   function metrics(channel,tagged){
     const visits=sum(counts,channel)
     const eligible=sum(tracked,channel)
@@ -73,6 +74,20 @@ export async function leadStats(days, archived, now = new Date()) {
     const unique=rows=>associations?new Set(rows.map(l=>ids.get('leadVisit:'+l.id))).size:null
     const converted=unique(matches)
     const qualifiedVisits=qualified?unique(matches.filter(l=>qualified.has(l.id))):null
+    if(focusChannels.includes(channel)&&tracked){
+      // A visit may yield several inquiries, including several qualified ones.
+      for(const entry of Object.keys(entryLabels)){
+        const eligibleForEntry=sum(tracked.filter(row=>{
+          const parts=row.key.split(':')
+          return (parts.length===4?parts[2]:'legacy')===entry
+        }),channel)
+        const group=matches.filter(l=>(ids.get('leadVisit:'+l.id).split(':')[3]||'legacy')===entry)
+        if(!eligibleForEntry && !group.length)continue
+        const successes=qualified?unique(group.filter(l=>qualified.has(l.id))):null
+        entries.push({channel,entry,eligible:eligibleForEntry,inquiries:associations?group.length:null,
+          valid:associations?valid(group):null,qualifiedVisits:successes,conversion:ratio(successes,eligibleForEntry)})
+      }
+    }
     return {channel,visits,inquiries:tagged.length,valid:accepted,eligible,converted,qualifiedVisits,
       matchedValid:associations?valid(matches):null,quality:ratio(accepted,tagged.length),
       submissionRate:ratio(converted,eligible),conversion:ratio(qualifiedVisits,eligible)}
@@ -86,5 +101,5 @@ export async function leadStats(days, archived, now = new Date()) {
     google:funnel.find(r=>r.channel==='google-referral').inquiries,
     chatgpt:funnel.find(r=>r.channel==='chatgpt.com').inquiries,
   }
-  return {inquiries,funnel,period:{from,through}}
+  return {inquiries,funnel,entries:tracked?entries:null,period:{from,through}}
 }

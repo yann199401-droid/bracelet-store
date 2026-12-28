@@ -57,12 +57,12 @@ function pageInfo(){
   const source=searchChannel()
   const sources={'google-referral':'google', 'google-ads':'google', 'meta-ads':'meta',
     facebook:'facebook',instagram:'instagram','chatgpt.com':'chatgpt.com',bing:'bing',
-    naver:'naver',yahoo:'yahoo',whatsapp:'whatsapp',email:'email',linkedin:'linkedin',
+    naver:'naver',yahoo:'yahoo',whatsapp:'whatsapp',email:'email',outreach:'outreach',linkedin:'linkedin',
     pinterest:'pinterest','ai-other':'ai','other-referral':'other'}
   const tagged=params.has('utm_source')||params.has('utm_medium')||source==='google-ads'
   if(tagged&&sources[source]) {
     const medium=(params.get('utm_medium')||'').toLowerCase()
-    const fallback=({'google-ads':'cpc','meta-ads':'paid_social',email:'email','google-referral':'organic'})[source]||'referral'
+    const fallback=({'google-ads':'cpc','meta-ads':'paid_social',email:'email',outreach:'email','google-referral':'organic'})[source]||'referral'
     page.searchParams.set('utm_source',sources[source])
     page.searchParams.set('utm_medium',['cpc','ppc','organic','social','paid_social','email','referral','display'].includes(medium)?medium:fallback)
     const campaign=params.get('utm_campaign')||''

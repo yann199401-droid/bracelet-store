@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-import {channelFrom} from '../src/lib/channels.mjs'
+import {channelFrom,entryPages,entryFor,promotionLink,focusChannels} from '../src/lib/channels.mjs'
 import {measurementId} from '../src/lib/analytics-config.mjs'
 const asModule = code=>'data:text/javascript,'+encodeURIComponent(code).replaceAll("'",'%27')
 const moduleFrom = code=>import(asModule(code))
@@ -13,9 +13,11 @@ globalThis.sessionStorage = {getItem:k=>storage.get(k),setItem:(k,v)=>storage.se
 globalThis.location = new URL('https://myzenbeads.com/en')
 globalThis.document = {referrer:'https://www.google.com/search?q=private'}
 let sent = 0
+let headers
 globalThis.fetch = async (url,opts)=>{
   assert.equal(url,'/api/search-visit')
   assert(!JSON.stringify(opts).includes('private'))
+  headers=opts.headers
   sent++
   return {ok:true,json:async()=>({receipt:"opaque"})}
 }
@@ -23,6 +25,7 @@ const v = await import(visitURL)
 await v.rememberSearchVisit()
 await v.rememberSearchVisit()
 assert.equal(sent,1)
+assert.equal(headers['X-Visit-Entry'],'home')
 assert.equal(v.searchChannel(),'google-referral')
 assert(v.visitCounted())
 assert.equal(v.visitReceipt(),"opaque")
@@ -62,6 +65,23 @@ assert.deepEqual(result.inquiries,{total:4,unread:1,replied:1,valid:2,chatgpt:2,
 assert.deepEqual(result.funnel[0],{channel:'google-referral',visits:0,inquiries:1,valid:1,matchedValid:0,eligible:0,converted:0,qualifiedVisits:0,quality:1,conversion:null,submissionRate:null})
 assert.deepEqual(result.funnel[1],{channel:'chatgpt.com',visits:5,inquiries:2,valid:1,matchedValid:1,eligible:4,converted:1,qualifiedVisits:1,quality:0.5,conversion:0.25,submissionRate:0.25})
 assert.deepEqual(result.period,{from:'2026-12-22',through:'2026-12-28'})
+assert.deepEqual(result.entries,[{channel:'chatgpt.com',entry:'legacy',eligible:4,inquiries:2,valid:1,qualifiedVisits:1,conversion:0.25}])
+const originalFind=prisma.siteSetting.findMany
+prisma.siteSetting.findMany=async q=>{
+  if(q.where.key.gte?.startsWith('tracked:'))return [
+    {key:'tracked:2026-12-24:incense-samples:chatgpt.com',value:'3'},
+    {key:'tracked:2026-12-24:incense-guide:chatgpt.com',value:'1'}
+  ]
+  if(q.where.key.in&&!q.where.value)return [1,2].map(id=>({key:'leadVisit:'+id,value:'2026-12-24:chatgpt.com:abc:incense-samples'}))
+  return originalFind(q)
+}
+const split=await stats.leadStats(7,[5],nowUtc)
+assert.equal(split.funnel[1].eligible,4)
+assert.equal(split.funnel[1].conversion,0.25)
+assert.equal(split.entries.length,2)
+assert.deepEqual(split.entries.find(e=>e.entry==='incense-samples'),
+  {channel:'chatgpt.com',entry:'incense-samples',eligible:3,inquiries:2,valid:1,qualifiedVisits:1,conversion:1/3})
+assert.equal(split.entries.find(e=>e.entry==='incense-guide').conversion,0)
 prisma.siteSetting.findMany=async()=>{throw Error('Unavailable')}
 assert.equal(result.funnel.at(-1).channel,"untagged")
 assert.equal(result.funnel.reduce((n,r)=>n+r.inquiries,0),4)
@@ -86,11 +106,40 @@ const cases=[
  ['', 'utm_source=ig','instagram'],
  ['', 'utm_source=linkedin','linkedin'],
  ['', 'utm_source=fb&utm_medium=paid_social','meta-ads'],
- ['', 'utm_source=outreach&utm_medium=email','email'],
+ ['', 'utm_source=outreach&utm_medium=email','outreach'],
+ ['https://mail.google.com/','', 'email'],
+ ['https://mail.yahoo.com/','', 'email'],
+ ['', 'utm_source=newsletter&utm_medium=email','email'],
+ ['https://l.facebook.com/','utm_source=outreach&utm_medium=email','outreach'],
+ ['https://www.google.com/','utm_source=chatgpt.com','chatgpt.com'],
+ ['https://chatgpt.com.evil.example/','','other-referral'],
  ['', 'utm_source=whatsapp','whatsapp'],
  ['', 'utm_source=pinterest','pinterest'],
 ]
 for(const [ref,q,c] of cases)assert.equal(channelFrom(new URLSearchParams(q),ref,location.origin),c)
+for(const [key,,path] of entryPages){
+  assert.equal(entryFor(path),key)
+  for(const channel of ['outreach','facebook']){
+    const url=new URL(promotionLink(key,channel))
+    assert.equal(url.pathname,path)
+    assert.equal(channelFrom(url.searchParams,'',location.origin),channel)
+  }
+}
+assert.equal(entryFor('/customer/private'),'other')
+assert.equal(promotionLink('incense-samples','chatgpt.com'),null)
+assert.equal(focusChannels.length,4)
+storage.clear()
+location.pathname='/samples'
+location.search='?utm_source=outreach&utm_medium=email&utm_campaign=mzb-incense-samples'
+await v.rememberSearchVisit('')
+assert.equal(v.searchChannel(),'outreach')
+assert.equal(headers['X-Visit-Entry'],'incense-samples')
+const initial=sent
+location.pathname='/en'
+location.search=''
+await v.rememberSearchVisit('')
+assert.equal(sent,initial)
+assert.equal(v.searchChannel(),'outreach')
 storage.clear()
 location.search='?email=private&utm_source=fb&utm_medium=social&utm_campaign=mzb-japan'
 await v.rememberSearchVisit()

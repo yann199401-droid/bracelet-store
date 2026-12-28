@@ -1,4 +1,4 @@
-import { channels, channelFrom } from './channels.mjs'
+import { channels, channelFrom, entryFor, focusChannels } from './channels.mjs'
 
 const key = 'mzb-search-visit-v2'
 const ttl = 30*60*1000
@@ -18,7 +18,9 @@ export async function rememberSearchVisit(referrer=document.referrer) {
     if(previous?.channel===channel)return
     const time=Date.now()
     sessionStorage.setItem(key,JSON.stringify({channel,time}))
-    const result=await fetch('/api/search-visit',{method:'POST',headers:{'X-Visit-Channel':channel},keepalive:true})
+    const headers={'X-Visit-Channel':channel}
+    if(focusChannels.includes(channel))headers['X-Visit-Entry']=entryFor(location.pathname)
+    const result=await fetch('/api/search-visit',{method:'POST',headers,keepalive:true})
     const receipt=result.ok && result.json ? (await result.json()).receipt : null
     const saved=current()
     if(result.ok && saved?.time===time && saved.channel===channel)
