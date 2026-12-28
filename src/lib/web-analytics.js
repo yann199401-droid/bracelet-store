@@ -6,6 +6,7 @@ export const consentKey='mzb-ga-consent-v1'
 const submitted=new Set()
 let enabled=false
 let configured=false
+let granted=false
 let previous=''
 let previousTitle=''
 const productionHost='myzenbeads.com'
@@ -34,7 +35,8 @@ export function setAnalyticsPermission(allow,save=false){
   if(!enabled) {
     previous=''
     previousTitle=''
-    if(configured)tag('consent','update',{analytics_storage:'denied'})
+    if(granted)tag('consent','update',{analytics_storage:'denied'})
+    granted=false
     if(save && !allow){
       for(const name of ['_ga','_ga_'+measurementId.slice(2)]){
         for(const suffix of ['', '; Domain='+productionHost])
@@ -105,11 +107,13 @@ export function trackPage(){
   try {
     const info=pageInfo()
     if(previous===info.page_location)return
-    const settings={...info,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false}
+    // Initialize once per document. A client-side navigation only changes
+    // the event context and must never initialize another page measurement.
     if(!configured){
       tag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'granted'})
       tag('js',new Date())
-      tag('config',measurementId,settings)
+      tag('set',info)
+      tag('config',measurementId,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false})
       const script=document.createElement('script')
       script.async=true
       script.referrerPolicy='origin'
@@ -117,9 +121,10 @@ export function trackPage(){
       document.head.appendChild(script)
       configured=true
     }else{
-      tag('consent','update',{analytics_storage:'granted'})
-      tag('config',measurementId,{...settings,update:true})
+      if(!granted)tag('consent','update',{analytics_storage:'granted'})
+      tag('set',info)
     }
+    granted=true
     tag('event','page_view',{...info,send_to:measurementId})
     previous=info.page_location
     previousTitle=info.page_title
