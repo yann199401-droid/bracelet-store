@@ -1,5 +1,7 @@
 'use client'
 
+import { reportUrl, propertyNumber } from '@/lib/analytics-config.mjs'
+import { channelLabels } from '@/lib/channels.mjs'
 import { useState, useEffect } from 'react'
 
 export default function AdminAnalytics() {
@@ -82,7 +84,7 @@ export default function AdminAnalytics() {
           {[['全部','total'],['未读','unread'],['已回复','replied'],['人工确认有效','valid'],['Google 引荐','google'],['ChatGPT 来源','chatgpt']].map(([label,key])=>
             <div key={key}><p className="text-sm text-gray-600">{label}</p><strong className="text-xl">{data.inquiries[key] ?? '—'}</strong></div>)}
         </div> : <p>询价统计暂不可用。</p>}
-        <p className="my-3 text-xs text-gray-600">{data.period && `${data.period.from} 至 ${data.period.through}（UTC，含今天），已排除归档。 `}来源按同一标签页内 30 分钟的引荐或标记统计，无法识别的访问不归入渠道。Google 引荐可能包含其他 Google 服务，不能直接换算成自然搜索转化率。</p>
+        <p className="my-3 text-xs text-gray-600">{data.period && `${data.period.from} 至 ${data.period.through}（UTC，含今天），已排除归档。 `}来源按同一标签页内 30 分钟的引荐或标记统计，无引荐信息的访问归入直接访问或来源未知。旧版无标签的询盘只计入总数。Google 引荐可能包含其他 Google 服务，不能直接换算成自然搜索转化率。</p>
         <a className="mr-5 underline" href="/admin/inquiries">查看询价</a>
         <a className="underline" href="https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Amyzenbeads.com">Google 排名和搜索词</a>
       </section>
@@ -91,10 +93,14 @@ export default function AdminAnalytics() {
         {data?.funnel ? <table className="w-full text-left text-sm">
           <thead><tr>{['渠道','访问','收到','人工确认有效','其中有访问计数标记','每百次访问的已匹配有效询盘'].map(h=><th className="p-2" key={h}>{h}</th>)}</tr></thead>
           <tbody>{data.funnel.map(r=><tr key={r.channel} className="border-t">
-            {[r.channel,r.visits??'—',r.inquiries,r.valid??'—',r.matchedValid??'—',r.visits&&r.matchedValid!=null?(100*r.matchedValid/r.visits).toFixed(2):'—'].map((v,i)=><td key={i} className="p-2">{v}</td>)}
+            {[channelLabels[r.channel]||r.channel,r.visits??'—',r.inquiries,r.valid??'—',r.matchedValid??'—',r.visits&&r.matchedValid!=null&&r.valid===r.matchedValid?(100*r.matchedValid/r.visits).toFixed(2):'—'].map((v,i)=><td key={i} className="p-2">{v}</td>)}
           </tr>)}</tbody></table> : <p>暂无渠道数据。</p>}
-        <p className="mt-4 text-xs leading-6">两张表按相同的 UTC 自然日和询盘收到时间统计。带渠道标签的询盘均计入收到和人工确认有效两列。只有带访问计数标记的有效询盘参与每百次访问计算。同一访问可提交多次，结果不代表独立客户转化率。</p>
+        <p className="mt-4 text-xs leading-6">两张表按相同的 UTC 自然日和询盘收到时间统计。带渠道标签的询盘均计入收到和人工确认有效两列。缺少访问数据或有效询盘未全部匹配时，不计算每百次访问的有效询盘数。同一访问可提交多次，结果不代表独立客户转化率。</p>
       </section>
+      <p className="mb-6 text-sm text-gray-700">
+        <a className="underline" target="_blank" rel="noopener noreferrer" href={reportUrl}>打开 MyZenBeads GA4 报表 · {propertyNumber} ↗</a>
+        <span className="mt-2 block">GA4 统计同意分析的访客。generate_lead 表示询盘已保存，contact_click 仅表示点击联系方式。人工确认有效以本站后台为准。</span>
+      </p>
       {/* Tab switcher */}
       <div className="flex gap-4 mb-6 border-b">
         <button onClick={() => setActiveTab('ga4')}
@@ -203,8 +209,8 @@ export default function AdminAnalytics() {
 
       {activeTab === 'ga4' && !ga4?.overview && (
         <div className="bg-white rounded-lg shadow p-8 text-center text-gray-400">
-          {data.analyticsStatus==='missing-property' ? '尚未配置有效的 GA4 媒体资源数字 ID。' :
-            data.analyticsStatus==='missing-service-account' ? '尚未配置 Google 报表服务账号。' :
+          {data.analyticsStatus==='missing-property' ? '当前报表配置与 MyZenBeads 媒体资源不匹配，已停止读取。' :
+            data.analyticsStatus==='missing-service-account' ? '后台尚未配置 Google 报表服务账号，请通过上方链接查看 GA4 报表。' :
             '暂时无法读取 GA4 数据，请检查媒体资源和服务账号的查看权限。'}
         </div>
       )}

@@ -1,3 +1,4 @@
+import { channels } from '@/lib/channels.mjs'
 import standardCatalog from '@/lib/standard-catalog.json'
 import { standardInquiry } from '@/lib/standard-inquiry.mjs'
 import { tradeCopy, tradePaths } from '@/lib/trade-locales'
@@ -131,9 +132,12 @@ export async function POST(request) {
       }))
     }
     const { receipt, ...message } = fields
-    if (body.counted === true && ['google-referral','chatgpt.com'].includes(body.channel)) message.message = 'Visit counted\n' + message.message
-    if (body.channel === 'google-referral') message.message = 'Tagged visit: google-referral\n' + message.message
-    if (body.channel === 'chatgpt.com') message.message = 'Tagged visit: chatgpt.com\n' + message.message
+    if (channels.includes(body.channel)) {
+      const counted = body.counted===true ? 'Visit counted\n' : ''
+      message.message = 'Tagged visit: '+body.channel+'\n'+counted+message.message
+    } else if (message.message.startsWith('Tagged visit:')) {
+      message.message = 'Message: '+message.message
+    }
     const record = await prisma.contactMessage.create({ data: { name, email, ...message }, select: { id: true } })
     if (body.kind === 'standard-lantern') {
       console.info('inquiry_saved', {kind:body.kind, locale:body.locale, sku:body.sku})

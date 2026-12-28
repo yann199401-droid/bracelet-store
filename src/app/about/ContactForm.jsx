@@ -1,5 +1,6 @@
 'use client'
 
+import { trackSavedLead } from '@/lib/web-analytics'
 import { searchChannel, visitCounted } from '@/lib/search-visit'
 
 import { useState } from 'react'
@@ -22,6 +23,7 @@ export default function AboutForm({ initialSubject = '' }) {
       })
       if (res.ok) {
         const result = await res.json()
+        trackSavedLead(result,'contact')
         setReference(result.reference)
         setStatus('success')
         setForm({ name: '', email: '', subject: '', message: '' })

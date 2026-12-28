@@ -1,4 +1,5 @@
 import prisma from '@/lib/prisma'
+import { channels } from './channels.mjs'
 
 // Only run for authenticated admin operations on installations missing SiteSetting.
 export async function withLeadSettings(operation) {
@@ -49,7 +50,7 @@ export async function leadStats(days, archived, now = new Date()) {
   ])
   const qualified = await qualification(leads.map(l=>l.id)).catch(()=>null)
   const valid = rows => qualified ? rows.filter(l=>qualified.has(l.id)).length : null
-  const funnel = ['google-referral','chatgpt.com'].map(channel=>{
+  const funnel = channels.map(channel=>{
     const visits = counts?.filter(c=>c.key.endsWith(':'+channel)).reduce((n,c)=>n+Number(c.value),0) ?? null
     const prefix = 'Tagged visit: '+channel+'\n'
     const tagged = leads.filter(l=>l.message.startsWith(prefix))
@@ -59,7 +60,8 @@ export async function leadStats(days, archived, now = new Date()) {
   const inquiries = {
     total:leads.length, unread:leads.filter(l=>!l.isRead).length,
     replied:leads.filter(l=>l.repliedAt).length,valid:valid(leads),
-    google:funnel[0].inquiries,chatgpt:funnel[1].inquiries,
+    google:funnel.find(r=>r.channel==='google-referral').inquiries,
+    chatgpt:funnel.find(r=>r.channel==='chatgpt.com').inquiries,
   }
   return {inquiries,funnel,period:{from,through}}
 }

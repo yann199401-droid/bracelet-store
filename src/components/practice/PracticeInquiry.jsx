@@ -1,5 +1,6 @@
 'use client'
 
+import { trackSavedLead } from '@/lib/web-analytics'
 import { searchChannel, visitCounted } from '@/lib/search-visit'
 
 import { useState } from 'react'
@@ -39,6 +40,7 @@ export default function PracticeInquiry({ locale, subject, catalog, shippingItem
       })
       if (!response.ok) throw new Error('Inquiry not saved')
       const result = await response.json()
+      trackSavedLead(result,shippingItems?'shipping':catalog?'catalog':'practice')
       setReference(result.reference)
       setStatus('sent')
     } catch {

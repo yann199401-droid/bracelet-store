@@ -59,7 +59,6 @@ export default function RootLayout({ children }) {
               <CartProvider>
                 <SidebarProvider>
                   <SiteGuard>
-                    <SearchVisit />
                     {regional ? <main>{children}</main> : <>
                     <Navbar language={getPageLanguage()} />
                     <ContentShell>
@@ -69,6 +68,7 @@ export default function RootLayout({ children }) {
                       <Footer language={getPageLanguage()} />
                     </ContentShell>
                     </>}
+                    <SearchVisit />
                   </SiteGuard>
                   {!regional && <BackToTop />}
                   {!regional && <ContactWidget language={getPageLanguage()} />}

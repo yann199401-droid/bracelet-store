@@ -1,6 +1,7 @@
 'use client'
 import { useState } from 'react'
 import { styles, whatsapp } from '@/lib/sample-styles'
+import { trackSavedLead } from '@/lib/web-analytics'
 import { searchChannel, visitCounted } from '@/lib/search-visit'
 
 const input = 'mt-1 block w-full min-w-0 rounded border border-stone-400 bg-white p-3 text-base'
@@ -25,6 +26,7 @@ export default function TradeRequest({lang,c,path}) {
           channel:searchChannel(),counted:visitCounted()})})
       const result = await response.json()
       if(!response.ok || !result.success) throw Error()
+      trackSavedLead(result,'incense_'+intent)
       setReference(result.reference)
     } catch { setStatus('failed') }
   }

@@ -1,3 +1,4 @@
+import { propertyNumber } from './analytics-config.mjs'
 import { BetaAnalyticsDataClient } from '@google-analytics/data'
 
 function getClient() {
@@ -16,8 +17,8 @@ function getClient() {
 }
 
 const propertyId = () => {
-  const id = process.env.GA4_PROPERTY_ID?.trim().replace(/^properties\//,'')
-  return /^\d+$/.test(id||'') ? 'properties/'+id : null
+  const id = (process.env.GA4_PROPERTY_ID||propertyNumber).trim().replace(/^properties\//,'')
+  return id===propertyNumber ? 'properties/'+id : null
 }
 
 export function ga4Status() {

@@ -1,6 +1,13 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
-const moduleFrom = code=>import('data:text/javascript,'+encodeURIComponent(code))
+import {channelFrom} from '../src/lib/channels.mjs'
+import {measurementId} from '../src/lib/analytics-config.mjs'
+const asModule = code=>'data:text/javascript,'+encodeURIComponent(code).replaceAll("'",'%27')
+const moduleFrom = code=>import(asModule(code))
+const chURL=new URL('../src/lib/channels.mjs',import.meta.url).href
+const visitURL=asModule(readFileSync('src/lib/search-visit.js','utf8').replace('./channels.mjs',chURL))
+const webURL=asModule(readFileSync('src/lib/web-analytics.js','utf8').replace('./search-visit',visitURL)
+  .replace('./analytics-config.mjs',new URL('../src/lib/analytics-config.mjs',import.meta.url).href))
 const storage = new Map()
 globalThis.sessionStorage = {getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)}
 globalThis.location = new URL('https://myzenbeads.com/en')
@@ -12,7 +19,7 @@ globalThis.fetch = async (url,opts)=>{
   sent++
   return {ok:true}
 }
-const v = await moduleFrom(readFileSync('src/lib/search-visit.js','utf8'))
+const v = await import(visitURL)
 await v.rememberSearchVisit()
 await v.rememberSearchVisit()
 assert.equal(sent,1)
@@ -20,11 +27,11 @@ assert.equal(v.searchChannel(),'google-referral')
 assert(v.visitCounted())
 location.search='?gclid=abc'
 await v.rememberSearchVisit()
-assert(!v.searchChannel())
+assert.equal(v.searchChannel(),'google-ads')
 location.search='?utm_source=chatgpt.com'
 await v.rememberSearchVisit()
 assert.equal(v.searchChannel(),'chatgpt.com')
-assert.equal(sent,2)
+assert.equal(sent,3)
 const now=Date.now()
 Date.now=()=>now+1800001
 assert(!v.visitCounted())
@@ -45,7 +52,7 @@ globalThis.prisma = {
    ]
  }}
 }
-const stats=await moduleFrom(readFileSync('src/lib/lead-stats.js','utf8').split('\n').slice(1).join('\n'))
+const stats=await moduleFrom(readFileSync('src/lib/lead-stats.js','utf8').replace('./channels.mjs',chURL).split('\n').slice(1).join('\n'))
 const result=await stats.leadStats(7,[5],nowUtc)
 assert.deepEqual(result.inquiries,{total:4,unread:1,replied:1,valid:2,chatgpt:2,google:1})
 assert.deepEqual(result.funnel[0],{channel:'google-referral',visits:0,inquiries:1,valid:1,matchedValid:0})
@@ -57,3 +64,76 @@ assert.equal(missing.inquiries.valid,null)
 assert.equal(missing.funnel[0].visits,null)
 assert.equal(missing.funnel[0].inquiries,1)
 console.log('Passed attribution, expiry, UTC boundaries, missing counts and confirmed lead totals')
+
+Date.now=()=>now
+const cases=[
+ ['https://l.facebook.com/out?private','', 'facebook'],
+ ['https://www.google.co.jp/search?q=private','', 'google-referral'],
+ ['https://google.com.example.org/','', 'other-referral'],
+ ['https://gemini.google.com/','', 'ai-other'],
+ ['https://chatgpt.com/c/private','', 'chatgpt.com'],
+ ['https://www.myzenbeads.com/','', ''],
+ ['https://m.search.naver.com/','', 'naver'],
+ ['https://www.bing.com/','', 'bing'],
+ ['https://search.yahoo.co.jp/','', 'yahoo'],
+ ['', 'utm_source=ig','instagram'],
+ ['', 'utm_source=linkedin','linkedin'],
+ ['', 'utm_source=fb&utm_medium=paid_social','meta-ads'],
+ ['', 'utm_source=outreach&utm_medium=email','email'],
+ ['', 'utm_source=whatsapp','whatsapp'],
+ ['', 'utm_source=pinterest','pinterest'],
+]
+for(const [ref,q,c] of cases)assert.equal(channelFrom(new URLSearchParams(q),ref,location.origin),c)
+storage.clear()
+location.search='?email=private&utm_source=fb&utm_medium=social&utm_campaign=mzb-japan'
+await v.rememberSearchVisit()
+assert.equal(v.searchChannel(),'facebook')
+const before=sent
+location.search=''
+await v.rememberSearchVisit('')
+assert.equal(sent,before)
+assert.equal(v.searchChannel(),'facebook')
+let scripts=[]
+globalThis.window={}
+globalThis.localStorage=sessionStorage
+document.head={appendChild:s=>scripts.push(s)}
+document.createElement=()=>({})
+document.title='MyZenBeads'
+const web=await import(webURL)
+web.setAnalyticsPermission(false,true)
+web.trackPage()
+assert.equal(scripts.length,0)
+location.search='?email=private&utm_source=fb&utm_medium=social&utm_campaign=mzb-japan'
+web.setAnalyticsPermission(true,true)
+web.trackPage()
+web.trackPage()
+assert.equal(scripts.length,1)
+assert(scripts[0].src.endsWith(measurementId))
+const events=name=>window.dataLayer.filter(a=>a[0]==='event'&&a[1]===name)
+assert.equal(events('page_view').length,1)
+assert(events('page_view')[0][2].page_location.includes('utm_source=facebook'))
+for(const data of [{success:false,reference:1},{success:true},{success:true,reference:0}])web.trackSavedLead(data,'regional')
+assert.equal(events('generate_lead').length,0)
+const saved={success:true,reference:123456789,email:'private',message:'private'}
+web.trackSavedLead(saved,'regional')
+web.trackSavedLead(saved,'regional')
+assert.equal(events('generate_lead').length,1)
+assert.equal(events('generate_lead')[0][2].inquiry_type,'regional')
+web.trackContact({isTrusted:true,target:{closest:()=>({hostname:'wa.me',href:'https://wa.me/private'})}})
+assert.equal(events('contact_click').length,1)
+location.pathname='/ja/guides/restaurant-lanterns'
+web.trackPage()
+assert.equal(events('page_view').length,2)
+assert.equal(events('page_view')[1][2].site_language,'ja')
+assert(!/private|123456789/.test(JSON.stringify(window.dataLayer)))
+location.pathname='/admin/inquiries'
+web.trackPage()
+web.trackSavedLead({success:true,reference:2},'admin')
+assert.equal(events('page_view').length,2)
+web.setAnalyticsPermission(false,true)
+location.pathname='/en'
+web.trackSavedLead({success:true,reference:3},'contact')
+assert.equal(events('generate_lead').length,1)
+assert.equal(web.consentChoice(),'no')
+assert.equal(window['ga-disable-'+measurementId],true)
+console.log('Passed consent, no PII, channel attribution, route exclusions, clicks and deduplicated saved leads')

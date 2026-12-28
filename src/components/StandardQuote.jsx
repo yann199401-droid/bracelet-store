@@ -2,6 +2,7 @@
 
 import { useState, useRef } from 'react'
 import Image from 'next/image'
+import { trackSavedLead } from '@/lib/web-analytics'
 import { searchChannel, visitCounted } from '@/lib/search-visit'
 import { standardDispatch, standardMinimum } from '@/lib/standard-lanterns.mjs'
 import { ownArtwork } from '@/lib/lantern-topics.mjs'
@@ -48,6 +49,7 @@ export default function StandardQuote({product,second,guide,lang,c,colors,name})
           pattern:design?.code||'',quantity:Number(quantity),channel:searchChannel(),counted:visitCounted()})})
       const data=await res.json()
       if(!res.ok||!data.success||!data.reference)throw Error()
+      trackSavedLead(data,'standard-lantern')
       setReference(data.reference)
     } catch {sending.current=false;setStatus('error')}
   }

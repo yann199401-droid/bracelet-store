@@ -1,5 +1,6 @@
 'use client'
 
+import { trackSavedLead } from '@/lib/web-analytics'
 import { searchChannel, visitCounted } from '@/lib/search-visit'
 
 import { traditional } from '@/lib/traditional'
@@ -47,6 +48,7 @@ export default function ProductInquiry({ kind, code, english, shape, language, s
       })
       if (!response.ok) throw new Error('Inquiry not saved')
       const result = await response.json()
+      trackSavedLead(result,kind)
       setReference(result.reference)
       setStatus('sent')
     } catch {
