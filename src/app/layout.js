@@ -51,7 +51,7 @@ export default function RootLayout({ children }) {
           '@type': 'Organization',
           '@id': siteUrl('/#organization'),
           name: 'MyZenBeads',
-          url: siteOrigin,
+          url: siteUrl('/en'),
         }} />
         <I18nProvider initialLocale={locale}>
           <ToastProvider>

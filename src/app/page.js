@@ -111,7 +111,7 @@ export default async function HomePage() {
               ? 'Lanterns for shopfronts and interiors, from bamboo prints to restaurant lettering.'
               : traditional('从竹影、梅枝到餐饮字样，为门店悬挂与室内陈列挑一盏灯。', language)}</p>
             <p className="mb-5 text-sm font-medium text-stone-700">
-              {en ? `MOQ ${LANTERN_MINIMUM_QUANTITY} pcs · Lead time ${LANTERN_LEAD_TIME} days` : (language === 'zh-Hant' ? `${LANTERN_MINIMUM_QUANTITY} 個起訂 · 交期 ${LANTERN_LEAD_TIME} 天` : `${LANTERN_MINIMUM_QUANTITY} 个起订 · 交期 ${LANTERN_LEAD_TIME} 天`)}
+              {en ? `Standard designs from 10 pcs · LN series from ${LANTERN_MINIMUM_QUANTITY} pcs` : (language === 'zh-Hant' ? `${LANTERN_MINIMUM_QUANTITY} 個起訂 · 交期 ${LANTERN_LEAD_TIME} 天` : `${LANTERN_MINIMUM_QUANTITY} 个起订 · 交期 ${LANTERN_LEAD_TIME} 天`)}
             </p>
             <Link href="/products/lanterns" className="timing-button">{en ? 'Choose a lantern and request a quote' : traditional('选款并询价', language)}</Link>
           </div>

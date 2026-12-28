@@ -15,7 +15,16 @@ function getClient() {
   })
 }
 
-const propertyId = () => process.env.GA4_PROPERTY_ID
+const propertyId = () => {
+  const id = process.env.GA4_PROPERTY_ID?.trim().replace(/^properties\//,'')
+  return /^\d+$/.test(id||'') ? 'properties/'+id : null
+}
+
+export function ga4Status() {
+  if (!propertyId()) return 'missing-property'
+  if (!process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL || !process.env.GOOGLE_PRIVATE_KEY) return 'missing-service-account'
+  return 'configured'
+}
 
 export async function getOverview(days = 28) {
   const client = getClient()
@@ -26,7 +35,7 @@ export async function getOverview(days = 28) {
 
   const today = new Date()
   const startDate = new Date(today)
-  startDate.setDate(startDate.getDate() - days)
+  startDate.setDate(startDate.getDate() - days + 1)
   const yesterday = new Date(today)
   yesterday.setDate(yesterday.getDate() - 1)
 
@@ -45,7 +54,7 @@ export async function getOverview(days = 28) {
     ],
     dimensions: [{ name: 'date' }],
     orderBy: [{ dimension: { dimensionName: 'date' }, desc: false }],
-    limit: days + 1,
+    limit: days,
   })
 
   const rows = response.rows || []
@@ -95,7 +104,7 @@ export async function getTrafficSources(days = 28) {
 
   const today = new Date()
   const startDate = new Date(today)
-  startDate.setDate(startDate.getDate() - days)
+  startDate.setDate(startDate.getDate() - days + 1)
 
   const fmt = (d) => d.toISOString().split('T')[0]
 
@@ -124,7 +133,7 @@ export async function getTopPages(days = 28) {
 
   const today = new Date()
   const startDate = new Date(today)
-  startDate.setDate(startDate.getDate() - days)
+  startDate.setDate(startDate.getDate() - days + 1)
 
   const fmt = (d) => d.toISOString().split('T')[0]
 

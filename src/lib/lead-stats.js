@@ -27,18 +27,39 @@ export async function archivedIds() {
   return rows.map(row => Number(row.key.slice(9))).filter(Number.isSafeInteger)
 }
 
-export async function leadStats(days, archived) {
-  const start = new Date()
+// Visit counters are stored by UTC day. Use one boundary and one set of leads
+// for both panels. Older channel-tagged inquiries may have no visit receipt.
+export async function leadStats(days, archived, now = new Date()) {
+  const start = new Date(now)
   start.setUTCHours(0,0,0,0)
   start.setUTCDate(start.getUTCDate()-days+1)
+  const from = start.toISOString().slice(0,10)
+  const through = now.toISOString().slice(0,10)
+  const end = new Date(start)
+  end.setUTCDate(end.getUTCDate()+days)
   const [counts,leads] = await Promise.all([
-    prisma.siteSetting.findMany({where:{key:{startsWith:'visit:',gte:'visit:'+start.toISOString().slice(0,10)}},select:{key:true,value:true}}),
-    prisma.contactMessage.findMany({where:{id:{notIn:archived},createdAt:{gte:start},message:{startsWith:'Tagged visit: '}},select:{id:true,message:true}})
+    prisma.siteSetting.findMany({
+      where:{key:{gte:'visit:'+from+':',lt:'visit:'+end.toISOString().slice(0,10)+':'}},
+      select:{key:true,value:true}
+    }).catch(()=>null),
+    prisma.contactMessage.findMany({
+      where:{id:{notIn:archived},createdAt:{gte:start,lte:now}},
+      select:{id:true,isRead:true,repliedAt:true,message:true}
+    })
   ])
-  const qualified = await qualification(leads.map(l=>l.id))
-  return ['google-referral','chatgpt.com'].map(channel=>{
-    const visits = counts.filter(c=>c.key.endsWith(':'+channel)).reduce((n,c)=>n+Number(c.value),0)
-    const tagged = leads.filter(l=>l.message.startsWith('Tagged visit: '+channel+'\nVisit counted\n'))
-    return {channel, visits, inquiries:tagged.length, valid:tagged.filter(l=>qualified.has(l.id)).length}
+  const qualified = await qualification(leads.map(l=>l.id)).catch(()=>null)
+  const valid = rows => qualified ? rows.filter(l=>qualified.has(l.id)).length : null
+  const funnel = ['google-referral','chatgpt.com'].map(channel=>{
+    const visits = counts?.filter(c=>c.key.endsWith(':'+channel)).reduce((n,c)=>n+Number(c.value),0) ?? null
+    const prefix = 'Tagged visit: '+channel+'\n'
+    const tagged = leads.filter(l=>l.message.startsWith(prefix))
+    const counted = tagged.filter(l=>l.message.startsWith(prefix+'Visit counted\n'))
+    return {channel,visits,inquiries:tagged.length,valid:valid(tagged),matchedValid:valid(counted)}
   })
+  const inquiries = {
+    total:leads.length, unread:leads.filter(l=>!l.isRead).length,
+    replied:leads.filter(l=>l.repliedAt).length,valid:valid(leads),
+    google:funnel[0].inquiries,chatgpt:funnel[1].inquiries,
+  }
+  return {inquiries,funnel,period:{from,through}}
 }

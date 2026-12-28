@@ -43,11 +43,12 @@ export const buyingGuides = [
   {
     slug: 'beads',
     topic: 'Prayer beads and bracelets',
-    title: 'How many beads are in a mala bracelet? A guide to fit',
-    summary: 'Know which measurements matter for a bracelet and what to check when choosing prayer beads for recitation.',
+    title: 'How to Measure Bead Size and Count Mala Beads',
+    summary: 'Measure round beads with a ruler, compare 6, 8 and 10 mm sizes, and check how a 27-bead wrist mala works for 108 recitations.',
     collection: '/en/collections/timing',
     existing: [['Daily practice: choosing prayer beads and bracelets', '/en/practice'], ['Bracelet fit and care', '/guide']],
     sections: [
+      ['How to measure beads with a ruler', 'Line up five loose, matching round beads so their edges touch. Measure the full row in millimeters and divide by five. If the row spans 40 mm, each bead measures about 8 mm across. For a knotted bracelet, measure a single bead at its widest point.'],
       ['Measure your wrist where the bracelet will sit', 'Wrap a soft tape around your wrist without pulling tight. Give us the measured circumference and say whether you prefer a close or loose fit. The size of the individual beads can also affect how the strand sits.'],
       ['Read bead diameter and count separately', 'A measurement such as 10 mm describes one bead. Bead count is the number of beads on the strand. Check both if you are comparing two bracelets or choosing one as a gift.'],
       ['How many beads are in a mala bracelet?', 'A wrist mala can have 27 counting beads. Four rounds of 27 give you 108 recitations. Other bracelets vary with wrist size, bead diameter and the way the strand is tied. Ask for the number of counting beads separately from any markers or decorative beads.'],

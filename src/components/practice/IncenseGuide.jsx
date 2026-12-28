@@ -19,8 +19,8 @@ const copy = {
     ],
   },
   en: {
-    title: 'Best incense holder materials for stick incense',
-    description: 'Choose a brass insert for upright sticks, a walnut holder for angled sticks or a stainless steel tray to catch ash. Check the fit before you buy.',
+    title: 'Best Incense Holder for Sticks | Brass vs. Wood',
+    description: 'Compare a 2.2 mm brass holder with a walnut ash catcher. Measure your incense stick and use the tray calculator to check where the ash will fall.',
     sections: [
       ['Measure the end that goes into the holder', 'For bamboo-core incense, measure the exposed core. For coreless incense, measure the stick itself. Include this measurement in your inquiry so the hole diameter and depth can be checked.'],
       ['Check where the ash will fall', 'Set an unlit stick in the intended position and check whether the burning section sits above the tray. With a round multi-hole holder, check fit in each hole and whether a separate ash tray is needed.'],
@@ -66,6 +66,12 @@ export default function IncenseGuide({ lang }) {
         </nav>
         <h1 className="text-4xl leading-tight sm:text-5xl">{title}</h1>
         <p className="mt-5 max-w-2xl leading-loose text-stone-700">{description}</p>
+        {lang==='en' && <section className="my-6 rounded-xl bg-[#e9eadf] p-5">
+          <h2 className="text-xl">Will a 17 cm tray catch the ash?</h2>
+          <p className="my-3 leading-7">With the holder in the center, the rim is 8.5 cm away. If the tip of an unlit stick reaches 9 cm horizontally, it extends 0.5 cm past the edge. Try a wider tray or a steeper angle.</p>
+          <Link className="timing-link block" href="/blog/topics/incense#planner">Check your stick against 12, 14 and 17 cm trays →</Link>
+          <Link className="timing-link mt-4 block" href="/samples">Request incense holder samples for your shop →</Link>
+        </section>}
         {lang !== 'th' && <section className="timing-card mt-6 p-5">
           <h2 className="text-2xl">{lang === 'en' ? 'Which material works best for an incense holder?' : '黃銅、胡桃木和不鏽鋼怎麼選？'}</h2>
           <p className="my-3 leading-8">{lang === 'en'

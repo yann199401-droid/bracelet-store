@@ -48,6 +48,16 @@ export default function BuyingGuidePage({ params }) {
         <Link href={`/blog/topics/${guide.slug}`} className="timing-link text-sm">{guide.topic} guides</Link>
         <h1 className="mt-4 text-4xl leading-tight sm:text-5xl">{guide.title}</h1>
         <p className="mt-4 text-lg text-stone-700">{guide.summary}</p>
+        {guide.slug==='beads' && <section className="timing-card my-6 p-5">
+          <h2 className="text-2xl">Bead size chart for a ruler</h2>
+          <p className="my-3 leading-7">Use five evenly sized round beads with no gaps or spacers. A row of beads measures differently from the inside of a finished bracelet.</p>
+          <table className="w-full text-left">
+            <thead><tr><th>Five beads in a row</th><th>One bead across</th></tr></thead>
+            <tbody>{[6,8,10,12].map(mm=><tr key={mm} className="border-t border-stone-200"><td className="py-2">{5*mm} mm</td><td>{mm} mm</td></tr>)}</tbody>
+          </table>
+          <Link className="timing-link mt-4 block" href="/guide#bead-diameter">See where to place the ruler →</Link>
+          <Link className="timing-link mt-3 block" href="/en/collections/timing">Compare bracelet sizes and ask about wrist fit →</Link>
+        </section>}
         {['incense', 'restaurant-lanterns'].includes(guide.slug) && (
           <Link className="timing-link mt-4 inline-block" href={`/blog/topics/${guide.slug}#planner`}>
             {guide.slug === 'incense' ? 'Check your stick against three tray sizes' : 'Calculate how many lanterns fit your storefront'} →

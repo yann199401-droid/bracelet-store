@@ -1,3 +1,6 @@
+import { siteUrl } from '@/lib/seo'
+import StructuredData from '@/components/ui/StructuredData'
+import { GuideLinks } from '@/components/LanternGuide'
 import { studies } from '@/lib/buyer-pages'
 import { fieldNotes, notePath } from '@/lib/field-notes'
 import Link from 'next/link'
@@ -10,8 +13,8 @@ export const dynamic = 'force-dynamic'
 export function generateMetadata({ searchParams }) {
   const page = Math.max(1, parseInt(searchParams?.page, 10) || 1)
   return {
-    title: 'Buying Guides and Journal',
-    description: 'Practical buying guides for incense holders, singing bowls, prayer beads, bracelets and restaurant lanterns.',
+    title: 'Bead Sizes, Incense Holders & Lantern Buying Guides',
+    description: 'Measure beads, check an incense tray, compare singing bowls or plan a row of lanterns. Use two calculators and see worked examples before ordering.',
     alternates: { canonical: page > 1 ? `/blog?page=${page}` : '/blog' },
   }
 }
@@ -43,7 +46,20 @@ export default async function BlogPage({ searchParams }) {
   return (
     <div className="timing-page">
       <div className="timing-shell py-12">
-      <h1 className="timing-heading">Buying Guides and Journal</h1>
+      <h1 className="timing-heading">Buying guides and sizing tools</h1>
+      {page===1 && <>
+        <StructuredData data={{'@context':'https://schema.org','@type':'CollectionPage',url:siteUrl('/blog'),
+          name:'Buying guides and sizing tools',mainEntity:{'@type':'ItemList',itemListElement:buyingGuides.map((g,i)=>({
+            '@type':'ListItem',name:g.title,position:i+1,url:siteUrl(buyingGuidePath(g.slug))
+          }))}}}/>
+        <p className="max-w-2xl leading-7">Start with the space you have. Check a tray against the reach of your incense stick or work out how many lanterns fit across a window.</p>
+        <nav className="my-5 grid gap-4 sm:grid-cols-2" aria-label="Sizing tools">
+          <Link href="/blog/topics/incense#planner" className="timing-card p-5">Check incense tray size →</Link>
+          <Link href="/blog/topics/restaurant-lanterns#planner" className="timing-card p-5">Calculate lantern spacing →</Link>
+        </nav>
+        <GuideLinks lang="en"/>
+        <Link className="timing-link" href="/wholesale">Compare wholesale minimums and request a quote →</Link>
+      </>}
       <section className="my-8"><h2 className="text-2xl">Measurement guides</h2>
         {Object.entries(studies).map(([key,s])=><Link key={key} className="timing-link mt-4 block" href={'/blog/measurements/'+key}>{s.title}</Link>)}
       </section>

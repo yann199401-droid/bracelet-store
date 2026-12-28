@@ -1,3 +1,4 @@
+import { GuideLinks } from '@/components/LanternGuide'
 import { buyers } from '@/lib/buyer-pages'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -8,7 +9,7 @@ import { newCollections } from '@/lib/new-collections'
 
 export const metadata = {
   title: 'Wholesale Lanterns & Buddhist Supplies',
-  description: 'Plan a restaurant or shop display. Compare lantern dimensions and request a quote for 200 or more pieces. Ask about smaller goods by style.',
+  description: 'Source lanterns, incense holders, beads and singing bowls. Compare standard lanterns from 10 pieces with LN designs from 200 and request a wholesale quote.',
   alternates: { canonical: '/wholesale' },
   openGraph: { images: [lanterns[0].image] },
 }
@@ -16,6 +17,8 @@ export const metadata = {
 export default function Wholesale() {
   return <div className="timing-page">
     <div className="timing-shell py-12">
+      <h1 className="timing-heading">Wholesale lanterns and Buddhist supplies</h1>
+      <p className="mb-5 max-w-3xl leading-7">For a quote, include the design code, quantities by size and delivery country. Check the <Link href="/blog" className="timing-link">buying guides and sizing tools</Link> before choosing a model.</p>
       <div className="timing-card mb-6 flex flex-wrap items-center justify-between gap-4 p-5">
         <Link className="timing-button" href="/wholesale/incense-holders">Wholesale incense holders &amp; ash catchers</Link>
         <Link className="timing-link" href="/samples">Request incense holder samples</Link>
@@ -28,13 +31,19 @@ export default function Wholesale() {
       <nav aria-label="Wholesale by setting" className="mb-9 grid gap-3 sm:grid-cols-2">
         {Object.entries(buyers).map(([key,b])=><Link key={key} className="timing-card p-4 hover:underline" href={'/wholesale/'+key}>{b.title} →</Link>)}
       </nav>
+      <section className="mb-8 rounded-xl bg-[#e9eadf] p-6">
+        <h2 className="text-2xl">Standard lanterns from 10 pieces</h2>
+        <p className="my-3 leading-7">Allow 20–25 days before dispatch for 10–200 standard lanterns, plus transit time. For larger quantities or custom artwork, ask us to confirm the schedule.</p>
+        <Link className="timing-link" href="/products/lanterns/standard">Browse sizes, colours and printed designs →</Link>
+        <GuideLinks lang="en"/>
+      </section>
       <section className="grid items-center gap-8 md:grid-cols-2">
         <div>
           <p className="timing-kicker">Wholesale · Restaurants and retailers</p>
-          <h1 className="my-5 text-4xl md:text-5xl">Wholesale lanterns for restaurants and shops</h1>
+          <h2 className="my-5 text-3xl">LN series for restaurants and shops</h2>
           <p className="text-lg">{LANTERN_MINIMUM_QUANTITY} pieces minimum · {LANTERN_LEAD_TIME} days lead time</p>
           <p className="my-5 leading-7">Choose a design below, then enter your quantity and destination. Include any artwork or packaging requirements for review. We’ll confirm availability, shipping options and pricing by email.</p>
-          <a className="timing-button" href="#design">Request a lantern quote</a>
+          <a className="timing-button" href="#design">Request an LN series quote</a>
           <Link className="timing-link mt-5 block" href="/wholesale/practice-supplies">Buying beads, incense holders or singing bowls?</Link>
           <Link className="timing-link mt-4 block" href="/products/lanterns/bulk-order-sheet">Share the order sheet with your team</Link>
         </div>

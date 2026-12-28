@@ -35,7 +35,9 @@ function pageInfo(params) {
   const detailText = detail && (detail.sku
     ? detail.name + ' (' + detail.sku + ') ' + category.text + (round ? (ja ? ' 丸提灯の寸法はお問い合わせください。' : ' 원형 장식등의 치수는 문의해 주세요.') : '')
     : detail.name + (ja ? '。' : ' · ') + detail.note)
-  const description = detailText || (topic && guide[1][1]) || category?.text || (contact
+  const description = ja && topic?.group==='restaurant-lanterns'
+    ? '店舗用の長提灯を直径15〜40cm、高さ26〜80cmの6サイズで比較。幅160cmの軒先に何個並ぶか、丸提灯との高さの違い、吊り具の採寸方法もご紹介します。'
+    : detailText || (topic && guide[1][1]) || category?.text || (contact
     ? (ja ? '価格や在庫、配送についてのご質問は、こちらからお寄せください。' : '가격과 재고, 배송에 관해 궁금한 점을 남겨 주세요.')
     : (ja ? '静かに座る時間に、日々の装いに。手首に合うブレスレットや、お香を楽しむための道具をお選びください。' : '가만히 앉아 마음을 가다듬는 시간, 손목에 팔찌를 두르는 아침. 일상에 어울리는 물건을 골라 보세요.'))
   const list = items.filter(i => i.group === category?.group)
@@ -111,6 +113,32 @@ function RegionalDetail({ list, lang, detail, category, guide, ja, root, go, tit
       <StructuredData data={{ '@context':'https://schema.org', '@type':'Article', headline:title, inLanguage:ja?'ja':'ko',
         mainEntityOfPage:url, articleBody:guide.slice(1).flat().join(' '), publisher:{ '@id':siteUrl('/#organization') } }}/>
       <h1 className="timing-heading">{title}</h1>
+      {ja && category.group==='restaurant-lanterns' && <>
+        <p className="mb-4 leading-8">{description}</p>
+        <section id="sizes" className="timing-card mb-6 scroll-mt-24 p-5">
+          <h2 className="text-xl">LNシリーズの長提灯｜サイズ早見表</h2>
+          <SizeTable ja lantern/>
+          <p className="leading-7">表の番号は型番です。設置場所に合うかどうかは、直径と高さをセンチ単位で比べてください。吊り金具や房を含めた全長は品番ごとにご確認ください。</p>
+          <Link className="timing-link mt-4 inline-block" href="/ja/products/lanterns">LNシリーズの柄と品番を見る →</Link>
+        </section>
+        <section className="mb-6">
+          <h2 className="mb-3 text-2xl">同じ直径25cmでも、高さはどう違う？</h2>
+          <p className="leading-8">LNシリーズの10番は高さ45cmです。定番のレトロ柄は、長提灯が高さ50cm、丸提灯が高さ25cm。窓枠の下など、高さが限られる場所では丸提灯も候補になります。</p>
+          <Link className="timing-link my-3 block" href="/ja/products/lanterns/standard/guides/izakaya-vintage-lanterns-wholesale">レトロ柄の長提灯と丸提灯を比較して見積もりを依頼する →</Link>
+          <Link className="timing-link block" href="/ja/products/lanterns/standard/guides/custom-kamon-lanterns">家紋入りの長提灯（直径25cm・高さ50cm）の別注相談 →</Link>
+        </section>
+        <section className="mb-5 rounded-xl bg-[#e9eadf] p-5">
+          <h2 className="text-xl">幅160cmの軒先に何個並ぶ？</h2>
+          <p className="my-3 leading-7">左右に15cmずつ余白を取り、提灯の間を10cm空けた場合の目安です。</p>
+          <table className="w-full text-left"><thead><tr><th>直径</th><th>個数</th><th>左右の余白を含む必要幅</th></tr></thead>
+            <tbody>{LONG_LANTERN_SIZES.map(({diameter})=>{
+              const count=Math.floor((160-30+10)/(diameter+10))
+              return <tr key={diameter} className="border-t border-stone-300"><th scope="row" className="py-2">{diameter}cm</th><td>{count}個</td><td>{count*diameter+(count-1)*10+30}cm</td></tr>
+            })}</tbody>
+          </table>
+          <Link className="timing-link mt-4 inline-block" href="/blog/topics/restaurant-lanterns#planner">別の幅や間隔で計算する（英語）→</Link>
+        </section>
+      </>}
       {guide.slice(1).map(([heading,body]) => <section className="border-t border-stone-300 py-6" key={heading}>
         <h2 className="mb-3 text-2xl">{heading}</h2><p className="leading-8">{body}</p>
       </section>)}

@@ -8,19 +8,23 @@ export default function AdminAnalytics() {
   const [days, setDays] = useState(28)
   const [activeTab, setActiveTab] = useState('sc')
 
-  const loadData = () => {
+  const loadData = (signal) => {
     setLoading(true)
-    fetch(`/api/admin/analytics?days=${days}`)
+    fetch(`/api/admin/analytics?days=${days}`,{signal})
       .then(r => {
         if (!r.ok) throw new Error()
         return r.json()
       })
       .then(setData)
-      .catch(() => setData(null))
-      .finally(() => setLoading(false))
+      .catch(() => { if (!signal?.aborted) setData(null) })
+      .finally(() => { if (!signal?.aborted) setLoading(false) })
   }
 
-  useEffect(() => { loadData() }, [days])
+  useEffect(() => {
+    const controller = new AbortController()
+    loadData(controller.signal)
+    return () => controller.abort()
+  }, [days])
 
   const maxUsers = data?.ga4?.overview?.dateSeries
     ? Math.max(...data.ga4.overview.dateSeries.map(d => d.users), 1)
@@ -52,7 +56,7 @@ export default function AdminAnalytics() {
     return <div className="text-gray-500 py-12 text-center">加载数据中...</div>
   }
 
-  if (!data) return <button onClick={loadData}>无法读取后台数据，点击重试</button>
+  if (!data) return <button onClick={() => loadData()}>无法读取后台数据，点击重试</button>
   const ga4 = data?.ga4
   const sc = data?.searchConsole
 
@@ -74,22 +78,22 @@ export default function AdminAnalytics() {
 
       <section className="mb-6 rounded-lg bg-white p-5 text-gray-800 shadow">
         <h2 className="mb-4 font-semibold">近 {days} 天收到的询价与留言</h2>
-        {data?.inquiries ? <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
-          {[['全部','total'],['未读','unread'],['已回复','replied'],['Google 引荐','google'],['ChatGPT 来源','chatgpt']].map(([label,key])=>
-            <div key={key}><p className="text-sm text-gray-600">{label}</p><strong className="text-xl">{data.inquiries[key]}</strong></div>)}
+        {data?.inquiries ? <div className="grid grid-cols-2 gap-4 sm:grid-cols-6">
+          {[['全部','total'],['未读','unread'],['已回复','replied'],['人工确认有效','valid'],['Google 引荐','google'],['ChatGPT 来源','chatgpt']].map(([label,key])=>
+            <div key={key}><p className="text-sm text-gray-600">{label}</p><strong className="text-xl">{data.inquiries[key] ?? '—'}</strong></div>)}
         </div> : <p>询价统计暂不可用。</p>}
-        <p className="my-3 text-xs text-gray-600">来源按同一标签页内 30 分钟的引荐或标记统计，无法识别的访问不归入渠道。Google 引荐可能包含其他 Google 服务，不能直接换算成自然搜索转化率。</p>
+        <p className="my-3 text-xs text-gray-600">{data.period && `${data.period.from} 至 ${data.period.through}（UTC，含今天），已排除归档。 `}来源按同一标签页内 30 分钟的引荐或标记统计，无法识别的访问不归入渠道。Google 引荐可能包含其他 Google 服务，不能直接换算成自然搜索转化率。</p>
         <a className="mr-5 underline" href="/admin/inquiries">查看询价</a>
         <a className="underline" href="https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Amyzenbeads.com">Google 排名和搜索词</a>
       </section>
       <section className="mb-6 overflow-x-auto rounded-lg bg-white p-5 text-gray-800 shadow">
         <h2 className="mb-4 font-semibold">引荐访问与有效询盘 · 近 {days} 天</h2>
         {data?.funnel ? <table className="w-full text-left text-sm">
-          <thead><tr>{['渠道','访问','收到','人工确认有效','每百次访问有效询盘'].map(h=><th className="p-2" key={h}>{h}</th>)}</tr></thead>
+          <thead><tr>{['渠道','访问','收到','人工确认有效','其中有访问计数标记','每百次访问的已匹配有效询盘'].map(h=><th className="p-2" key={h}>{h}</th>)}</tr></thead>
           <tbody>{data.funnel.map(r=><tr key={r.channel} className="border-t">
-            {[r.channel,r.visits,r.inquiries,r.valid,r.visits?(100*r.valid/r.visits).toFixed(2):'—'].map((v,i)=><td key={i} className="p-2">{v}</td>)}
+            {[r.channel,r.visits??'—',r.inquiries,r.valid??'—',r.matchedValid??'—',r.visits&&r.matchedValid!=null?(100*r.matchedValid/r.visits).toFixed(2):'—'].map((v,i)=><td key={i} className="p-2">{v}</td>)}
           </tr>)}</tbody></table> : <p>暂无渠道数据。</p>}
-        <p className="mt-4 text-xs leading-6">按 UTC 自然日统计上线后成功计数的引荐，同一标签页同渠道 30 分钟内计一次。询盘按收到日期统计，可重复提交。请在询盘管理中核实采购意向后标为有效。此处为每百次访问的询盘数，不代表独立客户转化率。</p>
+        <p className="mt-4 text-xs leading-6">两张表按相同的 UTC 自然日和询盘收到时间统计。带渠道标签的询盘均计入收到和人工确认有效两列。只有带访问计数标记的有效询盘参与每百次访问计算。同一访问可提交多次，结果不代表独立客户转化率。</p>
       </section>
       {/* Tab switcher */}
       <div className="flex gap-4 mb-6 border-b">
@@ -199,7 +203,9 @@ export default function AdminAnalytics() {
 
       {activeTab === 'ga4' && !ga4?.overview && (
         <div className="bg-white rounded-lg shadow p-8 text-center text-gray-400">
-          Google Analytics 数据不可用，请检查配置
+          {data.analyticsStatus==='missing-property' ? '尚未配置有效的 GA4 媒体资源数字 ID。' :
+            data.analyticsStatus==='missing-service-account' ? '尚未配置 Google 报表服务账号。' :
+            '暂时无法读取 GA4 数据，请检查媒体资源和服务账号的查看权限。'}
         </div>
       )}
 
