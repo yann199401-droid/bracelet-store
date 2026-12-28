@@ -1,7 +1,7 @@
 import { IdentityPoolClient } from 'google-auth-library'
 import { getVercelOidcToken } from '@vercel/oidc'
 import { propertyNumber } from './analytics-config.mjs'
-import { reportRequests,formatReports } from './ga-report.mjs'
+import { reportRequests,formatReports,realtimeRequest,formatRealtime } from './ga-report.mjs'
 
 // Public workload identifiers only. The provider and the service-account binding
 // both restrict access to the production subject of this particular project.
@@ -39,10 +39,7 @@ async function query(days){
       status===429?'quota':status===400?'invalid-report':'unavailable',ga4:null}
   }
 }
-export async function getAnalytics(days){
-  if((process.env.GA4_PROPERTY_ID||propertyNumber).trim().replace(/^properties\//,'')!==propertyNumber)
-    return {analyticsStatus:'missing-property',ga4:null}
-  if(process.env.VERCEL_ENV!=='production')return {analyticsStatus:'production-only',ga4:null}
+async function standardReport(days){
   const previous=cache.get(days)
   if(previous?.expires>Date.now())return previous.pending
   const entry={expires:Date.now()+180000}
@@ -56,4 +53,26 @@ export async function getAnalytics(days){
   })
   cache.set(days,entry)
   return entry.pending
+}
+
+// One short-lived snapshot for all date ranges. A failed realtime call must
+// not block the standard reports or appear as zero visitors.
+let snapshot
+function realtimeReport(){
+  if(snapshot?.expires>Date.now())return snapshot.pending
+  const pending=getClient().request({
+    url:'https://analyticsdata.googleapis.com/v1beta/'+property+':runRealtimeReport',
+    method:'POST',data:realtimeRequest,timeout:3500,retry:false
+  }).then(result=>formatRealtime(result.data)).catch(()=>null)
+  snapshot={expires:Date.now()+30000,pending}
+  return pending
+}
+
+export async function getAnalytics(days){
+  if((process.env.GA4_PROPERTY_ID||propertyNumber).trim().replace(/^properties\//,'')!==propertyNumber)
+    return {analyticsStatus:'missing-property',ga4:null}
+  if(process.env.VERCEL_ENV!=='production')return {analyticsStatus:'production-only',ga4:null}
+  const result=await standardReport(days)
+  if(!result.ga4)return result
+  return {...result,realtime:await realtimeReport()}
 }

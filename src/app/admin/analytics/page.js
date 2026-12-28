@@ -133,7 +133,20 @@ export default function AdminAnalytics() {
 
       {activeTab === 'ga4' && ga4?.overview && (
         <>
+          <section className="mb-5 rounded-lg border border-emerald-100 bg-emerald-50 p-4 text-emerald-950">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="font-semibold">实时概览 · 最近 30 分钟</h2>
+              <button className="min-h-10 text-sm underline underline-offset-4" onClick={()=>loadData()}>刷新数据</button>
+            </div>
+            {data.realtime ? <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2 text-sm">
+              <span>活跃用户 <strong className="text-2xl">{data.realtime.users}</strong></span>
+              <span>页面浏览 <strong className="text-2xl">{data.realtime.views}</strong></span>
+              <span className="text-xs">北京时间 {new Date(data.realtime.asOf).toLocaleTimeString('zh-CN',{timeZone:'Asia/Shanghai'})} 读取 · 缓存 30 秒</span>
+            </div> : <p className="text-sm">暂时无法读取实时数据，仍可查看下方周期报表。</p>}
+          </section>
+          <h2 className="mb-1 font-semibold">周期报表 · 近 {days} 天</h2>
           <p className="mb-3 text-xs leading-5 text-gray-600">已连接 GA4 · 近 {days} 天（{ga4.timezone}，含今天） · {new Date(ga4.asOf).toLocaleString('zh-CN',{timeZone:'Asia/Shanghai'})} 读取（北京时间）。GA4 处理可能有延迟，站内统计使用 UTC 且覆盖范围不同。{ga4.limited?'部分数据可能受阈值或汇总限制。':''}</p>
+          {!ga4.hasRows && <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-950">GA4 尚未返回本期明细。实时访问可能还在处理中，不能据此判断本期没有访客。</p>}
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
             {[
               { label: '活跃用户', value: formatNumber(ga4.overview.totals.activeUsers), color: 'bg-blue-50 text-blue-700 border-blue-200' },
@@ -145,7 +158,7 @@ export default function AdminAnalytics() {
             ].map(card => (
               <div key={card.label} className={`rounded-lg border p-3 ${card.color}`}>
                 <p className="text-xs opacity-70 mb-1">{card.label}</p>
-                <p className="text-xl font-bold">{card.value}</p>
+                <p className="text-xl font-bold">{ga4.hasRows?card.value:'—'}</p>
               </div>
             ))}
           </div>

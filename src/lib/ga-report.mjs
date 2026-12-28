@@ -1,6 +1,18 @@
 // A dimensionless report keeps distinct users, duration and bounce rate at period scope.
 const totals=['activeUsers','screenPageViews','sessions','bounceRate','averageSessionDuration','newUsers']
 const named=name=>({name})
+export const realtimeRequest={metrics:['activeUsers','screenPageViews'].map(named)}
+export function formatRealtime(report){
+  if(!report || !Array.isArray(report.metricHeaders))return null
+  const values=report.rows?.[0]?.metricValues
+  const metrics=realtimeRequest.metrics.map(({name})=>{
+    const index=report.metricHeaders.findIndex(field=>field.name===name)
+    if(index<0)return NaN
+    return !report.rows?.length?0:Number(values?.[index]?.value)
+  })
+  if(metrics.some(n=>!Number.isSafeInteger(n)||n<0))return null
+  return {users:metrics[0],views:metrics[1],asOf:new Date().toISOString()}
+}
 export function reportRequests(days,property){
   if(![7,28,90].includes(days))throw Error('Unsupported date range')
   const report=(dimensions,metrics,limit,orderBy)=>({
@@ -40,7 +52,8 @@ export function formatReports(reports){
     if(label(row)==='contact_click')entry.clicks+=numbers(row)[0]
     bySource.set(source,entry)
   }
-  return {overview:{totals:{activeUsers,screenPageViews,sessions,newUsers,
+  return {hasRows:Boolean(summary.rows?.length||series.rows?.length||traffic.rows?.length||pages.rows?.length||events.rows?.length),
+    overview:{totals:{activeUsers,screenPageViews,sessions,newUsers,
     avgDuration:Math.round(duration),bounceRate:Number((bounce*100).toFixed(2))},dateSeries},
     trafficSources,topPages,events:[...bySource.values()].sort((a,b)=>b.leads-a.leads||b.clicks-a.clicks),
     timezone:summary.metadata?.timeZone||'Asia/Shanghai',
