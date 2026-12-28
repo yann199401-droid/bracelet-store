@@ -7,6 +7,7 @@ const submitted=new Set()
 let enabled=false
 let configured=false
 let previous=''
+let previousTitle=''
 const productionHost='myzenbeads.com'
 const allowedForms=['contact','regional','standard-lantern','lantern','bracelet','catalog','shipping','incense_sample','incense_wholesale','practice']
 
@@ -32,6 +33,7 @@ export function setAnalyticsPermission(allow,save=false){
   window['ga-disable-'+measurementId]=!enabled
   if(!enabled) {
     previous=''
+    previousTitle=''
     if(configured)tag('consent','update',{analytics_storage:'denied'})
     if(save && !allow){
       for(const name of ['_ga','_ga_'+measurementId.slice(2)]){
@@ -73,6 +75,31 @@ function pageInfo(){
     lead_channel:source||'unknown',site_language:language()}
 }
 
+// The App Router can commit the new pathname before it replaces <title>.
+// Wait only when a different page would inherit the previous title.
+export function trackWhenReady(){
+  if(!enabled)return
+  const path=location.pathname
+  if(!previous||new URL(previous).pathname===path||document.title!==previousTitle){
+    trackPage()
+    return
+  }
+  const observer=new MutationObserver(()=>{
+    if(document.title && document.title!==previousTitle)finish()
+  })
+  function cancel(){
+    clearTimeout(timer)
+    observer.disconnect()
+  }
+  function finish(){
+    cancel()
+    if(path===location.pathname)trackPage()
+  }
+  const timer=setTimeout(finish,1800)
+  observer.observe(document.head,{childList:true,subtree:true,characterData:true})
+  return cancel
+}
+
 export function trackPage(){
   if(!enabled||!storefrontPathname(location.pathname))return
   try {
@@ -95,6 +122,7 @@ export function trackPage(){
     }
     tag('event','page_view',{...info,send_to:measurementId})
     previous=info.page_location
+    previousTitle=info.page_title
   }catch{ /* Analytics must never interfere with navigation or form submission. */ }
 }
 

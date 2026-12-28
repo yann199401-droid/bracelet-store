@@ -5,7 +5,7 @@ import { usePathname, useSearchParams } from 'next/navigation'
 import { rememberSearchVisit } from '@/lib/search-visit'
 import {
   analyticsAvailable, consentChoice, consentKey, setAnalyticsPermission,
-  storefrontPathname, trackPage, trackContact,
+  storefrontPathname, trackPage, trackWhenReady, trackContact,
 } from '@/lib/web-analytics'
 
 const copy={
@@ -36,17 +36,20 @@ function Preferences(){
     first.current=false
     if(!analyticsAvailable())return
     setAvailable(true)
+    let cancel
     const sync=()=>{
+      cancel?.()
       const choice=consentChoice()
       setOpen(!choice)
       setAnalyticsPermission(choice==='yes')
-      trackPage()
+      cancel=trackWhenReady()
     }
     sync()
     const storage=e=>{if(e.key===consentKey||e.key===null)sync()}
     window.addEventListener('storage',storage)
     document.addEventListener('click',trackContact,true)
     return ()=>{
+      cancel?.()
       window.removeEventListener('storage',storage)
       document.removeEventListener('click',trackContact,true)
     }

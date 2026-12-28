@@ -121,8 +121,18 @@ assert.equal(events('generate_lead').length,1)
 assert.equal(events('generate_lead')[0][2].inquiry_type,'regional')
 web.trackContact({isTrusted:true,target:{closest:()=>({hostname:'wa.me',href:'https://wa.me/private'})}})
 assert.equal(events('contact_click').length,1)
+let titleChanged
+globalThis.MutationObserver=class {
+  constructor(callback){titleChanged=callback}
+  observe(){}
+  disconnect(){}
+}
 location.pathname='/ja/guides/restaurant-lanterns'
-web.trackPage()
+web.trackWhenReady()
+assert.equal(events('page_view').length,1)
+document.title='Lantern sizes'
+titleChanged()
+assert.equal(events('page_view')[1][2].page_title,'Lantern sizes')
 assert.equal(events('page_view').length,2)
 assert.equal(events('page_view')[1][2].site_language,'ja')
 assert(!/private|123456789/.test(JSON.stringify(window.dataLayer)))
