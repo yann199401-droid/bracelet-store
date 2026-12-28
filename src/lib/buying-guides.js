@@ -4,13 +4,13 @@ export const buyingGuides = [
   {
     slug: 'incense',
     topic: 'Incense holders and burners',
-    title: 'How to choose an incense holder for sticks or coils',
-    summary: 'Match your incense to the right holder, check the fit and leave enough room to catch the ash.',
+    title: 'Incense Holder Buying Guide for Sticks and Coils',
+    summary: 'Buying incense sticks for your shop? Compare stick holders and ash catchers in inches and centimeters, check the fit, and see how to size a burner for coils.',
     collection: '/en/collections/incense-holders',
-    existing: [['How to measure an incense stick for a holder', '/en/guides/incense-holders']],
+    existing: [['Brass vs. wood for incense holders', '/en/guides/incense-holders']],
     sections: [
-      ['For sticks, measure the end that goes into the holder', 'Measure the bare bamboo core if there is one, or the incense itself if the stick is coreless. The drop-shaped brass insert has an opening of about 2.2 mm. Confirm fit before ordering, especially for thick or irregular sticks.'],
-      ['Check the reach of an angled stick', 'Place the unlit stick in the holder. Measure horizontally from the hole to the point directly below the tip. If that distance is 9 cm, even a 17 cm round tray with a centred hole falls short. Its radius is only 8.5 cm. Choose a wider tray or a holder that keeps the stick more upright.'],
+      ['What size hole does an incense stick need?', 'Measure the bare bamboo core if there is one, or the incense itself if the stick is coreless. The drop-shaped brass insert has an opening of about 2.2 mm (0.087 in). A stick that measures exactly 2.2 mm may be too tight. Test an unlit stick from the pack you plan to sell.'],
+      ['How wide should an incense ash catcher be?', 'Place the unlit stick in the holder. Measure horizontally from the hole to the point directly below the tip. If the tip reaches 3.5 inches (8.9 cm) from the center, even a 17 cm round tray falls short. Its radius is only 3.35 inches (8.5 cm). Choose a wider tray or a holder that keeps the stick more upright.'],
       ['Choose a tray that catches the ash', 'For an angled stick, check the full length of the burning section over the tray before lighting it. A separate tray lets you pair different inserts with the same ash-catching surface. A long walnut holder combines the two in one piece.'],
       ['For coils, check the inside of the burner', 'Measure the coil at its widest point. For a lidded burner, ask about internal clearance and airflow, since outside measurements alone do not tell you what fits. Burn incense on a stable, heat-resistant surface and keep it attended.'],
     ],

@@ -7,7 +7,10 @@ export function whatsapp(message) {
   return 'https://wa.me/8618532168338?text='+encodeURIComponent(message)
 }
 export function sampleFields(body) {
-  const country = typeof body.country==='string' && body.country.trim().slice(0,100)
+  const singleLine = (value,max) => typeof value === 'string' ? value.trim().replace(/[\r\n]+/g,' ').slice(0,max) : ''
+  const city = singleLine(body.city,100)
+  const postal = singleLine(body.postalCode,20)
+  const country = singleLine(body.country,100)
   const sample = body.intent==='sample'
   if (!country || (!sample && body.intent!=='wholesale') || !Array.isArray(body.items) ||
       !body.items.length || body.items.length>styles.length || new Set(body.items.map(i=>i?.id)).size!==body.items.length) return null
@@ -20,7 +23,8 @@ export function sampleFields(body) {
   return {
     receipt:{items,destination:country},
     subject:sample?'Incense accessories · sample request':'Incense accessories · wholesale quote',
-    message:['Source page: '+(body.source==='/wholesale/incense-holders' ? body.source : '/samples'),'Destination: '+country,...items.map(i=>i.name+' × '+i.count),
+    message:['Source page: '+(body.source==='/wholesale/incense-holders' ? body.source : '/samples'),'Destination: '+country,
+      city && 'City / state: '+city, postal && 'Postal code: '+postal, ...items.map(i=>i.name+' × '+i.count),
       typeof body.message==='string' ? body.message.trim().slice(0,1500) : ''].filter(Boolean).join('\n'),
   }
 }

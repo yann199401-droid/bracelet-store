@@ -125,9 +125,7 @@ export async function POST(request) {
 
     if (body.kind === 'incense' && ['de','fr'].includes(body.locale) && body.source === tradePaths[body.locale]) {
       const copy = tradeCopy[body.locale]
-      const postal = field(body.postalCode,20).replace(/[\r\n]/g, ' ')
-      fields.message = fields.message.replace('Source page: /samples', 'Source page: ' + tradePaths[body.locale] +
-        (postal ? '\nPostal code: ' + postal : ''))
+      fields.message = fields.message.replace('Source page: /samples', 'Source page: ' + tradePaths[body.locale])
       fields.receipt.items = body.items.map(({id,count}) => ({
         name: copy.models[styles.findIndex(style => style[0] === id)][0], count,
       }))

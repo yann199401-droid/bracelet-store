@@ -62,6 +62,7 @@ export const entryPages=[
   ['ja-izakaya','日本居酒屋提灯','/ja/products/lanterns/standard/guides/izakaya-vintage-lanterns-wholesale'],
   ['ja-kamon','日本家纹提灯','/ja/products/lanterns/standard/guides/custom-kamon-lanterns'],
   ['beads','英文手串系列','/en/collections/timing'],
+  ['incense-buying','英文香具选购与尺寸表','/guides/buying/incense'],
   ['incense-guide','英文香具指南','/en/guides/incense-holders'],
   ['traditional-incense','繁中香具指南','/zh-hant/guides/incense-holders'],
   ['ja-size','日文提灯指南','/ja/guides/restaurant-lanterns'],

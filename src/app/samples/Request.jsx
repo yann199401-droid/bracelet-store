@@ -51,7 +51,12 @@ export default function Request({initial, wholesale, source = '/samples'}) {
         <label>Name<input name="name" autoComplete="name" maxLength={100} required className={input}/></label>
         <label>Email<input name="email" type="email" autoComplete="email" maxLength={254} required className={input}/></label>
       </div>
-      <label className="my-4 block">Notes (optional)<textarea className={input} name="message" maxLength={1500} placeholder="Tray size, stick diameter, delivery city or packaging needs"/></label>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        <label>City and state (optional)<input name="city" maxLength={100} className={input}/></label>
+        <label>ZIP or postal code (optional)<input name="postalCode" autoComplete="postal-code" maxLength={20} className={input}/></label>
+      </div>
+      <p className="mt-2 text-sm text-stone-600">These help us estimate shipping. No street address needed.</p>
+      <label className="my-4 block">Notes (optional)<textarea className={input} name="message" maxLength={1500} placeholder="Tray size, stick diameter or packaging needs"/></label>
       <button className="timing-button disabled:opacity-50" disabled={!ready || state==='sending'}>{state==='sending'?'Sending…':intent==='sample'?'Check sample availability':'Request wholesale pricing'}</button>
       {state==='failed' && <p role="alert">We couldn’t confirm your request. Check your details or contact us on WhatsApp.</p>}
     </fieldset>
